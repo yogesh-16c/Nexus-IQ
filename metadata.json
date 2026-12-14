@@ -1,0 +1,6 @@
+{
+  "name": "NexusIQ",
+  "description": "Engineering Intelligence, Connected. Unify GitHub, Jira, SonarQube, and Jenkins data into actionable software delivery, code quality, CI/CD, and risk intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

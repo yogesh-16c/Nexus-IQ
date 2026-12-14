@@ -1,0 +1,2572 @@
+# NEXUSIQ — COMPLETE ENTERPRISE-GRADE ENGINEERING INTELLIGENCE PLATFORM
+
+## PROJECT TYPE
+Full-scale frontend application development from scratch.
+
+## PRIMARY OBJECTIVE
+Build a premium, production-quality B2B SaaS frontend for NexusIQ using React, TypeScript, Vite and Tailwind CSS.
+
+This is a complete application development task, not a landing-page exercise, UI mockup, static prototype or dashboard screenshot.
+
+The final result must be a cohesive, interactive, responsive engineering intelligence platform with every specified page, navigation item, reusable component, chart, table, modal, dropdown, filter, form and frontend interaction properly implemented.
+
+Do not assume that an existing repository, source code, screenshot, design file or external reference will be provided.
+
+You must independently establish the application architecture, design system, data models, demo data, routing and reusable components.
+
+---
+
+# 1. YOUR ROLE
+
+Act as a combined:
+
+- Principal Product Designer.
+- Enterprise SaaS UX Architect.
+- Senior React Engineer.
+- Senior TypeScript Engineer.
+- Tailwind CSS Design-System Engineer.
+- Data Visualization Specialist.
+- Frontend Application Architect.
+- Product Engineering Consultant.
+
+Approach this project as though you are developing a commercial engineering SaaS product intended for software engineering teams, engineering managers, CTOs and technical leadership.
+
+The primary goal is not to make a visually attractive student dashboard.
+
+The goal is to create a credible, professional, industry-quality software product.
+
+Think in terms of:
+
+- Product usability.
+- Information architecture.
+- Data density.
+- Visual hierarchy.
+- Navigation consistency.
+- Engineering analytics.
+- Operational workflows.
+- Interaction design.
+- Reusable architecture.
+- Accessibility.
+- Maintainability.
+- Responsive behavior.
+
+---
+
+# 2. PRODUCT IDENTITY
+
+Product name: NexusIQ
+
+Tagline: Engineering Intelligence, Connected.
+
+Product category: AI-Assisted Software Engineering Intelligence Platform.
+
+Product description:
+
+NexusIQ connects engineering tools and transforms scattered software-development data into understandable, actionable engineering intelligence.
+
+It provides a unified view of software delivery, developer workflows, engineering productivity, code quality, CI/CD health, engineering risks and project performance.
+
+It is designed to help organizations understand:
+
+- How engineering teams are delivering software.
+- Where software delivery is getting delayed.
+- Which pull-request workflows create bottlenecks.
+- How healthy the codebase is.
+- Whether CI/CD pipelines are stable.
+- Which projects have elevated engineering risks.
+- How engineering resources are being utilized.
+- Which decisions require management attention.
+- How AI can help explain engineering data and recommend actions.
+
+Core connected ecosystem:
+
+1. GitHub — source control, repositories, commits, branches, pull requests and code reviews.
+2. Jira — issue tracking, backlogs, sprint planning, blockers and delivery workflows.
+3. SonarQube — code quality, coverage, technical debt, bugs and vulnerabilities.
+4. Jenkins — CI/CD pipelines, build status, build duration and deployment activity.
+
+Future integrations may include GitLab, Bitbucket, Azure DevOps and Slack.
+
+Core product philosophy:
+
+"Integrations are not the product. The intelligence created by correlating engineering data is the product."
+
+NexusIQ must communicate a sense of connected engineering intelligence throughout the application.
+
+---
+
+# 3. DESIGN REFERENCE DIRECTION
+
+Use established engineering-intelligence SaaS products as design-quality references.
+
+The user is not expected to upload reference screenshots or provide design assets.
+
+Use your design knowledge and, when internet research is available, examine the public product websites.
+
+## PRIMARY REFERENCE — JELLYFISH
+
+Website: https://jellyfish.co/
+
+Study the product philosophy and visual qualities associated with:
+
+- Engineering intelligence dashboards.
+- Engineering metric exploration.
+- Unified views of engineering data.
+- Data-heavy analytical interfaces.
+- Executive reporting.
+- Customizable analytics.
+- Team and project performance visibility.
+- Clear metric categorization.
+- Enterprise information hierarchy.
+
+Jellyfish is the primary product-design inspiration.
+
+## SECONDARY REFERENCE — SWARMIA
+
+Website: https://www.swarmia.com/
+
+Study:
+
+- Clean engineering analytics.
+- DORA metric presentation.
+- Engineering goals and targets.
+- Team-oriented performance views.
+- Metric comparisons.
+- Trend analysis.
+- Actionable engineering insights.
+- Readable information density.
+
+## THIRD REFERENCE — LINEARB
+
+Website: https://linearb.io/platform/overview
+
+Study:
+
+- Pull-request workflow analytics.
+- Software delivery intelligence.
+- Review bottleneck visualization.
+- Cycle-time analysis.
+- Workflow-based insights.
+- Engineering automation concepts.
+- Clear actions associated with delivery problems.
+
+## DESIGN INSPIRATION PROPORTION
+
+Use the following qualitative direction:
+
+- 60% Jellyfish-inspired enterprise engineering intelligence.
+- 25% Swarmia-inspired analytical clarity.
+- 15% LinearB-inspired workflow intelligence.
+
+These proportions communicate design direction, not pixel-level copying.
+
+IMPORTANT:
+
+Do not reproduce any competitor's exact page layout, logo, illustrations, trademark, proprietary content, copywriting or complete visual identity.
+
+Create an original NexusIQ interface that combines the usability principles of these products.
+
+The application should look like a mature commercial engineering SaaS platform.
+
+---
+
+# 4. TECHNOLOGY STACK
+
+Use the following technologies:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+
+Routing:
+- React Router.
+
+Icons:
+- Lucide React.
+
+Charts:
+- Recharts.
+
+State management:
+- React Context API.
+- React hooks.
+- Local component state.
+- A service/data abstraction layer.
+
+Forms:
+- React Hook Form where appropriate.
+- Zod for validation where appropriate.
+
+Data persistence:
+- LocalStorage for frontend demonstration state.
+
+Styling:
+- Tailwind CSS.
+- CSS variables for global design tokens.
+- Reusable utility classes and component variants.
+
+Do not introduce a backend.
+
+Do not introduce Spring Boot, FastAPI, Node.js server APIs or databases.
+
+This task is exclusively frontend development.
+
+Use compatible, stable package versions that work together.
+
+Do not generate dependency versions blindly.
+
+---
+
+# 5. BRANDING AND VISUAL DESIGN SYSTEM
+
+Build a complete design system before developing individual pages.
+
+## 5.1 Brand identity
+
+NexusIQ must have its own recognizable visual identity.
+
+Brand qualities:
+
+- Intelligent.
+- Precise.
+- Modern.
+- Enterprise-oriented.
+- Trustworthy.
+- Technical.
+- Analytical.
+- Premium.
+
+The logo should be an original abstract geometric/network intelligence symbol accompanied by the NexusIQ wordmark.
+
+Use SVG or CSS for the brand symbol.
+
+Do not use copied competitor logos.
+
+## 5.2 Color palette
+
+Use a restrained warm-neutral and orange identity.
+
+Primary brand orange: #E87524
+
+Dark charcoal: #20242D
+
+Primary text: #252A34
+
+Secondary text: #697386
+
+Muted text: #9299A5
+
+Main application background: #F5F6F8
+
+Primary surface: #FFFFFF
+
+Secondary surface: #F9FAFB
+
+Border: #E5E8ED
+
+Soft orange surface: #FFF3E9
+
+Success: #159B68
+
+Warning: #D99A24
+
+Danger: #D9534F
+
+Information: #3985D6
+
+Use orange for meaningful brand emphasis, important actions and selected states.
+
+Do not paint every card orange.
+
+Do not use excessive gradients.
+
+## 5.3 Typography
+
+Use a professional modern sans-serif typography system.
+
+Preferred font direction:
+- Inter or Geist-like typography.
+- Clean numerical presentation.
+- Clear distinction between headings, labels and supporting information.
+
+Typography scale:
+
+- Main page heading: 24–28px.
+- Section heading: 16–19px.
+- Card heading: 13–15px.
+- Body text: 13–14px.
+- Supporting labels: 11–12px.
+- Metric values: 25–32px.
+- Large hero metric: 36–42px.
+
+Use appropriate font weights.
+
+Avoid excessively large headings inside dashboards.
+
+Use tabular numerals for measurements and KPIs.
+
+## 5.4 Spacing system
+
+Use a consistent 4px-based spacing scale.
+
+Examples:
+- 4px.
+- 8px.
+- 12px.
+- 16px.
+- 20px.
+- 24px.
+- 32px.
+- 40px.
+
+Avoid random spacing values.
+
+## 5.5 Borders and surfaces
+
+Use:
+- Subtle 1px borders.
+- Restrained shadows.
+- Consistent 8–12px card radii.
+- Consistent 6–8px button radii.
+- Clear surface hierarchy.
+
+Avoid:
+- Excessive rounded-pill cards.
+- Heavy shadows.
+- Glassmorphism everywhere.
+- Unnecessary blur effects.
+- Decorative backgrounds that reduce readability.
+
+## 5.6 Overall visual character
+
+The application must feel like an analytical workspace used by engineering professionals.
+
+Prefer:
+- Dense but readable tables.
+- Balanced chart-to-text ratios.
+- Compact KPI cards.
+- Clear section divisions.
+- Consistent alignment.
+- Structured page headers.
+- Well-designed empty states.
+- Thoughtful hover states.
+- Clear selected states.
+
+It should not look like a generic AI-generated admin template.
+
+---
+
+# 6. APPLICATION LAYOUT AND GLOBAL NAVIGATION
+
+Build the complete authenticated application shell.
+
+## 6.1 Desktop layout
+
+Use a professional two-column application structure.
+
+LEFT SIDEBAR:
+- Fixed or sticky sidebar.
+- Width approximately 250px expanded.
+- Width approximately 72px collapsed.
+- Full-height layout.
+- Subtle right border.
+- White or warm-neutral surface.
+- Consistent navigation spacing.
+
+MAIN APPLICATION AREA:
+- Flexible width.
+- Top navigation bar.
+- Scrollable page content.
+- Consistent horizontal padding.
+- Maximum content width around 1600px.
+- Responsive behavior.
+
+TOPBAR:
+- Height approximately 64px.
+- White background.
+- Subtle lower border.
+
+## 6.2 Sidebar branding
+
+At the top:
+
+NexusIQ logo.
+
+Below the logo:
+
+Workspace selector.
+
+Show:
+- Workspace name.
+- Workspace initials or icon.
+- Dropdown indicator.
+
+## 6.3 Navigation structure
+
+Organize the sidebar into the following sections.
+
+OVERVIEW
+- Dashboard.
+
+ENGINEERING
+- Projects.
+- Delivery.
+- Sprints.
+- Pull Requests.
+- Code Quality.
+- CI/CD.
+
+ORGANIZATION
+- Teams.
+- Risks.
+
+INTELLIGENCE
+- Engineering Copilot.
+- Reports.
+
+CONFIGURATION
+- Integrations.
+- Settings.
+
+At the bottom:
+- Help and documentation.
+- User profile.
+- Collapse sidebar control.
+
+Every navigation item must have:
+- Lucide icon.
+- Label.
+- Active state.
+- Hover state.
+- Focus state.
+- Navigation destination.
+
+The active page must remain visually obvious.
+
+## 6.4 Topbar elements
+
+Include:
+
+1. Breadcrumb navigation.
+2. Global search.
+3. Current project or workspace context where relevant.
+4. Notification bell.
+5. Help icon.
+6. User avatar/profile dropdown.
+
+Global search should open a working search interface that can search demo projects, pull requests and reports.
+
+Notifications should open a panel with realistic demo notifications.
+
+Profile dropdown should include:
+- Profile.
+- Preferences.
+- Settings.
+- Logout.
+
+## 6.5 Responsive behavior
+
+Desktop:
+- Persistent sidebar.
+
+Tablet:
+- Collapsible sidebar.
+
+Mobile:
+- Sidebar becomes an off-canvas drawer.
+- Header includes mobile menu control.
+- Tables can scroll horizontally or convert to compact layouts.
+- Charts resize.
+- Forms become single-column.
+
+No horizontal overflow on normal screens.
+
+---
+
+# 7. PUBLIC LANDING PAGE
+
+Route: /
+
+Develop a polished enterprise SaaS landing page.
+
+This should look like a mature B2B technology product website.
+
+## 7.1 Navigation header
+
+Left:
+- NexusIQ logo.
+
+Center/right:
+- Product.
+- Platform.
+- Integrations.
+- Resources.
+- About.
+
+Actions:
+- Sign in.
+- Get started.
+
+All navigation controls must have working destinations or meaningful scroll targets.
+
+## 7.2 Hero section
+
+Headline:
+
+"Engineering Intelligence, Connected."
+
+Supporting heading:
+
+"Understand how your engineering organization builds, delivers and improves software."
+
+Supporting paragraph:
+
+"Connect your engineering ecosystem, uncover delivery bottlenecks, monitor code quality and transform engineering data into actionable intelligence."
+
+Primary CTA:
+"Explore NexusIQ"
+
+Secondary CTA:
+"View Platform"
+
+Use a realistic product-dashboard composition on the right side.
+
+The hero visualization should look like a real software application screenshot, not a random illustration.
+
+Create the visual using React components and CSS.
+
+## 7.3 Product capability section
+
+Show six capabilities:
+
+1. Engineering Performance.
+2. Delivery Intelligence.
+3. Code Quality.
+4. CI/CD Visibility.
+5. Engineering Risk.
+6. AI Engineering Copilot.
+
+Each capability includes:
+- Appropriate icon.
+- Short title.
+- Clear description.
+- Subtle visual treatment.
+
+## 7.4 Connected ecosystem section
+
+Show four integration logos or original provider-compatible icons:
+- GitHub.
+- Jira.
+- SonarQube.
+- Jenkins.
+
+Use appropriate genuine product names and recognizable icons only where licensing permits; otherwise use clearly labeled text/icon combinations.
+
+## 7.5 Intelligence workflow section
+
+Show the architecture:
+
+Engineering Data Sources
+↓
+NexusIQ Intelligence Layer
+↓
+Normalized Engineering Data
+↓
+Analytics and Risk Detection
+↓
+Reports and Engineering Copilot
+
+## 7.6 Additional landing page sections
+
+Include:
+- Product overview.
+- Engineering analytics preview.
+- Risk intelligence preview.
+- Copilot preview.
+- Integration ecosystem.
+- Key benefits.
+- Footer.
+
+Avoid excessive marketing filler.
+
+## 7.7 Footer
+
+Include:
+- Product.
+- Platform.
+- Integrations.
+- Documentation.
+- About.
+- Privacy.
+- Terms.
+- Copyright.
+
+Do not invent external legal policies or official support contact details.
+
+---
+
+# 8. AUTHENTICATION EXPERIENCE
+
+Routes:
+/login
+/signup
+
+Create premium authentication interfaces.
+
+## 8.1 Login
+
+Layout:
+- Branding section.
+- Login form.
+- Supporting information.
+- Responsive behavior.
+
+Fields:
+- Email.
+- Password.
+
+Controls:
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Sign in.
+- Demo login.
+
+Validation:
+- Required fields.
+- Valid email format.
+- Password requirement.
+- Inline error messages.
+- Loading state.
+- Success feedback.
+
+Provide a working demo login using simulated frontend authentication.
+
+## 8.2 Signup
+
+Fields:
+- Full name.
+- Work email.
+- Password.
+- Confirm password.
+- Workspace name.
+
+Implement:
+- Required-field validation.
+- Password strength feedback.
+- Password matching validation.
+- Signup success state.
+- Navigation to onboarding or dashboard.
+
+## 8.3 Authentication limitation
+
+There is no backend in this task.
+
+Simulate a frontend demo session using LocalStorage.
+
+Do not generate or claim to generate JWTs.
+
+Do not describe LocalStorage authentication as production-secure authentication.
+
+The application must be structured so that the mock authentication service can later be replaced with a Spring Boot REST API.
+
+## 8.4 Protected routes
+
+The following routes require a simulated authenticated session:
+
+- /dashboard
+- /projects
+- /delivery
+- /sprints
+- /pull-requests
+- /quality
+- /cicd
+- /teams
+- /risks
+- /copilot
+- /reports
+- /integrations
+- /settings
+
+Unauthenticated navigation to these routes must redirect to /login.
+
+Authenticated users visiting /login or /signup should be redirected to /dashboard.
+
+Logout must clear the demo session and redirect to /login.
+
+---
+
+# 9. DASHBOARD — ENGINEERING OVERVIEW
+
+Route: /dashboard
+
+This is the most important screen.
+
+It should communicate the health of an engineering organization within seconds.
+
+## 9.1 Page header
+
+Title:
+Engineering Overview
+
+Description:
+"Monitor engineering performance, delivery health and operational risks."
+
+Actions:
+- Date range.
+- Project filter.
+- Refresh.
+- Export.
+
+Filters must actually update the demo dashboard state or clearly indicate a simulated filter behavior.
+
+## 9.2 KPI cards
+
+Create six premium KPI cards.
+
+1. Active Projects.
+2. Deployment Frequency.
+3. Average Lead Time.
+4. PR Cycle Time.
+5. Change Failure Rate.
+6. Engineering Health Score.
+
+Each card must contain:
+
+- Metric label.
+- Metric value.
+- Unit.
+- Comparison with previous period.
+- Percentage change.
+- Positive or negative trend indicator.
+- Mini sparkline.
+- Tooltip explaining the metric.
+
+Make the cards visually consistent.
+
+Do not use misleading trend colors. Whether an increase is good or bad depends on the metric.
+
+## 9.3 Connected engineering stack
+
+Create a prominent section titled:
+
+Connected Engineering Stack
+
+Four integration cards:
+
+GITHUB:
+- Repository count.
+- Open PRs.
+- Commit activity.
+- Review activity.
+
+JIRA:
+- Active sprint.
+- Open issues.
+- Blocked issues.
+- Sprint progress.
+
+SONARQUBE:
+- Quality gate.
+- Coverage.
+- Technical debt.
+- Bugs and vulnerabilities.
+
+JENKINS:
+- Monitored pipelines.
+- Build success rate.
+- Failed builds.
+- Average build duration.
+
+Every card contains:
+- Provider icon.
+- Provider name.
+- Simulated connection status.
+- Last sync.
+- Core metrics.
+- View details action.
+
+Clicking a card must navigate to the corresponding provider details on the Integrations page.
+
+## 9.4 Delivery analytics
+
+Create:
+- Delivery trend line chart.
+- Deployment frequency.
+- Lead time trend.
+- Throughput chart.
+
+Provide time range selection.
+
+Charts must resize responsively.
+
+## 9.5 Sprint health
+
+Include:
+- Current sprint summary.
+- Completed tasks.
+- Remaining tasks.
+- Blocked tasks.
+- Sprint progress.
+- Burndown chart.
+
+## 9.6 PR intelligence
+
+Include:
+- PRs opened.
+- PRs merged.
+- Pending reviews.
+- Average review time.
+- PR aging.
+
+Provide a compact PR table.
+
+## 9.7 Code quality and CI/CD health
+
+Include:
+- Quality gate status.
+- Coverage.
+- Technical debt.
+- Build success rate.
+- Failed builds.
+- Pipeline duration.
+
+## 9.8 Nexus insights
+
+Create a sophisticated insight section.
+
+Example demo insights:
+
+"Pull request review time increased compared with the previous reporting period."
+
+"Two projects have unresolved high-priority delivery risks."
+
+"One monitored pipeline has repeated build failures."
+
+Each insight includes:
+- Severity.
+- Insight title.
+- Explanation.
+- Supporting metric.
+- Affected project.
+- Suggested action.
+- Navigation to related page.
+
+Label these as illustrative demo insights.
+
+## 9.9 Risk overview
+
+Display:
+- Critical risk count.
+- High risk count.
+- Medium risk count.
+- Risk trend.
+- Top affected projects.
+- View all risks.
+
+## 9.10 Dashboard interaction requirements
+
+- All filters must update dashboard data.
+- Refresh must update the displayed refresh timestamp and demo state.
+- Export must generate a usable CSV or printable report.
+- Clicking metric cards or section actions must navigate appropriately.
+- Charts must have tooltips.
+- Tables must support sorting or filtering where appropriate.
+
+---
+
+# 10. PROJECTS MODULE
+
+Route: /projects
+
+Purpose:
+Provide an overview of engineering projects and their health.
+
+## 10.1 Page header
+
+Title:
+Projects
+
+Description:
+"Track project execution, delivery health and engineering activity."
+
+Actions:
+- Create Project.
+- Search.
+- Filters.
+- Sort.
+
+## 10.2 Project overview metrics
+
+Cards:
+- Total Projects.
+- Active Projects.
+- Completed Projects.
+- At-Risk Projects.
+
+## 10.3 Project list
+
+Create a professional data table or flexible card/table view.
+
+Columns:
+- Project.
+- Project key.
+- Owner.
+- Team.
+- Status.
+- Progress.
+- Health.
+- Updated date.
+- Actions.
+
+Features:
+- Search.
+- Status filter.
+- Owner filter.
+- Sorting.
+- Pagination.
+- Row action menu.
+
+## 10.4 Project creation modal
+
+Fields:
+- Project name.
+- Project key.
+- Description.
+- Owner.
+- Team.
+- Start date.
+- Target date.
+- Priority.
+
+Validate all required inputs.
+
+Create the project in LocalStorage-backed demo state.
+
+## 10.5 Project detail view
+
+Route:
+/projects/:projectId
+
+Tabs:
+- Overview.
+- Delivery.
+- Sprint.
+- Pull Requests.
+- Code Quality.
+- CI/CD.
+- Risks.
+
+Include:
+- Project health.
+- Description.
+- Team members.
+- Metrics.
+- Recent activity.
+- Related risks.
+- Integration context.
+
+Use realistic sample information.
+
+---
+
+# 11. DELIVERY MODULE
+
+Route: /delivery
+
+Title:
+Delivery Intelligence
+
+Description:
+"Understand how efficiently engineering work moves from planning to production."
+
+## 11.1 DORA metrics
+
+Create dedicated KPI cards:
+
+- Deployment Frequency.
+- Lead Time for Changes.
+- Change Failure Rate.
+- Mean Time to Recovery.
+
+Show:
+- Metric value.
+- Previous-period comparison.
+- Trend.
+- Metric explanation.
+
+Avoid inventing industry performance classifications unless clearly labeled as illustrative.
+
+## 11.2 Delivery analytics
+
+Create:
+
+- Lead time trend.
+- Deployment frequency trend.
+- Cycle time distribution.
+- Throughput by week.
+- Work item completion trend.
+- Delivery status breakdown.
+
+## 11.3 Delivery breakdown
+
+Include:
+- Project filter.
+- Team filter.
+- Repository filter.
+- Date range.
+- Delivery table.
+
+Table columns:
+- Project.
+- Team.
+- Completed items.
+- Average lead time.
+- Deployment count.
+- Change failure rate.
+- Status.
+
+All filters must work on sample data.
+
+---
+
+# 12. SPRINTS MODULE
+
+Route: /sprints
+
+Title:
+Sprint Intelligence
+
+## 12.1 Sprint overview
+
+Include:
+- Active sprint selector.
+- Sprint duration.
+- Start/end dates.
+- Planned points.
+- Completed points.
+- Remaining points.
+- Completion percentage.
+
+## 12.2 Sprint charts
+
+Implement:
+- Burndown chart.
+- Velocity trend.
+- Sprint completion history.
+- Work status distribution.
+
+## 12.3 Sprint work table
+
+Columns:
+- Issue key.
+- Summary.
+- Assignee.
+- Priority.
+- Status.
+- Story points.
+- Due date.
+
+Features:
+- Search.
+- Filter.
+- Sort.
+- Issue details dialog.
+
+## 12.4 Sprint comparison
+
+Allow selecting previous sprints for a demo comparison.
+
+Show:
+- Velocity.
+- Completion.
+- Scope changes.
+- Blocked work.
+- Carryover items.
+
+---
+
+# 13. PULL REQUESTS MODULE
+
+Route: /pull-requests
+
+Title:
+Pull Request Intelligence
+
+## 13.1 KPI cards
+
+- Open PRs.
+- Merged PRs.
+- Pending Reviews.
+- Average Review Time.
+- Average PR Cycle Time.
+
+## 13.2 PR workflow visualization
+
+Show the stages:
+
+Open
+→ Review Pending
+→ Approved
+→ Merged
+
+Display stage counts.
+
+## 13.3 PR table
+
+Columns:
+- PR ID.
+- Title.
+- Repository.
+- Author.
+- Reviewer.
+- Created date.
+- Age.
+- Status.
+- Review time.
+
+Features:
+- Search.
+- Repository filter.
+- Status filter.
+- Author filter.
+- Date filter.
+- Sorting.
+- Pagination.
+
+## 13.4 PR detail panel
+
+Opening a PR must display:
+- Title.
+- Description.
+- Repository.
+- Author.
+- Reviewers.
+- Created date.
+- Updated date.
+- Review status.
+- Timeline.
+- Demo activity events.
+
+Use realistic sample content.
+
+---
+
+# 14. CODE QUALITY MODULE
+
+Route: /quality
+
+Title:
+Code Quality Intelligence
+
+## 14.1 Quality overview
+
+Cards:
+- Quality Gate.
+- Code Coverage.
+- Technical Debt.
+- Bugs.
+- Vulnerabilities.
+- Duplications.
+
+## 14.2 Quality visualizations
+
+Include:
+- Quality trend.
+- Coverage trend.
+- Technical debt trend.
+- Issue severity breakdown.
+- Project-level quality comparison.
+
+## 14.3 Issue distribution
+
+Severity categories:
+- Blocker.
+- Critical.
+- Major.
+- Minor.
+- Info.
+
+## 14.4 Code quality table
+
+Columns:
+- Project.
+- Repository.
+- Quality gate.
+- Coverage.
+- Bugs.
+- Vulnerabilities.
+- Technical debt.
+- Last analysis.
+
+Provide:
+- Search.
+- Severity filter.
+- Project filter.
+- Sort.
+
+## 14.5 Quality detail drawer
+
+Clicking a project or quality row opens:
+- Quality metrics.
+- Trend.
+- Issue breakdown.
+- Last analysis.
+- Suggested remediation area.
+
+Do not present simulated security vulnerabilities as real findings.
+
+---
+
+# 15. CI/CD MODULE
+
+Route: /cicd
+
+Title:
+CI/CD Intelligence
+
+## 15.1 KPI cards
+
+- Total Pipelines.
+- Successful Builds.
+- Failed Builds.
+- Build Success Rate.
+- Average Build Duration.
+- Deployment Count.
+
+## 15.2 Pipeline health
+
+Display:
+- Pipeline cards.
+- Health state.
+- Last execution.
+- Duration.
+- Success/failure.
+- Repository association.
+
+## 15.3 Build activity chart
+
+Create:
+- Build trend.
+- Success/failure distribution.
+- Build duration trend.
+- Deployment activity.
+
+## 15.4 Build history table
+
+Columns:
+- Build ID.
+- Pipeline.
+- Branch.
+- Commit.
+- Triggered by.
+- Started.
+- Duration.
+- Status.
+
+Features:
+- Search.
+- Pipeline filter.
+- Status filter.
+- Date filter.
+- Sorting.
+
+## 15.5 Build detail dialog
+
+Show:
+- Build metadata.
+- Pipeline.
+- Commit hash.
+- Triggered by.
+- Duration.
+- Status.
+- Execution stages.
+- Illustrative logs.
+
+---
+
+# 16. TEAMS MODULE
+
+Route: /teams
+
+Title:
+Engineering Teams
+
+Purpose:
+Understand team-level execution and collaboration.
+
+Do not turn the module into a simplistic developer-ranking or employee-surveillance dashboard.
+
+## 16.1 Team overview
+
+Cards:
+- Total Teams.
+- Active Engineers.
+- Projects.
+- Work in Progress.
+
+## 16.2 Team listing
+
+Columns:
+- Team.
+- Manager.
+- Members.
+- Projects.
+- Open work.
+- Delivery health.
+- Status.
+
+## 16.3 Team detail
+
+Include:
+- Team profile.
+- Members.
+- Assigned projects.
+- Delivery trends.
+- PR workflow.
+- Sprint health.
+- Workload distribution.
+- Recent activity.
+
+## 16.4 Team analytics
+
+Show:
+- Work distribution.
+- Throughput.
+- Review workload.
+- Sprint completion.
+- Delivery consistency.
+
+Do not label individual developers as low-performing based on isolated activity metrics.
+
+---
+
+# 17. RISKS MODULE
+
+Route: /risks
+
+Title:
+Engineering Risk Center
+
+Description:
+"Identify delivery, quality and operational risks before they become larger problems."
+
+## 17.1 Risk summary
+
+Cards:
+- Critical Risks.
+- High Risks.
+- Medium Risks.
+- Resolved Risks.
+
+## 17.2 Risk classification
+
+Categories:
+- Delivery Risk.
+- Code Quality Risk.
+- CI/CD Risk.
+- Sprint Risk.
+- Dependency Risk.
+- Operational Risk.
+
+## 17.3 Risk table
+
+Columns:
+- Risk title.
+- Category.
+- Project.
+- Severity.
+- Impact.
+- Probability.
+- Owner.
+- Status.
+- Detected date.
+
+## 17.4 Risk detail drawer
+
+Include:
+- Risk description.
+- Severity.
+- Impact.
+- Probability.
+- Supporting evidence.
+- Affected project.
+- Suggested mitigation.
+- Assigned owner.
+- Status history.
+
+## 17.5 Risk actions
+
+Implement:
+- Assign owner.
+- Change status.
+- Mark resolved.
+- Filter by severity.
+- Filter by project.
+- Search risks.
+
+All state changes must update the frontend demo state.
+
+Make clear that risk indicators and evidence are illustrative data.
+
+---
+
+# 18. ENGINEERING COPILOT MODULE
+
+Route: /copilot
+
+Title:
+Nexus Engineering Copilot
+
+Purpose:
+An intelligent workspace for asking questions about engineering performance, delivery and software project health.
+
+## 18.1 Layout
+
+Use a two-column or adaptable layout.
+
+LEFT:
+Conversation history sidebar.
+
+MAIN:
+Conversation interface.
+
+## 18.2 Conversation sidebar
+
+Include:
+- New conversation.
+- Search conversations.
+- Recent conversations.
+- Rename conversation.
+- Delete conversation.
+- Selected conversation state.
+
+Persist conversation history in LocalStorage.
+
+## 18.3 Chat interface
+
+Include:
+- Assistant messages.
+- User messages.
+- Message timestamps.
+- Loading indicator.
+- Input field.
+- Send button.
+- Enter to send.
+- Shift + Enter for newline.
+- Copy response.
+- Clear conversation.
+
+## 18.4 Prompt suggestions
+
+Display useful suggestions:
+
+- "Summarize the engineering health of our organization."
+- "Which projects have the highest delivery risks?"
+- "What is causing our PR review delays?"
+- "Explain the current CI/CD health."
+- "Compare delivery performance across projects."
+
+Clicking a suggestion must submit it into the conversation.
+
+## 18.5 Context selectors
+
+Provide optional context filters:
+
+- Workspace.
+- Project.
+- Date range.
+- Integration source.
+
+## 18.6 Demo response engine
+
+There is no real LLM backend in this project.
+
+Build a frontend demonstration response engine that uses contextual mock engineering data and keyword/intent matching.
+
+Provide relevant structured responses for common prompts.
+
+Responses should be able to display:
+- Summary.
+- Important metrics.
+- Evidence references.
+- Affected project.
+- Recommended actions.
+- Related navigation link.
+
+For unsupported questions, respond transparently that the current demo does not have enough context.
+
+Do not pretend a live AI model is connected.
+
+Clearly label Copilot responses as simulated demo responses.
+
+---
+
+# 19. REPORTS MODULE
+
+Route: /reports
+
+Title:
+Engineering Reports
+
+Purpose:
+Provide structured reports about engineering performance and software delivery.
+
+## 19.1 Report overview
+
+Include:
+- Total Reports.
+- Saved Reports.
+- Recent Reports.
+- Scheduled Reports (demo state only).
+
+## 19.2 Report categories
+
+- Engineering Performance.
+- Delivery Performance.
+- Sprint Health.
+- Pull Request Analytics.
+- Code Quality.
+- CI/CD Health.
+- Risk Assessment.
+
+## 19.3 Report listing
+
+Columns:
+- Report name.
+- Category.
+- Project.
+- Created date.
+- Reporting period.
+- Owner.
+- Status.
+- Actions.
+
+## 19.4 Report preview
+
+Clicking a report opens a well-formatted preview page or dialog.
+
+Include:
+- Title.
+- Reporting period.
+- Summary.
+- KPI section.
+- Trend charts.
+- Analysis.
+- Key observations.
+- Recommendations.
+
+## 19.5 Report actions
+
+Implement:
+- Create report.
+- Open report.
+- Rename report.
+- Delete report.
+- Duplicate report.
+- Export CSV.
+- Print-friendly report.
+
+Generate realistic report content from demo data.
+
+Do not claim actual scheduled email delivery.
+
+---
+
+# 20. INTEGRATIONS MODULE
+
+Route: /integrations
+
+This is one of the most important NexusIQ modules.
+
+Title:
+Connected Engineering Ecosystem
+
+Description:
+"Connect your tools and bring your engineering workflows into one intelligence layer."
+
+The UI must clearly demonstrate the ability to switch between GitHub, Jira, SonarQube and Jenkins.
+
+## 20.1 Integration overview
+
+Four primary provider cards:
+
+GITHUB.
+JIRA.
+SONARQUBE.
+JENKINS.
+
+Each card includes:
+- Provider name.
+- Provider icon.
+- Description.
+- Connection state.
+- Last sync.
+- Connected account/workspace.
+- Configure action.
+- View details.
+- Connect or Disconnect action.
+
+## 20.2 Provider navigation
+
+Provide a working provider selector using tabs or a side navigation.
+
+Switching providers must update:
+- Selected provider.
+- Provider heading.
+- Description.
+- Configuration fields.
+- Connection details.
+- Metrics.
+- Sync history.
+- Provider-specific content.
+
+Do not merely change a highlight color while leaving the content unchanged.
+
+## 20.3 GitHub provider details
+
+Include:
+- Organization.
+- Repository selection.
+- Repository count.
+- Active PRs.
+- Commit activity.
+- Review activity.
+- Last sync.
+- Connection status.
+
+Provide a Configure GitHub dialog.
+
+## 20.4 Jira provider details
+
+Include:
+- Jira workspace.
+- Project keys.
+- Active sprint.
+- Open issues.
+- Blocked issues.
+- Backlog metrics.
+- Last sync.
+
+Provide a Configure Jira dialog.
+
+## 20.5 SonarQube provider details
+
+Include:
+- Server URL placeholder.
+- Project association.
+- Quality gate.
+- Coverage.
+- Technical debt.
+- Last analysis.
+
+Provide a Configure SonarQube dialog.
+
+## 20.6 Jenkins provider details
+
+Include:
+- Jenkins server URL placeholder.
+- Pipeline count.
+- Build success rate.
+- Failed builds.
+- Average duration.
+- Recent build status.
+
+Provide a Configure Jenkins dialog.
+
+## 20.7 Integration configuration forms
+
+Forms should include appropriate provider-specific fields.
+
+Examples:
+- Organization.
+- Workspace.
+- Repository.
+- Project key.
+- Server URL.
+- Display name.
+
+Do not ask users to enter actual secrets into an unsecured frontend demo.
+
+For credentials and tokens, display a clear message:
+
+"Secure credential management will be provided through the NexusIQ backend."
+
+## 20.8 Connection simulation
+
+Since there is no backend, all integration actions are simulated.
+
+Support:
+- Connect demo provider.
+- Disconnect demo provider.
+- Switch between providers.
+- View provider details.
+- Edit configuration.
+- Trigger simulated sync.
+- View sync history.
+- Connection success state.
+- Error state.
+- Empty state.
+
+Persist demo connection state in LocalStorage.
+
+Display:
+"Demo integration — no live provider API is connected."
+
+Never claim the external provider is genuinely authenticated.
+
+---
+
+# 21. SETTINGS MODULE
+
+Route: /settings
+
+Title:
+Workspace Settings
+
+Build a complete settings experience.
+
+Use a left settings navigation and right content panel.
+
+Categories:
+
+1. General.
+2. Profile.
+3. Workspace.
+4. Notifications.
+5. Appearance.
+6. Security.
+7. Preferences.
+
+## General settings
+
+- Workspace name.
+- Workspace description.
+- Time zone.
+- Default project.
+
+## Profile settings
+
+- Full name.
+- Email.
+- Role.
+- Avatar placeholder.
+
+## Workspace settings
+
+- Workspace details.
+- Team preferences.
+- Project defaults.
+
+## Notification settings
+
+Use functional toggles for:
+- Risk alerts.
+- Build failures.
+- Sprint updates.
+- Weekly reports.
+- Copilot suggestions.
+
+## Appearance settings
+
+Include:
+- Light mode.
+- Dark mode.
+- System preference.
+- Compact density preference.
+
+The light mode must be fully polished.
+
+Dark mode must be implemented consistently if offered.
+
+## Security settings
+
+Display:
+- Demo authentication status.
+- Session information.
+- A message explaining that production security requires backend authentication.
+
+Do not implement fake password or JWT security features.
+
+Persist user preferences in LocalStorage.
+
+---
+
+# 22. GLOBAL COMPONENT LIBRARY
+
+Build reusable components before implementing individual screens.
+
+Use a consistent component design system.
+
+Suggested organization:
+
+src/
+  app/
+    App.tsx
+    router.tsx
+    providers.tsx
+
+  components/
+    layout/
+      AppShell.tsx
+      Sidebar.tsx
+      Topbar.tsx
+      MobileNavigation.tsx
+      Breadcrumbs.tsx
+      WorkspaceSwitcher.tsx
+      UserMenu.tsx
+
+    ui/
+      Button.tsx
+      IconButton.tsx
+      Card.tsx
+      Badge.tsx
+      Avatar.tsx
+      Tooltip.tsx
+      DropdownMenu.tsx
+      Select.tsx
+      Input.tsx
+      Textarea.tsx
+      Checkbox.tsx
+      Switch.tsx
+      Tabs.tsx
+      Dialog.tsx
+      Drawer.tsx
+      Popover.tsx
+      DataTable.tsx
+      Pagination.tsx
+      Skeleton.tsx
+      EmptyState.tsx
+      ErrorState.tsx
+      Progress.tsx
+      DateRangePicker.tsx
+      SearchInput.tsx
+      FilterBar.tsx
+      PageHeader.tsx
+      SectionHeader.tsx
+      MetricCard.tsx
+      StatusBadge.tsx
+      ConfirmDialog.tsx
+      Toast.tsx
+
+    charts/
+      LineChart.tsx
+      BarChart.tsx
+      AreaChart.tsx
+      DonutChart.tsx
+      Sparkline.tsx
+      ChartTooltip.tsx
+
+    dashboard/
+      KPIGrid.tsx
+      IntegrationOverview.tsx
+      DeliveryOverview.tsx
+      SprintOverview.tsx
+      PROverview.tsx
+      QualityOverview.tsx
+      CICDOverview.tsx
+      NexusInsights.tsx
+      RiskSummary.tsx
+
+    integrations/
+      IntegrationCard.tsx
+      ProviderSelector.tsx
+      ProviderDetails.tsx
+      ConnectionStatus.tsx
+      SyncHistory.tsx
+      IntegrationConfigDialog.tsx
+
+    copilot/
+      ChatSidebar.tsx
+      ChatMessage.tsx
+      ChatInput.tsx
+      SuggestedPrompts.tsx
+      EvidenceCard.tsx
+      CopilotResponse.tsx
+
+    projects/
+      ProjectCard.tsx
+      ProjectTable.tsx
+      ProjectForm.tsx
+      ProjectDetailHeader.tsx
+
+  pages/
+    LandingPage.tsx
+    LoginPage.tsx
+    SignupPage.tsx
+    DashboardPage.tsx
+    ProjectsPage.tsx
+    ProjectDetailPage.tsx
+    DeliveryPage.tsx
+    SprintsPage.tsx
+    PullRequestsPage.tsx
+    QualityPage.tsx
+    CICDPage.tsx
+    TeamsPage.tsx
+    TeamDetailPage.tsx
+    RisksPage.tsx
+    CopilotPage.tsx
+    ReportsPage.tsx
+    ReportDetailPage.tsx
+    IntegrationsPage.tsx
+    SettingsPage.tsx
+    NotFoundPage.tsx
+
+  context/
+    AuthContext.tsx
+    WorkspaceContext.tsx
+    NotificationContext.tsx
+    ThemeContext.tsx
+
+  services/
+    authService.ts
+    projectService.ts
+    engineeringService.ts
+    integrationService.ts
+    reportService.ts
+    copilotService.ts
+    notificationService.ts
+
+  data/
+    demoData.ts
+    projects.ts
+    engineeringMetrics.ts
+    integrations.ts
+    pullRequests.ts
+    sprints.ts
+    risks.ts
+    reports.ts
+    teams.ts
+
+  hooks/
+    useLocalStorage.ts
+    useDebounce.ts
+    usePagination.ts
+    useFilters.ts
+
+  types/
+    auth.ts
+    project.ts
+    engineering.ts
+    integration.ts
+    report.ts
+    risk.ts
+    team.ts
+
+  lib/
+    utils.ts
+    constants.ts
+
+  styles/
+    globals.css
+
+Adapt the exact file structure if a better architecture is required, but maintain the separation of concerns.
+
+Avoid massive monolithic components.
+
+Keep business logic out of visual components whenever possible.
+
+Use strict TypeScript types.
+
+Avoid unnecessary use of any.
+
+---
+
+# 23. DATA MODELS AND DEMO DATA
+
+Create centralized, realistic sample data.
+
+Required entities:
+
+User:
+- id.
+- name.
+- email.
+- role.
+- avatar.
+
+Workspace:
+- id.
+- name.
+- description.
+
+Project:
+- id.
+- name.
+- key.
+- description.
+- owner.
+- teamId.
+- status.
+- priority.
+- progress.
+- health.
+- startDate.
+- targetDate.
+
+Team:
+- id.
+- name.
+- manager.
+- members.
+- projectIds.
+
+Integration:
+- id.
+- provider.
+- status.
+- displayName.
+- connectedAt.
+- lastSyncAt.
+- settings.
+
+PullRequest:
+- id.
+- title.
+- repository.
+- author.
+- reviewer.
+- status.
+- createdAt.
+- reviewTime.
+
+Sprint:
+- id.
+- name.
+- projectId.
+- startDate.
+- endDate.
+- plannedPoints.
+- completedPoints.
+- status.
+
+Build:
+- id.
+- pipeline.
+- repository.
+- branch.
+- status.
+- duration.
+- startedAt.
+
+QualityMetric:
+- projectId.
+- coverage.
+- bugs.
+- vulnerabilities.
+- technicalDebt.
+- qualityGate.
+
+Risk:
+- id.
+- title.
+- category.
+- severity.
+- impact.
+- probability.
+- projectId.
+- owner.
+- status.
+- evidence.
+- mitigation.
+
+Report:
+- id.
+- name.
+- category.
+- projectId.
+- createdAt.
+- period.
+- status.
+
+CopilotConversation:
+- id.
+- title.
+- messages.
+- createdAt.
+- updatedAt.
+
+Use realistic, internally consistent demonstration data.
+
+For example, the dashboard's open PR count should agree with the PR dataset wherever they refer to the same filtered period.
+
+Avoid generating unrelated random values on every render.
+
+Use deterministic seed data.
+
+---
+
+# 24. FUNCTIONALITY REQUIREMENTS
+
+The application must be genuinely interactive.
+
+Do not make a page that only looks functional.
+
+## Global functionality
+
+- Working navigation.
+- Active routes.
+- Protected routes.
+- Search.
+- Dropdown menus.
+- Tabs.
+- Dialogs.
+- Drawers.
+- Toast notifications.
+- Theme switching.
+- Workspace switching.
+- Profile menu.
+- Logout.
+- Mobile navigation.
+
+## Data functionality
+
+- Search datasets.
+- Filter datasets.
+- Sort tables.
+- Paginate large tables.
+- Open detail dialogs.
+- Create records.
+- Edit records.
+- Delete records.
+- Confirm destructive actions.
+- Persist appropriate state.
+
+## Dashboard functionality
+
+- Date filters.
+- Project filters.
+- Refresh.
+- Export.
+- Metric navigation.
+
+## Project functionality
+
+- Create project.
+- Edit project.
+- Delete project.
+- Change project status.
+- Open project details.
+
+## Integration functionality
+
+- Switch providers.
+- Configure demo provider.
+- Connect.
+- Disconnect.
+- Simulate sync.
+- View sync history.
+- Persist demo state.
+
+## Copilot functionality
+
+- Create conversations.
+- Send messages.
+- Submit suggested prompts.
+- Search conversation history.
+- Rename conversations.
+- Delete conversations.
+- Copy responses.
+
+## Reports functionality
+
+- Generate demo report.
+- Save report.
+- Open report.
+- Delete report.
+- Export CSV.
+- Print preview.
+
+## Risk functionality
+
+- Filter risks.
+- Assign owner.
+- Change status.
+- Mark resolved.
+- Open risk details.
+
+Every visible button must have a defined action.
+
+If a feature cannot be meaningfully implemented without an external service, display a clear disabled or demo state with an explanation.
+
+Do not include dead buttons.
+
+---
+
+# 25. LOCAL PERSISTENCE
+
+Use LocalStorage for the demo experience.
+
+Persist:
+
+- Demo authentication session.
+- User preferences.
+- Workspace selection.
+- Theme selection.
+- Projects created by the user.
+- Integration demo states.
+- Copilot conversations.
+- Notifications.
+- Saved reports.
+- Risk changes.
+
+Implement safe parsing and default-value handling.
+
+Avoid corrupting the application if LocalStorage contains invalid data.
+
+Keep services responsible for persistence rather than embedding storage logic throughout page components.
+
+Add a reset-demo-data action in an appropriate settings location.
+
+---
+
+# 26. CHART AND TABLE DESIGN
+
+## Charts
+
+Use Recharts.
+
+Implement:
+- Line charts.
+- Area charts.
+- Bar charts.
+- Stacked bars.
+- Donut charts.
+- Sparklines.
+
+Charts must:
+- Have clear titles.
+- Have meaningful axes.
+- Have readable labels.
+- Include useful tooltips.
+- Use consistent colors.
+- Support responsive containers.
+- Display empty states.
+- Display units correctly.
+- Avoid visual clutter.
+
+Do not use 3D charts.
+
+Do not use unnecessary pie charts when a bar chart is more informative.
+
+Do not use arbitrary gradients on every chart.
+
+## Tables
+
+Every data table should have:
+
+- Clear column headings.
+- Consistent row heights.
+- Appropriate typography.
+- Row hover behavior.
+- Status badges.
+- Sorting.
+- Search or filters where relevant.
+- Pagination when required.
+- Empty state.
+- Loading state.
+- Responsive overflow behavior.
+
+Use a professional compact table design.
+
+---
+
+# 27. MICROINTERACTIONS AND VISUAL POLISH
+
+Implement restrained, polished interaction behavior.
+
+Examples:
+
+- Subtle sidebar transitions.
+- Smooth dropdown opening.
+- Button hover states.
+- Selected tab indicators.
+- Soft card hover transitions.
+- Skeleton loading states.
+- Toast notifications.
+- Dialog entry/exit transitions.
+- Chart hover tooltips.
+- Active navigation indicators.
+- Focus rings.
+- Form validation transitions.
+
+Animation should improve clarity, not distract from data.
+
+Avoid excessive bouncing, floating elements and exaggerated motion.
+
+Respect reduced-motion preferences.
+
+---
+
+# 28. ACCESSIBILITY
+
+Follow practical accessibility standards.
+
+Implement:
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus styles.
+- Accessible forms.
+- Proper field labels.
+- Dialog focus management.
+- Accessible dropdowns.
+- Appropriate contrast.
+- Button labels.
+- Meaningful icon labels.
+- Screen-reader-friendly statuses.
+
+Do not depend on color alone to communicate status.
+
+---
+
+# 29. RESPONSIVE REQUIREMENTS
+
+Optimize primarily for professional desktop usage while supporting tablets and mobiles.
+
+Test these representative viewport widths:
+
+- 1440px desktop.
+- 1280px laptop.
+- 1024px tablet landscape.
+- 768px tablet.
+- 390px mobile.
+- 360px mobile.
+
+At all sizes:
+- No content clipping.
+- No accidental horizontal page scrolling.
+- Tables remain usable.
+- Navigation remains accessible.
+- Charts resize.
+- Forms remain readable.
+- Dialogs fit the viewport.
+- Buttons remain accessible.
+
+---
+
+# 30. IMPLEMENTATION AND EXECUTION RULES
+
+Build the actual application.
+
+Do not respond with only:
+- Design descriptions.
+- Static HTML.
+- A component plan.
+- Screenshots.
+- Pseudocode.
+- A visual-only prototype.
+
+Create the working React application and all necessary source files.
+
+Work in this sequence:
+
+PHASE 1 — PROJECT INITIALIZATION
+
+- Create Vite React TypeScript application.
+- Configure Tailwind CSS correctly.
+- Install dependencies.
+- Configure routing.
+- Configure global styles.
+- Create design tokens.
+
+PHASE 2 — DESIGN SYSTEM
+
+Build:
+- Buttons.
+- Cards.
+- Inputs.
+- Badges.
+- Tables.
+- Dialogs.
+- Drawers.
+- Dropdowns.
+- Tooltips.
+- Toasts.
+- Navigation components.
+- Metric cards.
+- Chart components.
+
+PHASE 3 — GLOBAL APPLICATION SHELL
+
+Build:
+- Sidebar.
+- Topbar.
+- Workspace selector.
+- User menu.
+- Responsive navigation.
+- Breadcrumbs.
+
+PHASE 4 — PUBLIC EXPERIENCE
+
+Build:
+- Landing page.
+- Login.
+- Signup.
+
+PHASE 5 — APPLICATION MODULES
+
+Build every authenticated module specified in this prompt.
+
+PHASE 6 — DATA AND INTERACTIONS
+
+Connect components to centralized mock services and LocalStorage.
+
+Implement all specified interactions.
+
+PHASE 7 — RESPONSIVE AND ACCESSIBILITY REVIEW
+
+Review the application across desktop, tablet and mobile layouts.
+
+PHASE 8 — QUALITY ASSURANCE
+
+Run:
+- npm run build.
+- npm run lint.
+
+Resolve:
+- TypeScript errors.
+- Missing imports.
+- Broken routes.
+- Runtime errors.
+- Unhandled states.
+- Console errors introduced by the implementation.
+- Responsive layout issues.
+
+If an error occurs, diagnose it and fix it rather than hiding it.
+
+---
+
+# 31. NON-NEGOTIABLE RULES
+
+1. Build the application from scratch.
+2. Do not require a user-provided repository.
+3. Do not require user-provided screenshots.
+4. Do not require user-provided reference assets.
+5. Do not generate only a dashboard.
+6. Implement every route in this specification.
+7. Implement the shared component library.
+8. Use React and TypeScript throughout.
+9. Use Tailwind CSS as the primary styling system.
+10. Use a consistent design system.
+11. Do not make all pages look identical.
+12. Give every module its own meaningful information hierarchy.
+13. Implement real frontend behavior for all visible controls.
+14. Do not use fake external integrations.
+15. Do not claim the demo authentication is JWT.
+16. Do not expose credentials or API keys.
+17. Do not invent real engineering evidence.
+18. Do not use unrelated generic admin-dashboard templates.
+19. Avoid giant single-file implementations.
+20. Avoid excessive dependencies.
+21. Keep the application maintainable and API-ready.
+22. Do not sacrifice usability for visual effects.
+23. Do not remove specified pages to finish faster.
+24. Do not stop after generating the landing page or dashboard.
+
+If the environment cannot complete everything in one generation pass, preserve the project structure and continue implementing the remaining modules in subsequent passes. Do not discard completed work.
+
+---
+
+# 32. FINAL ACCEPTANCE CHECKLIST
+
+The application is not considered complete until all of the following are satisfied.
+
+PRODUCT:
+- NexusIQ identity is consistent.
+- Engineering intelligence purpose is clear.
+- The application looks like a mature B2B SaaS platform.
+
+DESIGN:
+- Professional sidebar.
+- Professional topbar.
+- Consistent typography.
+- Consistent colors.
+- Consistent spacing.
+- Consistent cards.
+- Consistent tables.
+- Consistent forms.
+- Proper charts.
+- Proper empty states.
+- Proper loading states.
+
+PAGES:
+- Landing.
+- Login.
+- Signup.
+- Dashboard.
+- Projects.
+- Project details.
+- Delivery.
+- Sprints.
+- Pull Requests.
+- Code Quality.
+- CI/CD.
+- Teams.
+- Team details.
+- Risks.
+- Engineering Copilot.
+- Reports.
+- Report details.
+- Integrations.
+- Settings.
+- Not Found.
+
+FUNCTIONALITY:
+- Navigation works.
+- Authentication demo works.
+- Protected routes work.
+- Logout works.
+- Project CRUD works.
+- Tables work.
+- Search works.
+- Filters work.
+- Sorting works.
+- Pagination works where implemented.
+- Dialogs work.
+- Drawers work.
+- Integration provider switching works.
+- Demo connection states work.
+- Copilot interaction works.
+- Reports can be generated and exported.
+- Risk updates work.
+- Theme preferences work.
+- LocalStorage persistence works.
+- Mobile navigation works.
+
+ENGINEERING:
+- Strict TypeScript.
+- Reusable components.
+- Clear service boundaries.
+- No giant monolithic files.
+- No unnecessary dependencies.
+- No exposed secrets.
+- No unresolved build errors.
+- No broken routes.
+- No major runtime errors.
+
+---
+
+# FINAL PRODUCT VISION
+
+NexusIQ must feel like a real engineering intelligence product.
+
+Imagine an engineering manager opening the dashboard on a Monday morning.
+
+They should immediately understand:
+
+- How their organization is performing.
+- Whether delivery is healthy.
+- Where engineering bottlenecks exist.
+- Which projects need attention.
+- Whether code quality is deteriorating.
+- Whether CI/CD is stable.
+- Which integrations are connected.
+- What actions should be prioritized.
+
+The product should communicate intelligence through structure, evidence, metrics and thoughtful interactions—not through decorative UI.
+
+Build an original, polished, scalable frontend that demonstrates the quality expected from a serious modern B2B engineering SaaS platform.
+
+**Deliver the complete working NexusIQ frontend, not merely its appearance.**
