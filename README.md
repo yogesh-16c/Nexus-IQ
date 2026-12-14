@@ -92,3 +92,9 @@ NexusIQ follows a unidirectional **3-Tier Client Telemetry Architecture** that i
    ```bash
       npm run build
       npm run preview
+
+Markdown
+
+## License
+
+Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for more information.
