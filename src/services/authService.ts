@@ -23,6 +23,44 @@ export const authService = {
     return session;
   },
 
+  loginWithGoogle(payload: { email: string; name?: string }): AuthSession {
+    const cleanEmail = payload.email.trim().toLowerCase();
+    const localPart = cleanEmail.split('@')[0] || 'user';
+    const derivedName =
+      payload.name && payload.name.trim()
+        ? payload.name.trim()
+        : localPart
+            .split(/[._-]+/)
+            .filter(Boolean)
+            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+            .join(' ') || 'Google User';
+
+    const avatar =
+      derivedName
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase() ?? '')
+        .join('') || 'G';
+
+    const user: User = {
+      id: `usr-google-${Date.now()}`,
+      name: derivedName,
+      email: cleanEmail,
+      role: 'VP of Platform Engineering',
+      avatar,
+    };
+
+    const session: AuthSession = {
+      user,
+      workspaceId: authService.getActiveWorkspaceId() || SEED_WORKSPACES[0].id,
+      signedInAt: new Date().toISOString(),
+      mode: 'demo-local',
+    };
+    localStorage.setItem(STORAGE_KEYS.AUTH_SESSION, JSON.stringify(session));
+    return session;
+  },
+
   signupDemo(payload: { name: string; email: string; workspaceName: string }): AuthSession {
     const customWorkspace: Workspace = {
       id: `ws-${Date.now()}`,

@@ -380,7 +380,7 @@ export function ProjectDetailPage() {
             <Card className="space-y-4">
               <h2 className="text-[15px] font-semibold">SonarQube Quality Metrics</h2>
               {quality ? (
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
                   <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
                     <span className="text-[#8A93A4] block">Gate</span>
                     <div className="mt-1"><StatusBadge label={quality.qualityGate} tone={getToneForValue(quality.qualityGate)} /></div>

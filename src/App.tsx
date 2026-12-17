@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
 import { ThemeProvider } from '@/src/context/ThemeContext';
 import { AuthProvider, useAuth } from '@/src/context/AuthContext';
 import { WorkspaceProvider } from '@/src/context/WorkspaceContext';
@@ -28,18 +28,29 @@ import { IntegrationsPage } from '@/src/pages/IntegrationsPage';
 import { SettingsPage } from '@/src/pages/SettingsPage';
 import { NotFoundPage } from '@/src/pages/NotFoundPage';
 
+function getSafeRedirect(raw: string | null): string {
+  if (raw && raw.startsWith('/') && !raw.startsWith('//')) {
+    return raw;
+  }
+  return '/dashboard';
+}
+
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
+  const location = useLocation();
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    const target = `${location.pathname}${location.search}`;
+    return <Navigate to={`/login?redirect=${encodeURIComponent(target)}`} replace />;
   }
   return <AppShell>{children}</AppShell>;
 }
 
 function PublicAuthRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
+  const [searchParams] = useSearchParams();
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    const target = getSafeRedirect(searchParams.get('redirect'));
+    return <Navigate to={target} replace />;
   }
   return <>{children}</>;
 }

@@ -89,7 +89,7 @@ export function QualityPage() {
       </div>
 
       {/* Overview Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <Card padding="sm" className="space-y-1.5">
           <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Quality Gates</span>
           <div className="font-display text-2xl font-bold tabular-nums">{passedCount}/{metrics.length}</div>
@@ -239,7 +239,7 @@ export function QualityPage() {
 
             <div className="space-y-2">
               <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">Issue Severity Breakdown (Demo)</h3>
-              <div className="grid grid-cols-5 gap-2 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
                 {Object.entries(selectedRow.issuesBySeverity).map(([sev, val]) => (
                   <div key={sev} className="p-2.5 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D]">
                     <div className="capitalize text-xs text-[#9299A5]">{sev}</div>

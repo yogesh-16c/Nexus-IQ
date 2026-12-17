@@ -90,11 +90,11 @@ export function MetricCard({
       </div>
 
       {/* Primary Value + Sparkline Row */}
-      <div className="relative z-10 flex items-center justify-between gap-3 min-w-0">
+      <div className="relative z-10 flex items-center justify-between gap-2.5 min-w-0">
         <div className="flex items-baseline gap-1.5 min-w-0">
           <CountUp
             value={value}
-            className="text-[24px] xl:text-[26px] leading-none font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]"
+            className="text-[24px] xl:text-[26px] leading-none font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] whitespace-nowrap"
           />
           {unit && (
             <span className="text-xs font-mono font-medium text-[var(--text-muted)] dark:text-[#8B97AE] whitespace-nowrap">
@@ -107,14 +107,14 @@ export function MetricCard({
       </div>
 
       {/* Footer Delta Row */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pt-1 text-xs">
-        <span className={cn('inline-flex items-center gap-0.5 font-mono font-semibold tabular-nums shrink-0', trendColor)}>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1 text-xs min-w-0">
+        <span className={cn('inline-flex items-center gap-0.5 font-mono font-semibold tabular-nums whitespace-nowrap shrink-0', trendColor)}>
           {trendDirection === 'up' && <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />}
           {trendDirection === 'down' && <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />}
           {deltaText}
         </span>
         {previousPeriodText && (
-          <span className="text-[var(--text-muted)] dark:text-[#707D94] truncate text-right">{previousPeriodText}</span>
+          <span className="text-[var(--text-muted)] dark:text-[#707D94] whitespace-nowrap">{previousPeriodText}</span>
         )}
       </div>
     </Card>

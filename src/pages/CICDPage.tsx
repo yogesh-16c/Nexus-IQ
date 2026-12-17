@@ -81,7 +81,7 @@ export function CICDPage() {
       />
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <Card padding="sm" className="space-y-1.5">
           <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Total Pipelines</span>
           <div className="font-display text-2xl font-bold tabular-nums">{pipelines.length}</div>
@@ -111,7 +111,7 @@ export function CICDPage() {
       </div>
 
       {/* Pipeline Health Cards */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
         {pipelines.map((p) => (
           <Card
             key={p.pipeline}
@@ -120,14 +120,14 @@ export function CICDPage() {
             onClick={() => setPipelineFilter(pipelineFilter === p.pipeline ? 'all' : p.pipeline)}
             className={pipelineFilter === p.pipeline ? 'border-[#E87524] ring-1 ring-[#E87524]/30' : ''}
           >
-            <div className="flex items-start justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#EAEDF2] dark:border-[#242C3A]">
-              <span className="text-xs font-semibold truncate">{p.pipeline}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#EAEDF2] dark:border-[#242C3A] min-w-0">
+              <span className="text-xs font-semibold truncate min-w-0 flex-1">{p.pipeline}</span>
               <StatusBadge label={p.status} tone={getToneForValue(p.status)} />
             </div>
             <div className="text-xs text-[#64748B] font-display font-medium truncate">{p.repository.split('/')[1]}</div>
-            <div className="mt-2 flex items-center justify-between text-xs text-[#697386] dark:text-[#9299A5] tabular-nums">
-              <span>{formatRelativeTime(p.startedAt)}</span>
-              <span>{Math.floor(p.durationSec / 60)}m {p.durationSec % 60}s</span>
+            <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[#697386] dark:text-[#9299A5] tabular-nums">
+              <span className="truncate">{formatRelativeTime(p.startedAt)}</span>
+              <span className="whitespace-nowrap shrink-0">{Math.floor(p.durationSec / 60)}m {p.durationSec % 60}s</span>
             </div>
           </Card>
         ))}

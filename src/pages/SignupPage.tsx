@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -45,6 +45,17 @@ export function SignupPage() {
   const { signupDemo } = useAuth();
   const { pushToast } = useNotifications();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const rawRedirect = searchParams.get('redirect');
+  const redirectTarget =
+    rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+      ? rawRedirect
+      : '/dashboard';
+  const loginPath =
+    redirectTarget !== '/dashboard'
+      ? `/login?redirect=${encodeURIComponent(redirectTarget)}`
+      : '/login';
 
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -84,7 +95,7 @@ export function SignupPage() {
         variant: 'success',
       });
       setSubmitting(false);
-      window.setTimeout(() => navigate('/dashboard'), 600);
+      window.setTimeout(() => navigate(redirectTarget, { replace: true }), 600);
     }, 350);
   };
 
@@ -243,7 +254,7 @@ export function SignupPage() {
 
           <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#9299A5]">
             Already have a session?{' '}
-            <Link to="/login" className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
+            <Link to={loginPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
               Sign in
             </Link>
           </p>

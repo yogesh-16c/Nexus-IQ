@@ -194,7 +194,7 @@ export function SprintsPage() {
           />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
           {[
             { label: 'Velocity', a: `${sprint.completedPoints} pts`, b: `${compareSprint.completedPoints} pts` },
             { label: 'Completion', a: `${completionPct}%`, b: `${Math.round((compareSprint.completedPoints / compareSprint.plannedPoints) * 100)}%` },

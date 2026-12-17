@@ -342,7 +342,7 @@ export function DashboardPage() {
 
       {/* 6 KPI Cards with CountUp & Inline SVG Sparklines (with shimmer skeleton when switching scope) */}
       {switchingScope ? (
-        <section aria-label="Loading KPIs" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <section aria-label="Loading KPIs" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
           {Array.from({ length: 6 }).map((_, idx) => (
             <Card key={idx} padding="sm" className="p-4 sm:p-5 space-y-4">
               <Skeleton className="h-4 w-24" />
@@ -355,7 +355,7 @@ export function DashboardPage() {
           ))}
         </section>
       ) : (
-        <section aria-label="Key Engineering KPIs" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <section aria-label="Key Engineering KPIs" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
           <MetricCard
             label="Active Projects"
             value={activeProjectsCount}
@@ -530,11 +530,11 @@ export function DashboardPage() {
                 onClick={() => navigate(`/integrations?provider=${item.provider}`)}
                 className="flex flex-col justify-between gap-4"
               >
-                <div className="relative z-10 flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative z-10 flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
                     <ProviderIcon provider={item.provider} />
                     <div className="min-w-0">
-                      <h3 className="text-sm font-semibold text-[#1D222B] dark:text-[#F1F5F9]">{item.name}</h3>
+                      <h3 className="text-sm font-semibold text-[#1D222B] dark:text-[#F1F5F9] truncate">{item.name}</h3>
                       <p className="text-[13px] font-display font-medium text-[#64748B] dark:text-[#8B97AE] truncate tabular-nums">
                         Sync {item.lastSyncAt ? formatRelativeTime(item.lastSyncAt) : 'Not synced'}
                       </p>
@@ -593,8 +593,8 @@ export function DashboardPage() {
         </Card>
 
         <Card className="xl:col-span-5 flex flex-col gap-4">
-          <div className="flex items-start justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
-            <div className="space-y-0.5">
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
+            <div className="space-y-0.5 min-w-0">
               <h2 className="text-[15px] font-semibold">Sprint Health · {activeSprint.name.split('—')[0].trim()}</h2>
               <p className="text-[13px] font-display font-medium text-[#475569] dark:text-[#94A3B8] tabular-nums">
                 {activeSprint.completedPoints} of {activeSprint.plannedPoints} pts ({sprintPct}%)
@@ -607,7 +607,7 @@ export function DashboardPage() {
 
           <Progress value={sprintPct} tone={sprintBlockedTasks > 0 ? 'warning' : 'success'} />
 
-          <div className="grid grid-cols-3 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Completed</span>
               <span className="font-mono text-sm font-bold tabular-nums">{sprintCompletedTasks} tasks</span>
@@ -726,22 +726,22 @@ export function DashboardPage() {
             </div>
             <Progress value={Number(avgCoverage)} tone={Number(avgCoverage) >= 80 ? 'success' : 'warning'} />
           </div>
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Quality Gates</span>
               <span className="font-mono text-base font-bold tabular-nums">
                 {qualityMetrics.filter((q) => q.qualityGate === 'Passed').length}/{qualityMetrics.length} Passed
               </span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Avg Coverage</span>
               <span className="font-mono text-base font-bold tabular-nums">{avgCoverage}%</span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Technical Debt</span>
               <span className="font-mono text-base font-bold tabular-nums">{totalDebt}h</span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Bugs / Vulns</span>
               <span className="font-mono text-base font-bold tabular-nums">
                 {totalBugs} / {totalVulns}
@@ -751,7 +751,7 @@ export function DashboardPage() {
         </Card>
 
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
             <h2 className="text-[15px] font-semibold flex items-center gap-2.5">
               <span className="w-9 h-8 rounded-lg bg-gradient-to-b from-[#FFF4EB] to-[#FFE7D4] dark:from-[#402515] dark:to-[#2E1A0E] border border-[#F8C398] dark:border-[#7A4421] text-[#D4550C] dark:text-[#FB923C] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
                 <Workflow className="w-4 h-4 stroke-[2.15]" />
@@ -769,22 +769,22 @@ export function DashboardPage() {
             </div>
             <Progress value={Number(buildPassRate)} tone={Number(buildPassRate) >= 85 ? 'success' : 'warning'} />
           </div>
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Build Success Rate</span>
               <span className="font-mono text-base font-bold tabular-nums">{buildPassRate}%</span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Failed Builds</span>
               <span className="font-mono text-base font-bold text-[#D9534F] tabular-nums">{failedBuilds}</span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Avg Duration</span>
               <span className="font-mono text-base font-bold tabular-nums">
                 {Math.floor(avgBuildSec / 60)}m {avgBuildSec % 60}s
               </span>
             </div>
-            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[#E3E7EF] dark:border-white/10 space-y-1 min-w-0">
               <span className="text-[#8A93A4] dark:text-[#707D94] block">Total Runs</span>
               <span className="font-mono text-base font-bold tabular-nums">{builds.length}</span>
             </div>
@@ -792,7 +792,7 @@ export function DashboardPage() {
         </Card>
 
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10">
             <h2 className="text-[15px] font-semibold flex items-center gap-2.5">
               <span className="w-9 h-8 rounded-lg bg-gradient-to-b from-[#FFF0F0] to-[#FDE2E2] dark:from-[#3D1A1C] dark:to-[#2B1214] border border-[#F6B4B4] dark:border-[#752D30] text-[#C83733] dark:text-[#F87171] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-4 h-4 stroke-[2.15]" />
@@ -805,7 +805,7 @@ export function DashboardPage() {
               View all risks →
             </Link>
           </div>
-          <div className="grid grid-cols-3 gap-2.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <div className="p-3 rounded-lg bg-[#FEF2F2] dark:bg-[#311A1B] border border-[#F8CCCC] dark:border-[#4E2627] space-y-1">
               <span className="text-[#B93A37] dark:text-[#F87171] block">Critical</span>
               <span className="font-mono text-lg font-bold text-[#B93A37] dark:text-[#F87171] tabular-nums">
@@ -851,7 +851,7 @@ export function DashboardPage() {
           {stageFilteredInsights.map((insight) => (
             <Card key={insight.id} spotlight className="flex flex-col justify-between gap-3">
               <div className="relative z-10 space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <StatusBadge label={insight.severity} tone={getToneForValue(insight.severity)} />
                   <span className="text-[13px] font-display font-semibold text-[#64748B]">{insight.affectedProjectName}</span>
                 </div>

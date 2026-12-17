@@ -392,17 +392,17 @@ export function NexusDonutChart({
       </div>
 
       {/* Separated structured legend below donut ring */}
-      <div className="pt-3 border-t border-[var(--border-subtle)] dark:border-white/10 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+      <div className="pt-3 border-t border-[var(--border-subtle)] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
         {data.map((entry, idx) => (
           <div key={entry.name} className="flex items-center justify-between gap-2 min-w-0">
-            <span className="flex items-center gap-1.5 text-[var(--text-secondary)] dark:text-[#A1ADC2] truncate">
+            <span className="flex items-center gap-1.5 text-[var(--text-secondary)] dark:text-[#A1ADC2] min-w-0">
               <span
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: resolveLightSliceColor(entry.color, idx, isDark) }}
               />
               <span className="truncate">{entry.name}</span>
             </span>
-            <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums shrink-0">
+            <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums shrink-0 whitespace-nowrap">
               {entry.value}
               {unit}
             </span>
@@ -538,8 +538,8 @@ export function EngineeringInvestmentBar({
         })}
       </div>
 
-      {/* Category Pills Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      {/* Category Cards Grid (2x2 on tablet/desktop prevents cramped wrapping inside half-width cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {categories.map((cat, idx) => {
           const isActive = active?.id === cat.id;
           const delta = cat.percentage - cat.targetPercentage;
@@ -552,28 +552,31 @@ export function EngineeringInvestmentBar({
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => onSelect?.(selectedId === cat.id ? null : cat.id)}
               className={cn(
-                'text-left p-3 rounded-lg border transition-all duration-150 active:scale-[0.98] cursor-pointer',
+                'text-left p-3.5 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2',
                 isActive
                   ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-blue-200 dark:border-white/25 shadow-xs'
                   : 'bg-[var(--bg-surface)] dark:bg-[#0E1320] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
               )}
             >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] truncate">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <span className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] min-w-0">
                   <span
                     className="w-2.5 h-2.5 rounded-sm shrink-0"
                     style={{ backgroundColor: color }}
                   />
                   <span className="truncate">{cat.label}</span>
                 </span>
+                <span className="font-display text-xs font-medium text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap shrink-0">
+                  {cat.fte.toFixed(1)} FTE
+                </span>
               </div>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-lg font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                <span className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
                   {cat.percentage}%
                 </span>
                 <span
                   className={cn(
-                    'font-display text-xs tabular-nums font-semibold',
+                    'font-display text-xs tabular-nums font-semibold whitespace-nowrap',
                     delta >= 0
                       ? 'text-emerald-700 dark:text-[#34D399]'
                       : 'text-amber-700 dark:text-[#F5B335]'
@@ -589,10 +592,10 @@ export function EngineeringInvestmentBar({
 
       {/* Live Hover Breakdown Callout */}
       {active && (
-        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
             <span
-              className="w-2.5 h-2.5 rounded-full shrink-0"
+              className="w-2.5 h-2.5 rounded-full shrink-0 mt-1 sm:mt-0"
               style={{
                 backgroundColor: getBarColor(
                   active,
@@ -600,12 +603,14 @@ export function EngineeringInvestmentBar({
                 ),
               }}
             />
-            <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] whitespace-nowrap">
-              {active.label}:
-            </span>
-            <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2] truncate">{active.summary}</span>
+            <p className="min-w-0 leading-relaxed text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+              <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] mr-1.5">
+                {active.label}:
+              </span>
+              {active.summary}
+            </p>
           </div>
-          <div className="flex items-center gap-4 font-display font-medium tabular-nums text-xs shrink-0">
+          <div className="flex items-center gap-4 font-display font-medium tabular-nums text-xs shrink-0 whitespace-nowrap">
             <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">
               Effort:{' '}
               <strong className="text-[var(--text-primary)] dark:text-[#F1F5F9]">
@@ -666,17 +671,17 @@ export function SdlcBottleneckBar({
   return (
     <div className="space-y-4">
       {/* Proportional Flow Bar */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">
             Click or hover any SDLC phase to inspect latency &amp; filter risks
           </span>
-          <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums">
+          <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
             Total End-to-End: {totalHours.toFixed(1)}h
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {stages.map((stage, idx) => {
             const sharePct = Math.round((stage.hours / totalHours) * 100);
             const isSelected = selectedStageId === stage.id;
@@ -697,7 +702,7 @@ export function SdlcBottleneckBar({
                 onMouseLeave={() => setHoveredStage(null)}
                 onClick={() => onSelectStage(isSelected ? null : stage.id)}
                 className={cn(
-                  'text-left p-3.5 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer space-y-2',
+                  'text-left p-3.5 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2.5',
                   isSelected
                     ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-[var(--accent-primary)] dark:border-[#F48638] ring-1 ring-[#2563EB]/25 dark:ring-[#E87524]/30'
                     : isFocused
@@ -705,22 +710,24 @@ export function SdlcBottleneckBar({
                     : 'bg-[var(--bg-surface)] dark:bg-[#0E1320] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
                 )}
               >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-display font-semibold text-[var(--text-muted)] dark:text-[#707D94] tabular-nums">
+                <div className="flex items-center justify-between gap-2 text-xs min-w-0">
+                  <span className="font-display font-semibold text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap">
                     0{idx + 1} · {sharePct}%
                   </span>
-                  <span className={cn('font-semibold', statusTextClass)}>{stage.status}</span>
+                  <span className={cn('font-semibold whitespace-nowrap shrink-0', statusTextClass)}>
+                    {stage.status}
+                  </span>
                 </div>
 
-                <div className="font-semibold text-[14px] text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">
+                <div className="font-semibold text-[15px] text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">
                   {stage.label}
                 </div>
 
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-xl font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                  <span className="font-display text-xl font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
                     {stage.hours.toFixed(1)}h
                   </span>
-                  <span className="font-display font-medium text-xs text-[var(--text-muted)] dark:text-[#707D94] tabular-nums">
+                  <span className="font-display font-medium text-xs text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap">
                     SLA ≤ {stage.slaHours}h
                   </span>
                 </div>
@@ -742,9 +749,9 @@ export function SdlcBottleneckBar({
 
       {/* Active Stage Diagnostic Bar */}
       {focused && (
-        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="space-y-0.5 min-w-0 flex-1">
-            <div className="flex items-center gap-2">
+        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="space-y-1 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: getStageColor(focused) }}
@@ -758,11 +765,11 @@ export function SdlcBottleneckBar({
                 </span>
               )}
             </div>
-            <p className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">{focused.detail}</p>
+            <p className="text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-relaxed">{focused.detail}</p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="font-display font-medium text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <span className="font-display font-medium text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] whitespace-nowrap">
               Focus: <strong className="text-[var(--text-primary)] dark:text-[#F1F5F9]">{focused.ownerHint}</strong>
             </span>
             {selectedStageId && (

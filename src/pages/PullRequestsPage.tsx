@@ -145,7 +145,7 @@ export function PullRequestsPage() {
       />
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         <Card padding="sm" className="space-y-1.5">
           <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Open PRs</span>
           <div className="font-display text-2xl font-bold tabular-nums">{stageCounts.Open + stageCounts['Review Pending']}</div>
@@ -179,30 +179,30 @@ export function PullRequestsPage() {
           </div>
           <span className="text-xs text-[#9299A5]">Click a stage to filter table</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-stretch">
           {STAGES.map((stage, idx) => {
             const active = statusFilter === stage;
             const count = stageCounts[stage];
             const pct = allPrs.length ? Math.round((count / allPrs.length) * 100) : 0;
             const accent = STAGE_ACCENTS[stage];
             return (
-              <div key={stage} className="flex items-center gap-2">
+              <div key={stage} className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => setStatusFilter(active ? 'all' : stage)}
                   className={cn(
-                    'flex-1 h-full min-h-[108px] p-4 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-between gap-3',
+                    'flex-1 h-full min-h-[108px] p-4 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-between gap-3 min-w-0',
                     active
                       ? 'border-[#E87524] bg-[#FFF3E9] dark:bg-[#312015]'
                       : 'border-[#E5E8ED] dark:border-[#262E3D] bg-[#F9FAFB] dark:bg-[#1C222D] hover:border-[#CFD5DF] dark:hover:border-[#39455A]'
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#697386] dark:text-[#A6B0C2]">
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#697386] dark:text-[#A6B0C2] truncate">
                       <span className={cn('w-2 h-2 rounded-full shrink-0', accent.dot)} />
-                      {stage}
+                      <span className="truncate">{stage}</span>
                     </span>
-                    <span className="text-xs font-display font-semibold text-[#64748B] tabular-nums">{pct}%</span>
+                    <span className="text-xs font-display font-semibold text-[#64748B] tabular-nums shrink-0">{pct}%</span>
                   </div>
                   <div className="font-display text-2xl font-bold tabular-nums text-[#252A34] dark:text-[#F1F4F9]">
                     {count}
@@ -212,7 +212,7 @@ export function PullRequestsPage() {
                   </div>
                 </button>
                 {idx < STAGES.length - 1 && (
-                  <ArrowRight className="w-4 h-4 text-[#9299A5] hidden sm:block shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#9299A5] hidden xl:block shrink-0" />
                 )}
               </div>
             );

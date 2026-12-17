@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, ShieldAlert } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldAlert } from 'lucide-react';
 import { NexusLogo } from '@/src/components/ui/NexusLogo';
 import { Button } from '@/src/components/ui/Button';
+import { Dialog } from '@/src/components/ui/Dialog';
 import { Input } from '@/src/components/ui/Input';
 import { BackButton } from '@/src/components/ui/BackButton';
 import { ThemeToggle } from '@/src/components/ui/ThemeToggle';
@@ -20,14 +21,68 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
+const PRESET_GMAIL_ACCOUNTS = [
+  {
+    name: 'Elena Vance',
+    email: 'elena.vance.eng@gmail.com',
+    role: 'VP of Platform Engineering',
+    initials: 'EV',
+  },
+  {
+    name: 'Alex Rivera',
+    email: 'alex.rivera.dev@gmail.com',
+    role: 'Staff Platform Engineer',
+    initials: 'AR',
+  },
+];
+
+function GoogleGIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6.01-2.19-6.99-5.14H1.01v3.14C3.05 21.22 7.21 24 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.01 14.03a7.17 7.17 0 0 1 0-4.06V6.83H1.01a11.98 11.98 0 0 0 0 10.34l4-3.14Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.83c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.78 1.01 6.83l4 3.14c.98-2.95 3.74-5.14 6.99-5.14Z"
+      />
+    </svg>
+  );
+}
+
 export function LoginPage() {
-  const { loginDemo } = useAuth();
+  const { loginDemo, loginWithGoogle } = useAuth();
   const { pushToast } = useNotifications();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const rawRedirect = searchParams.get('redirect');
+  const redirectTarget =
+    rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+      ? rawRedirect
+      : '/dashboard';
+  const signupPath =
+    redirectTarget !== '/dashboard'
+      ? `/signup?redirect=${encodeURIComponent(redirectTarget)}`
+      : '/signup';
 
   const [showPassword, setShowPassword] = useState(false);
   const [forgotNotice, setForgotNotice] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const [googleDialogOpen, setGoogleDialogOpen] = useState(false);
+  const [gmailInput, setGmailInput] = useState('');
+  const [gmailName, setGmailName] = useState('');
+  const [gmailError, setGmailError] = useState('');
 
   const {
     register,
@@ -52,7 +107,7 @@ export function LoginPage() {
         variant: 'success',
       });
       setSubmitting(false);
-      navigate('/dashboard');
+      navigate(redirectTarget, { replace: true });
     }, 350);
   };
 
@@ -66,8 +121,35 @@ export function LoginPage() {
         variant: 'success',
       });
       setSubmitting(false);
-      navigate('/dashboard');
+      navigate(redirectTarget, { replace: true });
     }, 250);
+  };
+
+  const completeGoogleSignIn = (email: string, name?: string) => {
+    setSubmitting(true);
+    setGoogleDialogOpen(false);
+    window.setTimeout(() => {
+      const session = loginWithGoogle({ email, name });
+      pushToast({
+        title: 'Signed in with Google',
+        description: `Continuing with Gmail account ${session.user.email}`,
+        variant: 'success',
+      });
+      setSubmitting(false);
+      navigate(redirectTarget, { replace: true });
+    }, 250);
+  };
+
+  const handleCustomGmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const normalized = gmailInput.trim().toLowerCase();
+    const validGmail = /^[a-z0-9._%+-]+@(gmail\.com|googlemail\.com)$/i.test(normalized);
+    if (!validGmail) {
+      setGmailError('Please enter a valid Gmail address (e.g., name@gmail.com).');
+      return;
+    }
+    setGmailError('');
+    completeGoogleSignIn(normalized, gmailName.trim() || undefined);
   };
 
   return (
@@ -213,6 +295,29 @@ export function LoginPage() {
                 <Lock className="w-3.5 h-3.5" />
                 <span>Sign in</span>
               </Button>
+
+              <div className="relative py-1 flex items-center">
+                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+                <span className="px-2.5 text-xs font-medium text-[var(--text-muted)] dark:text-[#9299A5] whitespace-nowrap">
+                  or continue with
+                </span>
+                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  setGmailError('');
+                  setGoogleDialogOpen(true);
+                }}
+                disabled={submitting}
+              >
+                <GoogleGIcon className="w-4 h-4 shrink-0" />
+                <span>Continue with Google (Gmail)</span>
+              </Button>
+
               <Button
                 type="button"
                 variant="outline"
@@ -228,12 +333,97 @@ export function LoginPage() {
 
           <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#9299A5]">
             New to NexusIQ?{' '}
-            <Link to="/signup" className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
+            <Link to={signupPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
               Create a demo workspace
             </Link>
           </p>
         </div>
       </div>
+
+      {/* Google Sign-In / Gmail Account Chooser Dialog */}
+      <Dialog
+        open={googleDialogOpen}
+        onClose={() => setGoogleDialogOpen(false)}
+        title="Sign in with Google"
+        description="Choose a Gmail account to continue to your NexusIQ engineering workspace."
+        size="sm"
+      >
+        <div className="space-y-5">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[#8B97AE]">
+              Saved Gmail Accounts
+            </p>
+            <div className="space-y-2">
+              {PRESET_GMAIL_ACCOUNTS.map((acct) => (
+                <button
+                  key={acct.email}
+                  type="button"
+                  onClick={() => completeGoogleSignIn(acct.email, acct.name)}
+                  className="w-full p-3 rounded-xl border border-[var(--border-subtle)] dark:border-[#262E3D] bg-[var(--bg-surface-subtle)] dark:bg-[#1C222D] hover:border-[var(--accent-primary)] dark:hover:border-[#E87524] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-full bg-[var(--accent-primary)] dark:bg-[#E87524] text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
+                      {acct.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-semibold text-[var(--text-primary)] dark:text-[#F1F4F9] truncate">
+                        {acct.name}
+                      </div>
+                      <div className="text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2] truncate">
+                        {acct.email}
+                      </div>
+                    </div>
+                  </div>
+                  <GoogleGIcon className="w-4 h-4 shrink-0" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative flex items-center">
+            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+            <span className="px-2.5 text-xs text-[var(--text-muted)] dark:text-[#8B97AE] whitespace-nowrap">
+              or use another Gmail
+            </span>
+            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+          </div>
+
+          <form onSubmit={handleCustomGmailSubmit} className="space-y-3" noValidate>
+            <Input
+              label="Gmail Address"
+              type="email"
+              placeholder="you@gmail.com"
+              value={gmailInput}
+              onChange={(e) => {
+                setGmailInput(e.target.value);
+                if (gmailError) setGmailError('');
+              }}
+              error={gmailError}
+            />
+            <Input
+              label="Full Name (optional)"
+              type="text"
+              placeholder="Jordan Taylor"
+              value={gmailName}
+              onChange={(e) => setGmailName(e.target.value)}
+            />
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setGoogleDialogOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" size="sm">
+                <Mail className="w-3.5 h-3.5" />
+                <span>Continue with Gmail</span>
+              </Button>
+            </div>
+          </form>
+        </div>
+      </Dialog>
     </div>
   );
 }

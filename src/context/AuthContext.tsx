@@ -7,6 +7,7 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   preferences: UserPreferences;
   loginDemo: (email?: string) => AuthSession;
+  loginWithGoogle: (payload: { email: string; name?: string }) => AuthSession;
   signupDemo: (payload: { name: string; email: string; workspaceName: string }) => AuthSession;
   updateUser: (partial: Partial<User>) => void;
   updatePreferences: (partial: Partial<UserPreferences>) => void;
@@ -21,6 +22,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const loginDemo = (email?: string) => {
     const next = authService.loginDemo(email);
+    setSession(next);
+    return next;
+  };
+
+  const loginWithGoogle = (payload: { email: string; name?: string }) => {
+    const next = authService.loginWithGoogle(payload);
     setSession(next);
     return next;
   };
@@ -53,6 +60,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: Boolean(session),
         preferences,
         loginDemo,
+        loginWithGoogle,
         signupDemo,
         updateUser,
         updatePreferences,

@@ -20,7 +20,6 @@ import {
 import { NexusLogo } from '@/src/components/ui/NexusLogo';
 import { ProviderIcon } from '@/src/components/ui/ProviderIcon';
 import { Button } from '@/src/components/ui/Button';
-import { ThemeToggle } from '@/src/components/ui/ThemeToggle';
 import { useAuth } from '@/src/context/AuthContext';
 import { cn } from '@/src/lib/utils';
 
@@ -210,7 +209,7 @@ function MarqueeIntegrationBadge({ name }: { name: 'GitHub' | 'Jira' | 'Linear' 
 }
 
 export function LandingPage() {
-  const { isAuthenticated, loginDemo } = useAuth();
+  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -234,7 +233,8 @@ export function LandingPage() {
 
   const handleLaunchApp = (targetRoute = '/dashboard') => {
     if (!isAuthenticated) {
-      loginDemo();
+      navigate(`/login?redirect=${encodeURIComponent(targetRoute)}`);
+      return;
     }
     navigate(targetRoute);
   };
@@ -303,7 +303,6 @@ export function LandingPage() {
           </nav>
 
           <div className="hidden md:flex items-center gap-3 shrink-0">
-            <ThemeToggle />
             <Link
               to={isAuthenticated ? '/dashboard' : '/login'}
               className="text-[13px] font-medium text-[var(--text-primary)] dark:text-[#E2E8F0] hover:text-[var(--accent-primary)] dark:hover:text-[#E87524] px-2.5 py-2 transition-colors whitespace-nowrap shrink-0"
@@ -317,7 +316,6 @@ export function LandingPage() {
           </div>
 
           <div className="md:hidden flex items-center gap-2 shrink-0">
-            <ThemeToggle />
             <button
               type="button"
               aria-label="Toggle menu"
@@ -338,8 +336,10 @@ export function LandingPage() {
               <a href="#live-demo" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Live Demo</a>
             </div>
             <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-subtle)] dark:border-white/10">
-              <Link to="/login" className="flex-1">
-                <Button variant="outline" className="w-full" size="sm">Sign in</Button>
+              <Link to={isAuthenticated ? '/dashboard' : '/login'} className="flex-1">
+                <Button variant="outline" className="w-full" size="sm">
+                  {isAuthenticated ? 'Workspace' : 'Sign in'}
+                </Button>
               </Link>
               <Button className="flex-1" size="sm" onClick={() => handleLaunchApp('/dashboard')}>
                 Launch App
@@ -357,60 +357,125 @@ export function LandingPage() {
           className="pointer-events-none absolute inset-x-0 -top-24 h-[520px] bg-[radial-gradient(ellipse_60%_55%_at_22%_10%,rgba(37,99,235,0.11),transparent_70%),radial-gradient(ellipse_55%_50%_at_78%_12%,rgba(13,148,136,0.10),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.12),rgba(232,117,36,0.06)_40%,transparent_70%)]"
         />
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 space-y-12">
-          {/* Asymmetric Executive Headline & Value Story */}
-          <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] dark:text-[#F48638]">
-                Software Engineering Intelligence Platform
-              </p>
-              <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[54px] leading-[1.06] font-extrabold tracking-tight text-[var(--text-primary)] dark:text-white text-balance">
-                Turn engineering activity into predictable delivery.
-              </h1>
-              <p className="text-[16px] sm:text-[17px] text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-relaxed max-w-2xl">
-                Connect GitHub, Jira, Linear, Jenkins, and SonarQube to measure AI impact, unblock pull request flow, and align roadmap investments without developer surveillance.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button size="lg" onClick={() => handleLaunchApp('/dashboard')}>
-                  <span>Launch Interactive Workspace</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-                <a href="#live-demo">
-                  <Button size="lg" variant="outline">
-                    Explore Product Sandbox
-                  </Button>
-                </a>
-              </div>
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 space-y-12">
+          {/* Centered Executive Headline & Value Story with Flanking Metric Cards */}
+          <div className="space-y-7 text-center">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[var(--accent-soft)] dark:bg-[#162C4E] border border-blue-200/80 dark:border-blue-400/25 text-xs font-display font-bold uppercase tracking-wider text-[var(--accent-primary)] dark:text-[#60A5FA]">
+              Software Engineering Intelligence Platform
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#0E1320]/90 shadow-[var(--shadow-card)] space-y-1.5">
-                <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2]">Median PR Cycle Time</span>
-                <div className="font-mono text-2xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums flex items-baseline gap-2">
+            <div className="space-y-4 max-w-3xl mx-auto">
+              <h1 className="font-display text-[36px] sm:text-[50px] lg:text-[56px] leading-[1.06] font-extrabold tracking-tight text-[var(--text-primary)] dark:text-white text-balance">
+                Turn engineering activity into predictable delivery.
+              </h1>
+              <p className="text-[15px] sm:text-[17px] text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-relaxed max-w-2xl mx-auto">
+                Connect GitHub, Jira, Linear, Jenkins, and SonarQube to measure AI impact, unblock pull request flow, and align roadmap investments without developer surveillance.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[235px_minmax(0,1fr)_235px] xl:grid-cols-[250px_minmax(0,1fr)_250px] gap-6 items-center pt-1">
+              {/* Left Flanking KPI Card */}
+              <div className="order-2 lg:order-1 p-4 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#0E1320]/90 shadow-[var(--shadow-card)] space-y-1.5 text-left">
+                <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] block">
+                  Median PR Cycle Time
+                </span>
+                <div className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums flex items-baseline gap-2">
                   <span>1.8d</span>
-                  <span className="text-xs font-semibold text-emerald-700 dark:text-[#22C58B] inline-flex items-center">
+                  <span className="text-xs font-semibold text-teal-700 dark:text-[#22C58B] inline-flex items-center">
                     <ArrowDownRight className="w-3.5 h-3.5" />24%
                   </span>
                 </div>
-                <span className="text-xs text-[var(--text-muted)] dark:text-[#707D94]">Across 6 active services</span>
+                <span className="text-xs text-[var(--text-muted)] dark:text-[#8B97AE] block">
+                  Across 6 active services
+                </span>
               </div>
-              <div className="p-4 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#0E1320]/90 shadow-[var(--shadow-card)] space-y-1.5">
-                <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2]">AI-Assisted Code Share</span>
-                <div className="font-mono text-2xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums flex items-baseline gap-2">
+
+              {/* Center CTAs + Inline Integration Logos */}
+              <div className="order-1 lg:order-2 flex flex-col items-center gap-7">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Button size="lg" onClick={() => handleLaunchApp('/dashboard')}>
+                    <span>Launch Interactive Workspace</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                  <a href="#live-demo">
+                    <Button size="lg" variant="outline">
+                      Explore Product Sandbox
+                    </Button>
+                  </a>
+                </div>
+
+                {/* Inline Stack Logo Strip */}
+                <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+                  <span className="inline-flex items-center gap-2 text-sm font-display font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                      />
+                    </svg>
+                    <span>GitHub</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-display font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                    <svg className="w-5 h-5 text-[var(--accent-primary)] dark:text-[#60A5FA]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M11.53 2c0 2.4 1.97 4.35 4.35 4.35h1.78v1.7c0 2.4 1.94 4.34 4.34 4.35V2.84a.84.84 0 0 0-.84-.84h-9.63ZM6.77 6.8a4.362 4.362 0 0 0 4.34 4.34h1.8v1.72a4.362 4.362 0 0 0 4.34 4.34V7.63a.84.84 0 0 0-.83-.83H6.77ZM2 11.6c0 2.4 1.95 4.34 4.35 4.35h1.78v1.72c.01 2.39 1.95 4.33 4.35 4.33v-9.56a.84.84 0 0 0-.84-.84H2Z" />
+                    </svg>
+                    <span>Jira</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-display font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                    <svg className="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3.17 13.38a9.97 9.97 0 0 0 7.45 7.45l-7.45-7.45Zm-1.08-3.04a10.03 10.03 0 0 0 .25 2.02l9.3 9.3c.66.15 1.34.24 2.02.25L2.09 10.34Zm1.55-3.44 13.46 13.46c.5-.26.98-.57 1.43-.91L4.55 5.47c-.34.45-.65.93-.91 1.43ZM7.01 3.74l13.25 13.25A9.97 9.97 0 0 0 7.01 3.74Z" />
+                    </svg>
+                    <span>Linear</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-display font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                    <svg className="w-5 h-5 text-[#D4550C] dark:text-[#FB923C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="6" cy="6" r="2.5" />
+                      <circle cx="18" cy="12" r="2.5" />
+                      <circle cx="6" cy="18" r="2.5" />
+                      <path d="M8.5 6h3.5a2 2 0 0 1 2 2v4h1.5" />
+                      <path d="M8.5 18h3.5a2 2 0 0 0 2-2v-4" />
+                    </svg>
+                    <span>Jenkins</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-display font-bold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                    <svg className="w-5 h-5 text-[#0D9488] dark:text-[#34D399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                      <path d="M4 18c0-6.627 5.373-12 12-12" />
+                      <path d="M8 18c0-4.418 3.582-8 8-8" />
+                      <path d="M12 18c0-2.21 1.79-4 4-4" />
+                      <circle cx="16.5" cy="17.5" r="1.7" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>SonarQube</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Flanking KPI Card */}
+              <div className="order-3 p-4 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#0E1320]/90 shadow-[var(--shadow-card)] space-y-1.5 text-left">
+                <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] block">
+                  AI-Assisted Code Share
+                </span>
+                <div className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums flex items-baseline gap-2">
                   <span>42%</span>
                   <span className="text-xs font-semibold text-[var(--accent-primary)] dark:text-[#56A3F5] inline-flex items-center">
                     <ArrowUpRight className="w-3.5 h-3.5" />+11 pts
                   </span>
                 </div>
-                <span className="text-xs text-[var(--text-muted)] dark:text-[#707D94]">With 88.2% test coverage</span>
+                <span className="text-xs text-[var(--text-muted)] dark:text-[#8B97AE] block">
+                  With 88.2% test coverage
+                </span>
               </div>
             </div>
           </div>
 
           {/* Interactive Stateful Product Sandbox Preview */}
-          <div id="live-demo" className="relative">
+          <div id="live-demo" className="relative xl:mt-10">
             {/* Floating Glassmorphic Metric Callouts */}
-            <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] dark:border-white/15 bg-white/95 dark:bg-[#0E1320]/90 backdrop-blur-md shadow-[var(--shadow-card-hover)] absolute -top-5 right-6 z-20">
+            <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-[var(--border-strong)] dark:border-white/15 bg-white/95 dark:bg-[#0E1320]/90 backdrop-blur-md shadow-[var(--shadow-card-hover)] absolute -top-11 right-4 z-20">
               <Sparkles className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#E87524]" />
               <div className="text-xs">
                 <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">AI Code Share: </span>
@@ -472,7 +537,7 @@ export function LandingPage() {
                 {sandboxTab === 'pr-flow' && (
                   <div className="grid lg:grid-cols-12 gap-6 items-start">
                     <div className="lg:col-span-7 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-col items-start gap-3">
                         <div>
                           <h2 className="font-display text-base font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9]">
                             Live Pull Request Transition Pipeline
@@ -507,7 +572,7 @@ export function LandingPage() {
                       </div>
 
                       {/* Stage Stepper */}
-                      <div className="grid grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {PR_STAGES.map((stage, idx) => {
                           const isCurrent = idx === prStageIdx;
                           const isDone = idx < prStageIdx;
@@ -520,7 +585,7 @@ export function LandingPage() {
                                 setPrStageIdx(idx);
                               }}
                               className={cn(
-                                'p-3.5 rounded-xl border text-left transition-all duration-200 active:scale-[0.98] cursor-pointer',
+                                'p-3.5 rounded-xl border text-left transition-all duration-200 active:scale-[0.98] cursor-pointer min-w-0',
                                 isCurrent
                                   ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-[var(--accent-primary)] dark:border-[#F48638]'
                                   : isDone
@@ -528,11 +593,11 @@ export function LandingPage() {
                                   : 'bg-[var(--bg-surface-subtle)] dark:bg-[#0B0F1A] border-[var(--border-subtle)] dark:border-white/10'
                               )}
                             >
-                              <div className="flex items-center justify-between text-xs font-display font-semibold mb-1">
-                                <span className="text-[var(--text-muted)] dark:text-[#8B97AE]">Stage 0{idx + 1}</span>
+                              <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-display font-semibold mb-1.5">
+                                <span className="text-[var(--text-muted)] dark:text-[#8B97AE] whitespace-nowrap">Stage 0{idx + 1}</span>
                                 <span
                                   className={cn(
-                                    'font-semibold',
+                                    'font-semibold whitespace-nowrap',
                                     isCurrent
                                       ? 'text-[var(--accent-primary)] dark:text-[#E87524]'
                                       : isDone
@@ -543,7 +608,7 @@ export function LandingPage() {
                                   {isCurrent ? 'Active' : isDone ? 'Complete' : 'Queued'}
                                 </span>
                               </div>
-                              <div className="font-semibold text-xs sm:text-sm text-[var(--text-primary)] dark:text-[#F1F5F9]">
+                              <div className="font-semibold text-sm text-[var(--text-primary)] dark:text-[#F1F5F9]">
                                 {stage}
                               </div>
                             </button>
@@ -620,29 +685,29 @@ export function LandingPage() {
                       <p className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-relaxed">
                         Measure where AI coding assistants compress PR cycle time versus where code review overhead or defect rework increases.
                       </p>
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1">
-                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2]">AI PR Share</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1 min-w-0">
+                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] block">AI PR Share</span>
                           <div className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums">42%</div>
-                          <span className="text-xs font-mono text-emerald-700 dark:text-[#22C58B]">+11 pts MoM</span>
+                          <span className="text-xs font-mono text-emerald-700 dark:text-[#22C58B] block">+11 pts MoM</span>
                         </div>
-                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1">
-                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2]">Cycle Speedup</span>
+                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1 min-w-0">
+                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] block">Cycle Speedup</span>
                           <div className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums">-24%</div>
-                          <span className="text-xs font-mono text-emerald-700 dark:text-[#22C58B]">1.8d median</span>
+                          <span className="text-xs font-mono text-emerald-700 dark:text-[#22C58B] block">1.8d median</span>
                         </div>
-                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1">
-                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2]">Rework Rate</span>
+                        <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] space-y-1 min-w-0">
+                          <span className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] block">Rework Rate</span>
                           <div className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums">3.8%</div>
-                          <span className="text-xs font-mono text-[var(--accent-primary)] dark:text-[#56A3F5]">Within SLA</span>
+                          <span className="text-xs font-mono text-[var(--accent-primary)] dark:text-[#56A3F5] block">Within SLA</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="lg:col-span-6 p-4 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#0B0F1A] space-y-3">
-                      <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--border-subtle)] dark:border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-[var(--border-subtle)] dark:border-white/10">
                         <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9]">Team AI Utilization vs Cycle Time</span>
-                        <span className="font-mono text-xs text-[var(--text-muted)]">Last 30d</span>
+                        <span className="font-mono text-xs text-[var(--text-muted)] whitespace-nowrap">Last 30d</span>
                       </div>
                       {[
                         { team: 'Commerce & Checkout', share: 52, cycle: '1.4d' },
@@ -650,12 +715,12 @@ export function LandingPage() {
                         { team: 'Core Platform API', share: 39, cycle: '2.1d' },
                         { team: 'Data & Telemetry', share: 31, cycle: '2.6d' },
                       ].map((row) => (
-                        <div key={row.team} className="grid grid-cols-12 items-center gap-2 text-xs">
-                          <span className="col-span-5 font-medium text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">{row.team}</span>
-                          <div className="col-span-4 h-2 rounded-full bg-white dark:bg-[#151C2F] overflow-hidden border border-[var(--border-subtle)]/50 dark:border-transparent">
+                        <div key={row.team} className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 text-xs">
+                          <span className="sm:col-span-5 font-medium text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">{row.team}</span>
+                          <div className="sm:col-span-4 h-2 rounded-full bg-white dark:bg-[#151C2F] overflow-hidden border border-[var(--border-subtle)]/50 dark:border-transparent">
                             <div className="h-full rounded-full bg-[var(--accent-primary)] dark:bg-[#8B5CF6]" style={{ width: `${row.share}%` }} />
                           </div>
-                          <span className="col-span-3 font-mono text-right text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] tabular-nums">
+                          <span className="sm:col-span-3 font-mono sm:text-right text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] tabular-nums whitespace-nowrap">
                             {row.share}% · {row.cycle}
                           </span>
                         </div>
@@ -696,7 +761,7 @@ export function LandingPage() {
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                       {investmentData.map((item) => {
                         const active = activeInvestment === item.id;
                         return (
@@ -705,18 +770,18 @@ export function LandingPage() {
                             type="button"
                             onClick={() => setActiveInvestment(item.id)}
                             className={cn(
-                              'p-3.5 rounded-xl border text-left transition-all duration-150 active:scale-[0.98] cursor-pointer',
+                              'p-3.5 rounded-xl border text-left transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-1',
                               active
                                 ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-[var(--accent-primary)] dark:border-[#E87524]'
                                 : 'bg-[var(--bg-surface-subtle)] dark:bg-[#0B0F1A] border-[var(--border-subtle)] dark:border-white/10'
                             )}
                           >
-                            <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+                            <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] min-w-0">
                               <span className="w-2.5 h-2.5 rounded-xs shrink-0" style={{ backgroundColor: item.color }} />
-                              <span>{item.label}</span>
+                              <span className="truncate">{item.label}</span>
                             </div>
-                            <div className="mt-1 font-mono text-xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums">{item.pct}%</div>
-                            <div className="font-mono text-xs text-[var(--text-muted)] dark:text-[#707D94] tabular-nums">
+                            <div className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-white tabular-nums">{item.pct}%</div>
+                            <div className="font-mono text-xs text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap">
                               {item.fte} · {item.delta}
                             </div>
                           </button>
@@ -772,13 +837,13 @@ export function LandingPage() {
                         return (
                           <div
                             key={risk.id}
-                            className="p-3.5 bg-[var(--bg-surface)] dark:bg-[#0B0F1A] flex flex-wrap items-center justify-between gap-3 text-xs"
+                            className="p-3.5 bg-[var(--bg-surface)] dark:bg-[#0B0F1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                           >
-                            <div className="space-y-0.5 min-w-0">
-                              <div className="flex items-center gap-2">
+                            <div className="space-y-1 min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <span
                                   className={cn(
-                                    'px-2 py-0.5 rounded border font-mono text-xs font-semibold',
+                                    'px-2 py-0.5 rounded border font-mono text-xs font-semibold shrink-0',
                                     risk.severity === 'Critical'
                                       ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-transparent dark:border-transparent dark:text-[#F26D69]'
                                       : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-transparent dark:border-transparent dark:text-[#F5B335]'
@@ -786,7 +851,7 @@ export function LandingPage() {
                                 >
                                   {risk.severity}
                                 </span>
-                                <span className="font-display font-semibold text-[var(--text-muted)]">{risk.id}</span>
+                                <span className="font-display font-semibold text-[var(--text-muted)] shrink-0">{risk.id}</span>
                                 <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9]">
                                   {risk.title}
                                 </span>
@@ -906,7 +971,7 @@ export function LandingPage() {
                         <Icon className="w-5 h-5 stroke-[2.15]" />
                       </span>
                       <div className="space-y-1 min-w-0">
-                        <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] dark:text-[#707D94]">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[var(--text-muted)] dark:text-[#707D94]">
                           <span>{item.number}</span>
                           <span>·</span>
                           <span className="tabular-nums">{item.metric}</span>
@@ -940,7 +1005,7 @@ export function LandingPage() {
                           </li>
                         ))}
                       </ul>
-                      <div className="pt-1 flex items-center justify-between">
+                      <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
                         <Button size="sm" onClick={() => handleLaunchApp(item.route)}>
                           <span>Open live view</span>
                           <ArrowRight className="w-3.5 h-3.5" />

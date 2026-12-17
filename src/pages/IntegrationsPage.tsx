@@ -218,12 +218,12 @@ export function IntegrationsPage() {
               )}
             >
               <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-start justify-between gap-2 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
                     <ProviderIcon provider={item.provider} />
-                    <div>
-                      <h2 className="text-sm font-semibold">{item.name}</h2>
-                      <p className="text-xs text-[#9299A5] truncate max-w-[140px]">
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-sm font-semibold truncate">{item.name}</h2>
+                      <p className="text-xs text-[#9299A5] truncate">
                         {item.displayName}
                       </p>
                     </div>
