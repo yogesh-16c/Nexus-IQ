@@ -173,9 +173,9 @@ export function CopilotPage() {
             placeholder="Search conversations..."
           />
 
-          <div className="space-y-1 max-h-[460px] overflow-y-auto">
+          <div className="space-y-1 max-h-[300px] lg:max-h-[460px] overflow-y-auto">
             {filteredConversations.length === 0 ? (
-              <p className="text-xs text-[#9299A5] py-4 text-center">No matching conversations.</p>
+              <p className="text-xs text-[var(--text-muted)] py-4 text-center">No matching conversations.</p>
             ) : (
               filteredConversations.map((conv) => {
                 const selected = conv.id === activeConversation?.id;
@@ -183,10 +183,10 @@ export function CopilotPage() {
                   <div
                     key={conv.id}
                     className={cn(
-                      'group rounded-lg p-2.5 text-xs transition-colors border',
+                      'group rounded-xl p-2.5 text-xs transition-colors border',
                       selected
-                        ? 'bg-[#FFF3E9] dark:bg-[#312015] border-[#FAD7BC] dark:border-[#4F321E]'
-                        : 'border-transparent hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D]'
+                        ? 'bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border-[#DFD0FA] dark:border-[#A855F7]/30'
+                        : 'border-transparent hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25]'
                     )}
                   >
                     {editingId === conv.id ? (
@@ -198,12 +198,12 @@ export function CopilotPage() {
                             if (e.key === 'Enter') handleRenameSubmit(conv.id);
                           }}
                           autoFocus
-                          className="flex-1 px-2 py-1 text-xs rounded border border-[#E87524] bg-white dark:bg-[#161B24]"
+                          className="flex-1 px-2 py-1 text-xs rounded-lg border border-[#7C3AED] bg-[var(--bg-surface)] dark:bg-[#13131A]"
                         />
                         <button
                           type="button"
                           onClick={() => handleRenameSubmit(conv.id)}
-                          className="p-1 text-[#159B68] cursor-pointer"
+                          className="p-1 text-emerald-600 dark:text-[#34D399] cursor-pointer"
                           aria-label="Save conversation name"
                         >
                           <Check className="w-3.5 h-3.5" />
@@ -216,10 +216,10 @@ export function CopilotPage() {
                           onClick={() => setSelectedId(conv.id)}
                           className="flex-1 text-left min-w-0 cursor-pointer"
                         >
-                          <div className="font-medium text-[#252A34] dark:text-[#F1F4F9] truncate">
+                          <div className="font-medium text-[var(--text-primary)] dark:text-[#F4F3F8] truncate">
                             {conv.title}
                           </div>
-                          <div className="text-xs text-[#9299A5] mt-0.5">
+                          <div className="text-xs text-[var(--text-muted)] mt-0.5">
                             {conv.messages.length} messages
                           </div>
                         </button>
@@ -231,7 +231,7 @@ export function CopilotPage() {
                               setEditingId(conv.id);
                               setEditingTitle(conv.title);
                             }}
-                            className="p-1 rounded hover:bg-white dark:hover:bg-[#161B24] cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-[var(--bg-surface)] dark:hover:bg-[#13131A] cursor-pointer"
                           >
                             <Edit2 className="w-3 h-3" />
                           </button>
@@ -239,7 +239,7 @@ export function CopilotPage() {
                             type="button"
                             aria-label="Delete conversation"
                             onClick={() => handleDelete(conv.id)}
-                            className="p-1 rounded hover:text-[#D9534F] hover:bg-white dark:hover:bg-[#161B24] cursor-pointer"
+                            className="p-1.5 rounded-lg hover:text-rose-600 dark:hover:text-[#F87171] hover:bg-[var(--bg-surface)] dark:hover:bg-[#13131A] cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -254,17 +254,18 @@ export function CopilotPage() {
         </Card>
 
         {/* Main Chat Interface */}
-        <Card padding="none" className="lg:col-span-8 xl:col-span-9 flex flex-col min-h-[600px]">
+        <Card padding="none" className="lg:col-span-8 xl:col-span-9 flex flex-col min-h-[520px] sm:min-h-[600px] overflow-hidden">
           {/* Context Filter Bar */}
-          <div className="p-4 border-b border-[#E5E8ED] dark:border-[#262E3D] bg-[#F9FAFB] dark:bg-[#1C222D] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-medium text-[#697386] dark:text-[#A6B0C2]">
-                Workspace: <strong className="text-[#252A34] dark:text-[#F1F4F9]">{activeWorkspace.name}</strong>
+          <div className="p-3.5 sm:p-4 border-b border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs w-full sm:w-auto">
+              <span className="font-medium text-[var(--text-secondary)] dark:text-[#A4A1B5] w-full sm:w-auto">
+                Workspace: <strong className="text-[var(--text-primary)] dark:text-[#F4F3F8]">{activeWorkspace.name}</strong>
               </span>
               <Select
                 aria-label="Copilot project context"
                 value={projectFilter}
                 onChange={(e) => setProjectFilter(e.target.value)}
+                className="w-full sm:w-auto"
                 options={[
                   { value: 'all', label: 'All Projects' },
                   ...projects.map((p) => ({ value: p.id, label: p.name })),
@@ -274,12 +275,14 @@ export function CopilotPage() {
                 aria-label="Copilot date context"
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
+                className="w-[calc(50%-0.25rem)] sm:w-auto"
                 options={DATE_RANGE_OPTIONS.map((d) => ({ value: d.value, label: d.label }))}
               />
               <Select
                 aria-label="Copilot integration context"
                 value={sourceFilter}
                 onChange={(e) => setSourceFilter(e.target.value)}
+                className="w-[calc(50%-0.25rem)] sm:w-auto"
                 options={[
                   { value: 'All Sources', label: 'All Sources' },
                   { value: 'GitHub', label: 'GitHub' },
@@ -299,17 +302,17 @@ export function CopilotPage() {
           </div>
 
           {/* Messages Viewport */}
-          <div className="flex-1 p-5 space-y-5 overflow-y-auto max-h-[500px]">
+          <div className="flex-1 p-4 sm:p-5 space-y-5 overflow-y-auto max-h-[500px]">
             {!activeConversation || activeConversation.messages.length === 0 ? (
-              <div className="py-10 max-w-xl mx-auto text-center space-y-5">
-                <div className="w-14 h-11 rounded-xl bg-gradient-to-b from-[#F3EFFF] to-[#E6DFFF] dark:from-[#2C2250] dark:to-[#1F173B] border border-[#C6B6FA] dark:border-[#554096] text-[#6D38E8] dark:text-[#A78BFA] flex items-center justify-center mx-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_2px_6px_rgba(109,56,232,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_2px_8px_rgba(0,0,0,0.28)]">
+              <div className="py-8 sm:py-10 max-w-xl mx-auto text-center space-y-5">
+                <div className="w-14 h-11 rounded-2xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[#DFD0FA] dark:border-[#A855F7]/30 text-[#7C3AED] dark:text-[#EE7444] flex items-center justify-center mx-auto shadow-xs">
                   <Bot className="w-6 h-6 stroke-[2.15]" />
                 </div>
                 <div className="space-y-1.5">
                   <h2 className="font-display text-lg font-semibold">
                     Simulated Engineering Copilot
                   </h2>
-                  <p className="text-xs text-[#697386] dark:text-[#9299A5] leading-relaxed">
+                  <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
                     No external LLM backend is connected. Select a prompt or ask a question to query correlated demonstration metrics across GitHub, Jira, SonarQube, and Jenkins.
                   </p>
                 </div>
@@ -320,7 +323,7 @@ export function CopilotPage() {
                       key={prompt}
                       type="button"
                       onClick={() => sendMessage(prompt)}
-                      className="px-3 py-2 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D] bg-[#F9FAFB] dark:bg-[#1C222D] hover:border-[#E87524] text-xs text-left transition-colors cursor-pointer"
+                      className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] hover:border-[var(--accent-primary)] dark:hover:border-[#A855F7] text-xs text-left transition-colors cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -335,23 +338,23 @@ export function CopilotPage() {
                 >
                   <div
                     className={cn(
-                      'max-w-3xl rounded-xl p-4 text-[13px] leading-relaxed',
+                      'max-w-full sm:max-w-3xl rounded-2xl p-4 text-[13px] leading-relaxed break-words',
                       msg.role === 'user'
-                        ? 'bg-[#20242D] text-white'
-                        : 'bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] text-[#252A34] dark:text-[#F1F4F9] w-full'
+                        ? 'nx-landing-btn-gradient text-white'
+                        : 'bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-primary)] dark:text-[#F4F3F8] w-full'
                     )}
                   >
                     {msg.role === 'assistant' && (
-                      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#E5E8ED] dark:border-[#262E3D] text-xs text-[#697386]">
-                        <span className="font-semibold text-[#E87524]">
+                      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border-subtle)] dark:border-white/10 text-xs text-[var(--text-secondary)]">
+                        <span className="font-semibold nx-landing-gradient-text">
                           NexusIQ Copilot · Simulated Demo Response
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopy(msg)}
-                          className="inline-flex items-center gap-1 hover:text-[#252A34] dark:hover:text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer"
                         >
-                          {copiedId === msg.id ? <Check className="w-3 h-3 text-[#159B68]" /> : <Copy className="w-3 h-3" />}
+                          {copiedId === msg.id ? <Check className="w-3 h-3 text-emerald-600 dark:text-[#34D399]" /> : <Copy className="w-3 h-3" />}
                           <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
@@ -362,10 +365,10 @@ export function CopilotPage() {
                     {msg.metrics && msg.metrics.length > 0 && (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
                         {msg.metrics.map((m) => (
-                          <div key={m.label} className="p-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-[#E5E8ED] dark:border-[#262E3D]">
-                            <div className="text-xs text-[#9299A5]">{m.label}</div>
+                          <div key={m.label} className="p-2.5 rounded-xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10">
+                            <div className="text-xs text-[var(--text-muted)]">{m.label}</div>
                             <div className="font-bold text-sm tabular-nums mt-0.5">{m.value}</div>
-                            {m.trend && <div className="text-xs text-[#697386]">{m.trend}</div>}
+                            {m.trend && <div className="text-xs text-[var(--text-secondary)]">{m.trend}</div>}
                           </div>
                         ))}
                       </div>
@@ -373,13 +376,13 @@ export function CopilotPage() {
 
                     {msg.evidence && msg.evidence.length > 0 && (
                       <div className="mt-3 space-y-1.5">
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#9299A5]">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           Evidence References
                         </div>
                         <div className="grid sm:grid-cols-2 gap-2">
                           {msg.evidence.map((ev, i) => (
-                            <div key={i} className="p-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-[#E5E8ED] dark:border-[#262E3D] text-xs">
-                              <div className="text-xs text-[#E87524] font-medium">{ev.source} · {ev.label}</div>
+                            <div key={i} className="p-2.5 rounded-xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 text-xs">
+                              <div className="text-xs text-[var(--accent-primary)] dark:text-[#EE7444] font-medium">{ev.source} · {ev.label}</div>
                               <div className="font-medium mt-0.5">{ev.value}</div>
                             </div>
                           ))}
@@ -389,10 +392,10 @@ export function CopilotPage() {
 
                     {msg.recommendations && msg.recommendations.length > 0 && (
                       <div className="mt-3 space-y-1">
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#9299A5]">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           Recommended Actions
                         </div>
-                        <ul className="list-disc pl-4 space-y-1 text-xs text-[#697386] dark:text-[#A6B0C2]">
+                        <ul className="list-disc pl-4 space-y-1 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
                           {msg.recommendations.map((rec, i) => (
                             <li key={i}>{rec}</li>
                           ))}
@@ -401,11 +404,11 @@ export function CopilotPage() {
                     )}
 
                     {(msg.affectedProject || msg.targetLink) && (
-                      <div className="mt-3 pt-2.5 border-t border-[#E5E8ED] dark:border-[#262E3D] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="mt-3 pt-2.5 border-t border-[var(--border-subtle)] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                         {msg.affectedProject && (
-                          <span className="text-[#697386]">
+                          <span className="text-[var(--text-secondary)]">
                             Primary focus:{' '}
-                            <Link to={`/projects/${msg.affectedProject.id}`} className="font-medium text-[#252A34] dark:text-white hover:underline">
+                            <Link to={`/projects/${msg.affectedProject.id}`} className="font-medium text-[var(--text-primary)] dark:text-white hover:underline">
                               {msg.affectedProject.name}
                             </Link>
                           </span>
@@ -413,7 +416,7 @@ export function CopilotPage() {
                         {msg.targetLink && (
                           <Link
                             to={msg.targetLink.to}
-                            className="font-medium text-[#E87524] hover:underline inline-flex items-center gap-1"
+                            className="font-medium text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline inline-flex items-center gap-1"
                           >
                             <span>{msg.targetLink.label}</span>
                             <ArrowRight className="w-3 h-3" />
@@ -422,7 +425,7 @@ export function CopilotPage() {
                       </div>
                     )}
                   </div>
-                  <span className="text-xs text-[#9299A5] px-1">
+                  <span className="text-xs text-[var(--text-muted)] px-1">
                     {formatDateTime(msg.timestamp)}
                   </span>
                 </div>
@@ -430,15 +433,15 @@ export function CopilotPage() {
             )}
 
             {loading && (
-              <div className="p-3.5 rounded-xl bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] text-xs text-[#697386] inline-flex items-center gap-2">
-                <span className="w-3.5 h-3.5 border-2 border-[#E87524] border-t-transparent rounded-full animate-spin" />
+              <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 text-xs text-[var(--text-secondary)] inline-flex items-center gap-2">
+                <span className="w-3.5 h-3.5 border-2 border-[#7C3AED] dark:border-[#EE7444] border-t-transparent rounded-full animate-spin" />
                 <span>Analyzing correlated engineering demo dataset...</span>
               </div>
             )}
           </div>
 
           {/* Prompt Suggestions Strip + Input Box */}
-          <div className="p-4 border-t border-[#E5E8ED] dark:border-[#262E3D] space-y-3">
+          <div className="p-3.5 sm:p-4 border-t border-[var(--border-subtle)] dark:border-white/10 space-y-3">
             {activeConversation && activeConversation.messages.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {SUGGESTED_PROMPTS.slice(0, 3).map((p) => (
@@ -446,7 +449,7 @@ export function CopilotPage() {
                     key={p}
                     type="button"
                     onClick={() => sendMessage(p)}
-                    className="px-2.5 py-1 rounded-md border border-[#E5E8ED] dark:border-[#262E3D] text-xs text-[#697386] hover:border-[#E87524] hover:text-[#252A34] dark:hover:text-white cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 text-xs text-left text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer transition-colors"
                   >
                     {p}
                   </button>
@@ -454,16 +457,16 @@ export function CopilotPage() {
               </div>
             )}
 
-            <div className="flex items-end gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-2.5">
               <textarea
                 rows={2}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask NexusIQ Copilot about engineering health, delivery risks, PR delays, or CI/CD builds... (Enter to send)"
-                className="flex-1 px-3 py-2 text-[13px] rounded-lg border border-[#E5E8ED] dark:border-[#262E3D] bg-white dark:bg-[#161B24] text-[#252A34] dark:text-[#F1F4F9] placeholder:text-[#9299A5] focus:outline-none focus:ring-2 focus:ring-[#E87524]/30 focus:border-[#E87524] resize-none"
+                className="flex-1 px-3 py-2 text-[13px] rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7] resize-none"
               />
-              <Button onClick={() => sendMessage(input)} disabled={!input.trim() || loading}>
+              <Button onClick={() => sendMessage(input)} disabled={!input.trim() || loading} className="w-full sm:w-auto">
                 <Send className="w-3.5 h-3.5" />
                 <span>Send</span>
               </Button>

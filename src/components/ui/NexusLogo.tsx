@@ -6,6 +6,7 @@ interface NexusLogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
   onDarkBg?: boolean;
+  forceLight?: boolean;
 }
 
 export function NexusLogo({
@@ -13,6 +14,7 @@ export function NexusLogo({
   className,
   size = 'md',
   onDarkBg = false,
+  forceLight = false,
 }: NexusLogoProps) {
   const uid = useId().replace(/:/g, '');
 
@@ -104,10 +106,25 @@ export function NexusLogo({
           className={cn(
             'font-display font-bold tracking-tight whitespace-nowrap leading-none',
             textSizes[size],
-            onDarkBg ? 'text-white' : 'text-[var(--text-primary)] dark:text-[#F1F4F9]'
+            onDarkBg
+              ? 'text-white'
+              : forceLight
+              ? 'text-[#111113]'
+              : 'text-[var(--text-primary)] dark:text-[#F1F4F9]'
           )}
         >
-          Nexus<span className={onDarkBg ? 'text-[#FB923C]' : 'text-[var(--accent-primary)] dark:text-[#FB923C]'}>IQ</span>
+          Nexus
+          <span
+            className={
+              onDarkBg
+                ? 'text-[#FB923C]'
+                : forceLight
+                ? 'nx-landing-gradient-text'
+                : 'text-[var(--accent-primary)] dark:text-[#FB923C]'
+            }
+          >
+            IQ
+          </span>
         </span>
       )}
     </div>

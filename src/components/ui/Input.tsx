@@ -20,14 +20,14 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
       <input
         id={inputId}
         className={cn(
-          'w-full h-9 px-3 text-[13px] rounded-lg border bg-[var(--bg-surface)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] placeholder:text-[var(--text-muted)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]',
-          error ? 'border-rose-500 dark:border-[#D9534F]' : 'border-[var(--border-subtle)] dark:border-[#262E3D]',
+          'w-full h-9.5 px-3 text-[13px] rounded-xl border bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]',
+          error ? 'border-rose-500 dark:border-[#F87171]' : 'border-[var(--border-subtle)] dark:border-white/15',
           className
         )}
         {...props}
       />
-      {error && <p className="text-xs text-rose-600 dark:text-[#D9534F]">{error}</p>}
-      {!error && hint && <p className="text-xs text-[var(--text-muted)] dark:text-[#9299A5]">{hint}</p>}
+      {error && <p className="text-xs text-rose-600 dark:text-[#F87171]">{error}</p>}
+      {!error && hint && <p className="text-xs text-[var(--text-muted)] dark:text-[#8E8BA0]">{hint}</p>}
     </div>
   );
 }
@@ -49,13 +49,13 @@ export function Textarea({ label, error, id, className, ...props }: TextareaProp
       <textarea
         id={inputId}
         className={cn(
-          'w-full px-3 py-2 text-[13px] rounded-lg border bg-[var(--bg-surface)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] placeholder:text-[var(--text-muted)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]',
-          error ? 'border-rose-500 dark:border-[#D9534F]' : 'border-[var(--border-subtle)] dark:border-[#262E3D]',
+          'w-full px-3 py-2 text-[13px] rounded-xl border bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]',
+          error ? 'border-rose-500 dark:border-[#F87171]' : 'border-[var(--border-subtle)] dark:border-white/15',
           className
         )}
         {...props}
       />
-      {error && <p className="text-xs text-rose-600 dark:text-[#D9534F]">{error}</p>}
+      {error && <p className="text-xs text-rose-600 dark:text-[#F87171]">{error}</p>}
     </div>
   );
 }
@@ -69,7 +69,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 export function Select({ label, options, error, id, className, ...props }: SelectProps) {
   const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5 min-w-0 max-w-full">
       {label && (
         <label htmlFor={selectId} className="block text-xs font-medium text-[var(--text-primary)] dark:text-[#E2E8F0]">
           {label}
@@ -78,8 +78,8 @@ export function Select({ label, options, error, id, className, ...props }: Selec
       <select
         id={selectId}
         className={cn(
-          'h-9 px-3 text-[13px] rounded-lg border bg-[var(--bg-surface)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]',
-          error ? 'border-rose-500 dark:border-[#D9534F]' : 'border-[var(--border-subtle)] dark:border-[#262E3D]',
+          'h-9.5 max-w-full min-w-0 px-3 text-[13px] rounded-xl border bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]',
+          error ? 'border-rose-500 dark:border-[#F87171]' : 'border-[var(--border-subtle)] dark:border-white/15',
           className
         )}
         {...props}
@@ -90,7 +90,7 @@ export function Select({ label, options, error, id, className, ...props }: Selec
           </option>
         ))}
       </select>
-      {error && <p className="text-xs text-rose-600 dark:text-[#D9534F]">{error}</p>}
+      {error && <p className="text-xs text-rose-600 dark:text-[#F87171]">{error}</p>}
     </div>
   );
 }
@@ -116,7 +116,7 @@ export function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-9 pl-8 pr-8 text-[13px] rounded-lg border border-[var(--border-subtle)] dark:border-[#262E3D] bg-[var(--bg-surface-subtle)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] placeholder:text-[var(--text-muted)] focus:bg-[var(--bg-surface)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]"
+        className="w-full h-9.5 pl-8 pr-8 text-[13px] rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] focus:bg-[var(--bg-surface)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]"
       />
       {value && (
         <button

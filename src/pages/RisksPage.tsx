@@ -100,8 +100,8 @@ export function RisksPage() {
       sortValue: (r) => r.title,
       render: (r) => (
         <div className="max-w-[280px]">
-          <div className="font-semibold text-[#252A34] dark:text-[#F1F4F9] truncate">{r.title}</div>
-          <div className="text-xs text-[#64748B] font-display font-semibold">{r.id}</div>
+          <div className="font-semibold text-[var(--text-primary)] truncate">{r.title}</div>
+          <div className="text-xs text-[var(--accent-primary)] font-display font-semibold">{r.id}</div>
         </div>
       ),
     },
@@ -127,47 +127,47 @@ export function RisksPage() {
         description="Identify delivery, quality and operational risks before they become larger problems."
       />
 
-      <div className="p-3 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] flex items-center gap-2.5 text-xs text-[#697386] dark:text-[#A6B0C2]">
-        <AlertTriangle className="w-4 h-4 text-[#E87524] shrink-0" />
+      <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+        <AlertTriangle className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
         <span>
           Illustrative Demo Data: Risk indicators, supporting evidence, and status updates are simulated in LocalStorage.
         </span>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Critical Risks</span>
-          <div className="font-display text-2xl font-bold text-[#D9534F] tabular-nums">{criticalCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Critical Risks</span>
+          <div className="font-display text-2xl font-bold text-[#E11D48] dark:text-[#FB7185] tabular-nums">{criticalCount}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">High Risks</span>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">High Risks</span>
           <div className="font-display text-2xl font-bold text-[#D99A24] tabular-nums">{highCount}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Medium Risks</span>
-          <div className="font-display text-2xl font-bold text-[#3985D6] tabular-nums">{mediumCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Medium Risks</span>
+          <div className="font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">{mediumCount}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Resolved Risks</span>
-          <div className="font-display text-2xl font-bold text-[#159B68] tabular-nums">{resolvedCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Resolved Risks</span>
+          <div className="font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">{resolvedCount}</div>
         </Card>
       </div>
 
       {/* Risk Visual Analytics */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Risk Severity Distribution</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Active threat tiers vs resolved items</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Risk Severity Distribution</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Active threat tiers vs resolved items</p>
           </div>
           <NexusDonutChart data={severityChartData} height={250} centerLabel="Tracked Risks" />
         </Card>
 
         <Card className="lg:col-span-8 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Risks by Engineering Domain</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Open vs resolved risk count across delivery categories</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Risks by Engineering Domain</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Open vs resolved risk count across delivery categories</p>
           </div>
           <NexusBarChart
             data={categoryChartData}
@@ -259,17 +259,17 @@ export function RisksPage() {
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge label={selectedRisk.severity} tone={getToneForValue(selectedRisk.severity)} />
               <StatusBadge label={selectedRisk.status} tone={getToneForValue(selectedRisk.status)} />
-              <span className="text-[#697386]">
+              <span className="text-[var(--text-secondary)]">
                 Impact: <strong>{selectedRisk.impact}</strong> · Probability: <strong>{selectedRisk.probability}</strong>
               </span>
             </div>
 
-            <p className="text-[13px] text-[#252A34] dark:text-[#E2E8F0] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-primary)] leading-relaxed">
               {selectedRisk.description}
             </p>
 
             {/* Interactive Controls */}
-            <div className="grid sm:grid-cols-2 gap-3 p-3.5 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D]">
+            <div className="grid sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
               <Select
                 label="Assigned Owner"
                 value={selectedRisk.owner}
@@ -290,29 +290,29 @@ export function RisksPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">Supporting Evidence (Illustrative)</h3>
-              <ul className="space-y-1.5 list-disc pl-4 text-[#697386] dark:text-[#A6B0C2]">
+              <h3 className="font-semibold text-[var(--text-primary)]">Supporting Evidence (Illustrative)</h3>
+              <ul className="space-y-1.5 list-disc pl-4 text-[var(--text-secondary)]">
                 {selectedRisk.evidence.map((ev, i) => (
                   <li key={i}>{ev}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[#FFF3E9] dark:bg-[#312015] border border-[#FAD7BC] dark:border-[#4F321E] space-y-1">
-              <div className="font-semibold text-[#C25811] dark:text-[#FB923C]">Suggested Mitigation</div>
-              <p className="text-[#252A34] dark:text-[#E2E8F0] leading-relaxed">{selectedRisk.mitigation}</p>
+            <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[var(--border-subtle)] space-y-1">
+              <div className="font-semibold text-[var(--accent-primary)]">Suggested Mitigation</div>
+              <p className="text-[var(--text-primary)] leading-relaxed">{selectedRisk.mitigation}</p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">Status History</h3>
+              <h3 className="font-semibold text-[var(--text-primary)]">Status History</h3>
               <div className="space-y-2">
                 {selectedRisk.history.map((h, i) => (
-                  <div key={i} className="p-2.5 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D]">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold">{h.status}</span>
-                      <span className="text-[#9299A5]">{formatDateTime(h.timestamp)}</span>
+                  <div key={i} className="p-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[var(--text-primary)]">{h.status}</span>
+                      <span className="text-[var(--text-muted)]">{formatDateTime(h.timestamp)}</span>
                     </div>
-                    <div className="text-[#697386] mt-0.5">{h.note} — {h.changedBy}</div>
+                    <div className="text-[var(--text-secondary)] mt-0.5">{h.note} — {h.changedBy}</div>
                   </div>
                 ))}
               </div>

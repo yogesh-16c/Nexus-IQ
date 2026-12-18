@@ -16,10 +16,10 @@ import { formatDate, formatDateTime, cn } from '@/src/lib/utils';
 const STAGES: PullRequestStatus[] = ['Open', 'Review Pending', 'Approved', 'Merged'];
 
 const STAGE_ACCENTS: Record<PullRequestStatus, { bar: string; dot: string }> = {
-  Open: { bar: 'bg-[#3985D6]', dot: 'bg-[#3985D6]' },
+  Open: { bar: 'bg-[#7C3AED]', dot: 'bg-[#7C3AED]' },
   'Review Pending': { bar: 'bg-[#D99A24]', dot: 'bg-[#D99A24]' },
-  Approved: { bar: 'bg-[#E87524]', dot: 'bg-[#E87524]' },
-  Merged: { bar: 'bg-[#159B68]', dot: 'bg-[#159B68]' },
+  Approved: { bar: 'bg-[#EA6A3B]', dot: 'bg-[#EA6A3B]' },
+  Merged: { bar: 'bg-[#0D9488]', dot: 'bg-[#0D9488]' },
 };
 
 export function PullRequestsPage() {
@@ -115,12 +115,12 @@ export function PullRequestsPage() {
       sortValue: (r) => r.title,
       render: (r) => (
         <div className="max-w-[280px]">
-          <div className="font-medium truncate">{r.title}</div>
-          <div className="text-xs text-[#64748B] font-display font-medium">+{r.additions} / -{r.deletions}</div>
+          <div className="font-medium text-[var(--text-primary)] truncate">{r.title}</div>
+          <div className="text-xs text-[var(--text-muted)] font-display font-medium">+{r.additions} / -{r.deletions}</div>
         </div>
       ),
     },
-    { key: 'repo', header: 'Repository', sortValue: (r) => r.repository, render: (r) => <span className="text-xs text-[#697386]">{r.repository.split('/')[1]}</span> },
+    { key: 'repo', header: 'Repository', sortValue: (r) => r.repository, render: (r) => <span className="text-xs text-[var(--text-secondary)]">{r.repository.split('/')[1]}</span> },
     { key: 'author', header: 'Author', sortValue: (r) => r.author, render: (r) => r.author },
     { key: 'reviewer', header: 'Reviewer', sortValue: (r) => r.reviewer, render: (r) => r.reviewer },
     { key: 'created', header: 'Created', sortValue: (r) => r.createdAt, render: (r) => <span className="text-xs whitespace-nowrap">{formatDate(r.createdAt)}</span> },
@@ -147,37 +147,37 @@ export function PullRequestsPage() {
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Open PRs</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{stageCounts.Open + stageCounts['Review Pending']}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Open PRs</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{stageCounts.Open + stageCounts['Review Pending']}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Merged PRs</span>
-          <div className="font-display text-2xl font-bold text-[#159B68] tabular-nums">{stageCounts.Merged}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Merged PRs</span>
+          <div className="font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">{stageCounts.Merged}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Pending Reviews</span>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Pending Reviews</span>
           <div className="font-display text-2xl font-bold text-[#D99A24] tabular-nums">{stageCounts['Review Pending']}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Avg Review Time</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{avgReviewTime}h</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Avg Review Time</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{avgReviewTime}h</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Avg PR Cycle Time</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{avgCycleTime}h</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Avg PR Cycle Time</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{avgCycleTime}h</div>
         </Card>
       </div>
 
       {/* PR Workflow Visualization */}
       <Card className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
           <div className="space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Pull Request Workflow Stages</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Pull Request Workflow Stages</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               Stage distribution across {allPrs.length} tracked pull requests
             </p>
           </div>
-          <span className="text-xs text-[#9299A5]">Click a stage to filter table</span>
+          <span className="text-xs text-[var(--text-muted)]">Click a stage to filter table</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-stretch">
           {STAGES.map((stage, idx) => {
@@ -193,26 +193,26 @@ export function PullRequestsPage() {
                   className={cn(
                     'flex-1 h-full min-h-[108px] p-4 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-between gap-3 min-w-0',
                     active
-                      ? 'border-[#E87524] bg-[#FFF3E9] dark:bg-[#312015]'
-                      : 'border-[#E5E8ED] dark:border-[#262E3D] bg-[#F9FAFB] dark:bg-[#1C222D] hover:border-[#CFD5DF] dark:hover:border-[#39455A]'
+                      ? 'border-[var(--accent-primary)] bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] hover:border-[var(--border-strong)]'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2 min-w-0">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#697386] dark:text-[#A6B0C2] truncate">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] truncate">
                       <span className={cn('w-2 h-2 rounded-full shrink-0', accent.dot)} />
                       <span className="truncate">{stage}</span>
                     </span>
-                    <span className="text-xs font-display font-semibold text-[#64748B] tabular-nums shrink-0">{pct}%</span>
+                    <span className="text-xs font-display font-semibold text-[var(--text-muted)] tabular-nums shrink-0">{pct}%</span>
                   </div>
-                  <div className="font-display text-2xl font-bold tabular-nums text-[#252A34] dark:text-[#F1F4F9]">
+                  <div className="font-display text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {count}
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#E5E8ED] dark:bg-[#262E3D] overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                     <div className={cn('h-full rounded-full transition-all', accent.bar)} style={{ width: `${pct}%` }} />
                   </div>
                 </button>
                 {idx < STAGES.length - 1 && (
-                  <ArrowRight className="w-4 h-4 text-[#9299A5] hidden xl:block shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[var(--text-muted)] hidden xl:block shrink-0" />
                 )}
               </div>
             );
@@ -223,9 +223,9 @@ export function PullRequestsPage() {
       {/* PR Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card className="lg:col-span-8 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Review &amp; Cycle Time by Repository (Hours)</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Average review wait vs total pull request age per service</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Review &amp; Cycle Time by Repository (Hours)</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Average review wait vs total pull request age per service</p>
           </div>
           <NexusBarChart
             data={repoChartData}
@@ -240,9 +240,9 @@ export function PullRequestsPage() {
         </Card>
 
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">PR Stage Breakdown</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Proportion of open, reviewed, and merged PRs</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">PR Stage Breakdown</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Proportion of open, reviewed, and merged PRs</p>
           </div>
           <NexusDonutChart data={statusSlices} height={255} centerLabel="Pull Requests" />
         </Card>
@@ -307,45 +307,45 @@ export function PullRequestsPage() {
           <div className="space-y-5 text-xs">
             <div className="flex items-center gap-2">
               <StatusBadge label={selectedPr.status} tone={getToneForValue(selectedPr.status)} />
-              <span className="font-display font-medium text-[#64748B]">
+              <span className="font-display font-medium text-[var(--text-muted)]">
                 +{selectedPr.additions} / -{selectedPr.deletions} lines
               </span>
             </div>
 
-            <p className="text-[13px] text-[#252A34] dark:text-[#E2E8F0] leading-relaxed">
+            <p className="text-[13px] text-[var(--text-primary)] leading-relaxed">
               {selectedPr.description}
             </p>
 
-            <div className="grid grid-cols-2 gap-4 p-4 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
               <div>
-                <span className="text-[#9299A5] block">Author</span>
-                <span className="font-semibold">{selectedPr.author}</span>
+                <span className="text-[var(--text-muted)] block">Author</span>
+                <span className="font-semibold text-[var(--text-primary)]">{selectedPr.author}</span>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Assigned Reviewer</span>
-                <span className="font-semibold">{selectedPr.reviewer}</span>
+                <span className="text-[var(--text-muted)] block">Assigned Reviewer</span>
+                <span className="font-semibold text-[var(--text-primary)]">{selectedPr.reviewer}</span>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Created</span>
-                <span className="font-semibold">{formatDateTime(selectedPr.createdAt)}</span>
+                <span className="text-[var(--text-muted)] block">Created</span>
+                <span className="font-semibold text-[var(--text-primary)]">{formatDateTime(selectedPr.createdAt)}</span>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Last Updated</span>
-                <span className="font-semibold">{formatDateTime(selectedPr.updatedAt)}</span>
+                <span className="text-[var(--text-muted)] block">Last Updated</span>
+                <span className="font-semibold text-[var(--text-primary)]">{formatDateTime(selectedPr.updatedAt)}</span>
               </div>
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#9299A5]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Demo Activity Timeline
               </h3>
               <div className="space-y-2.5">
                 {selectedPr.events.map((ev) => (
-                  <div key={ev.id} className="p-3 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D] flex items-start gap-3">
-                    <GitPullRequest className="w-4 h-4 text-[#E87524] mt-0.5 shrink-0" />
+                  <div key={ev.id} className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-start gap-3">
+                    <GitPullRequest className="w-4 h-4 text-[var(--accent-primary)] mt-0.5 shrink-0" />
                     <div className="min-w-0">
-                      <div className="font-medium text-[#252A34] dark:text-[#F1F4F9]">{ev.action}</div>
-                      <div className="text-[#9299A5] mt-0.5">
+                      <div className="font-medium text-[var(--text-primary)]">{ev.action}</div>
+                      <div className="text-[var(--text-muted)] mt-0.5">
                         {ev.actor} · {formatDateTime(ev.timestamp)}
                       </div>
                     </div>

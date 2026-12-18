@@ -13,29 +13,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { preferences } = useAuth();
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg-canvas)] dark:bg-[#070A12] text-[var(--text-primary)] dark:text-[#F1F5F9]">
-      <Sidebar
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((c) => !c)}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-        onOpenHelp={() => setHelpOpen(true)}
-      />
-
-      <div className="flex-1 flex flex-col min-w-0 nx-canvas-grid">
-        <Topbar
-          onOpenMobileMenu={() => setMobileOpen(true)}
+    <div className="nx-app-gradient-frame">
+      <div className="nx-app-inner-sheet flex bg-[var(--bg-canvas)] dark:bg-[#0B0B0E] text-[var(--text-primary)] dark:text-[#F5F5F7] border border-white/50 dark:border-white/10 overflow-clip">
+        <Sidebar
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((c) => !c)}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
           onOpenHelp={() => setHelpOpen(true)}
         />
 
-        <main
-          className={cn(
-            'flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8',
-            preferences.compactDensity ? 'py-4' : 'py-6'
-          )}
-        >
-          {children}
-        </main>
+        <div className="flex-1 flex flex-col min-w-0 nx-canvas-grid">
+          <Topbar
+            onOpenMobileMenu={() => setMobileOpen(true)}
+            onOpenHelp={() => setHelpOpen(true)}
+          />
+
+          <main
+            className={cn(
+              'nx-page-main flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8',
+              preferences.compactDensity ? 'py-4' : 'py-6'
+            )}
+          >
+            {children}
+          </main>
+        </div>
       </div>
 
       <Dialog
@@ -49,9 +51,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Button>
         }
       >
-        <div className="space-y-4 text-[13px] text-[#697386] dark:text-[#A6B0C2] leading-relaxed">
+        <div className="space-y-4 text-[13px] text-[var(--text-secondary)] leading-relaxed">
           <div>
-            <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9] mb-1">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-1">
               Connected Engineering Correlation
             </h3>
             <p>
@@ -60,7 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9] mb-1">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-1">
               Frontend Demonstration Scope
             </h3>
             <p>
@@ -70,12 +72,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9] mb-1">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-1">
               Keyboard Shortcuts
             </h3>
             <p>
-              Press <kbd className="px-1.5 py-0.5 text-xs font-mono bg-[#F5F6F8] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] rounded">⌘K</kbd> or{' '}
-              <kbd className="px-1.5 py-0.5 text-xs font-mono bg-[#F5F6F8] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] rounded">Ctrl+K</kbd> anywhere to open Global Search.
+              Press <kbd className="px-1.5 py-0.5 text-xs font-mono bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] rounded-md">⌘K</kbd> or{' '}
+              <kbd className="px-1.5 py-0.5 text-xs font-mono bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] rounded-md">Ctrl+K</kbd> anywhere to open Global Search.
             </p>
           </div>
         </div>

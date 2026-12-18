@@ -153,81 +153,83 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-[var(--bg-canvas)] dark:bg-[#0E1117]">
-      {/* Left Hero Column — Light Mode: soft cobalt/teal radial mesh + crisp white feature cards + #0F172A typography; Dark Mode: obsidian intact */}
-      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-[var(--bg-canvas)] dark:bg-[#0B0F1A] border-r border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-primary)] dark:text-white nx-canvas-grid">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_18%_18%,rgba(37,99,235,0.12),transparent_65%),radial-gradient(ellipse_65%_55%_at_85%_85%,rgba(13,148,136,0.11),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.1),transparent_65%)]"
-        />
+    <div className="nx-app-gradient-frame">
+      <div className="nx-app-inner-sheet grid lg:grid-cols-2 bg-[var(--bg-canvas)] dark:bg-[#0B0B0E] border border-white/50 dark:border-white/10">
+        {/* Left Hero Column — Blush canvas with soft violet/coral radial mesh & crisp white feature cards */}
+        <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-[var(--bg-canvas)] dark:bg-[#0F0F15] border-r border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-primary)] dark:text-white nx-canvas-grid">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_18%_18%,rgba(124,58,237,0.12),transparent_65%),radial-gradient(ellipse_65%_55%_at_85%_85%,rgba(238,116,68,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.14),transparent_65%)]"
+          />
 
-        <Link to="/" className="relative z-10 inline-flex w-fit">
-          <NexusLogo size="lg" />
-        </Link>
+          <Link to="/" className="relative z-10 inline-flex w-fit">
+            <NexusLogo size="lg" />
+          </Link>
 
-        <div className="relative z-10 space-y-6 max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] dark:text-[#F48638]">
-            Connected Engineering Intelligence
-          </p>
-          <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
-            Engineering Intelligence, Connected.
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)] dark:text-[#A6B0C2] leading-relaxed">
-            Correlate GitHub pull requests, Jira sprint progress, SonarQube quality gates, and
-            Jenkins CI/CD pipelines inside one operational workspace.
-          </p>
-          <div className="space-y-3">
-            {[
-              'DORA delivery velocity, PR cycle bottlenecks, and sprint burndown telemetry.',
-              'Cross-project engineering risk detection and mitigation tracking.',
-              'Simulated Engineering Copilot and executive report exports.',
-            ].map((item) => (
-              <div
-                key={item}
-                className="p-3.5 rounded-xl bg-[var(--bg-surface)] dark:bg-[#0E1320] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] flex items-start gap-2.5 text-[13px] text-[var(--text-primary)] dark:text-[#E2E8F0]"
-              >
-                <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-[#E87524] mt-0.5 shrink-0" />
-                <span>{item}</span>
-              </div>
-            ))}
+          <div className="relative z-10 space-y-6 max-w-md">
+            <p className="text-xs font-semibold uppercase tracking-wider nx-landing-gradient-text">
+              Connected Engineering Intelligence
+            </p>
+            <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
+              Engineering Intelligence,{' '}
+              <span className="nx-landing-gradient-text">Connected.</span>
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
+              Correlate GitHub pull requests, Jira sprint progress, SonarQube quality gates, and
+              Jenkins CI/CD pipelines inside one operational workspace.
+            </p>
+            <div className="space-y-3">
+              {[
+                'DORA delivery velocity, PR cycle bottlenecks, and sprint burndown telemetry.',
+                'Cross-project engineering risk detection and mitigation tracking.',
+                'Simulated Engineering Copilot and executive report exports.',
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="p-3.5 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] flex items-start gap-2.5 text-[13px] text-[var(--text-primary)] dark:text-[#E2E8F0]"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#7C3AED] dark:text-[#EE7444] mt-0.5 shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
+
+          <p className="relative z-10 text-[13px] font-display font-medium text-[var(--text-secondary)] dark:text-[#8E8BA0]">
+            Frontend Demonstration Mode · Session state persisted locally in browser storage.
+          </p>
         </div>
 
-        <p className="relative z-10 text-[13px] font-display font-medium text-[var(--text-secondary)] dark:text-[#94A3B8]">
-          Frontend Demonstration Mode · Session state persisted locally in browser storage.
-        </p>
-      </div>
+        {/* Right Login Form */}
+        <div className="flex items-center justify-center p-4 sm:p-8 lg:p-10 bg-[var(--bg-canvas)] dark:bg-[#0B0B0E]">
+          <div className="w-full max-w-md bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] rounded-2xl p-5 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between gap-2">
+              <BackButton fallbackTo="/" label="Back to Home" />
+              <ThemeToggle showLabel />
+            </div>
 
-      {/* Right Login Form */}
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-[var(--bg-surface)] dark:bg-[#161B24] border border-[var(--border-subtle)] dark:border-[#262E3D] shadow-[var(--shadow-card)] rounded-xl p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between gap-2">
-            <BackButton fallbackTo="/" label="Back to Home" />
-            <ThemeToggle showLabel />
-          </div>
+            <div className="lg:hidden">
+              <Link to="/">
+                <NexusLogo />
+              </Link>
+            </div>
 
-          <div className="lg:hidden">
-            <Link to="/">
-              <NexusLogo />
-            </Link>
-          </div>
+            <div className="space-y-1">
+              <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8]">
+                Sign in to NexusIQ
+              </h2>
+              <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
+                Access your engineering intelligence workspace.
+              </p>
+            </div>
 
-          <div className="space-y-1">
-            <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F1F4F9]">
-              Sign in to NexusIQ
-            </h2>
-            <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A6B0C2]">
-              Access your engineering intelligence workspace.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#1C222D] border border-[var(--border-subtle)] dark:border-[#262E3D] flex items-start gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2]">
-            <ShieldAlert className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#E87524] shrink-0 mt-0.5" />
-            <span>
-              Simulated frontend authentication using LocalStorage. Production SSO and backend token
-              validation are designed for future Spring Boot API integration.
-            </span>
-          </div>
+            <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex items-start gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
+              <ShieldAlert className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#EE7444] shrink-0 mt-0.5" />
+              <span>
+                Simulated frontend authentication using LocalStorage. Production SSO and backend token
+                validation are designed for future Spring Boot API integration.
+              </span>
+            </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <Input
@@ -250,26 +252,26 @@ export function LoginPage() {
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter password (min 6 characters)"
-                  className="w-full h-9 pl-3 pr-10 text-[13px] rounded-lg border border-[var(--border-subtle)] dark:border-[#262E3D] bg-[var(--bg-surface)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]"
+                  className="w-full h-9.5 pl-3 pr-10 text-[13px] rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]"
                   {...register('password')}
                 />
                 <button
                   type="button"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-2.5 top-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer"
+                  className="absolute right-2.5 top-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              {errors.password && <p className="text-xs text-rose-600 dark:text-[#D9534F]">{errors.password.message}</p>}
+              {errors.password && <p className="text-xs text-rose-600 dark:text-[#F87171]">{errors.password.message}</p>}
             </div>
 
             <div className="flex items-center justify-between text-xs">
-              <label className="inline-flex items-center gap-2 text-[var(--text-secondary)] dark:text-[#A6B0C2] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[var(--text-secondary)] dark:text-[#A4A1B5] cursor-pointer">
                 <input
                   type="checkbox"
-                  className="rounded border-[var(--border-subtle)] text-[var(--accent-primary)] focus:ring-[#2563EB] dark:text-[#E87524] dark:focus:ring-[#E87524]"
+                  className="rounded-md border-[var(--border-subtle)] text-[var(--accent-primary)] focus:ring-[#7C3AED] dark:text-[#EE7444] dark:focus:ring-[#EE7444]"
                   {...register('rememberMe')}
                 />
                 <span>Remember me</span>
@@ -277,14 +279,14 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => setForgotNotice((v) => !v)}
-                className="text-[var(--accent-primary)] dark:text-[#E87524] font-medium hover:underline cursor-pointer"
+                className="text-[var(--accent-primary)] dark:text-[#EE7444] font-medium hover:underline cursor-pointer"
               >
                 Forgot password?
               </button>
             </div>
 
             {forgotNotice && (
-              <div className="p-2.5 rounded-lg bg-[var(--accent-soft)] dark:bg-[#312015] border border-blue-200 dark:border-transparent text-xs text-[var(--accent-primary)] dark:text-[#FB923C]">
+              <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] dark:bg-[#231938] border border-[#DFD0FA] dark:border-[#A855F7]/30 text-xs text-[var(--accent-primary)] dark:text-[#C084FC]">
                 Password reset emails are disabled in frontend demo mode. Use &ldquo;Continue with
                 Demo Account&rdquo; below or enter any valid email and 6+ character password.
               </div>
@@ -297,11 +299,11 @@ export function LoginPage() {
               </Button>
 
               <div className="relative py-1 flex items-center">
-                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
-                <span className="px-2.5 text-xs font-medium text-[var(--text-muted)] dark:text-[#9299A5] whitespace-nowrap">
+                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-white/10" />
+                <span className="px-2.5 text-xs font-medium text-[var(--text-muted)] dark:text-[#8E8BA0] whitespace-nowrap">
                   or continue with
                 </span>
-                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+                <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-white/10" />
               </div>
 
               <Button
@@ -331,13 +333,14 @@ export function LoginPage() {
             </div>
           </form>
 
-          <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#9299A5]">
+          <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">
             New to NexusIQ?{' '}
-            <Link to={signupPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
+            <Link to={signupPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline">
               Create a demo workspace
             </Link>
           </p>
         </div>
+      </div>
       </div>
 
       {/* Google Sign-In / Gmail Account Chooser Dialog */}
@@ -350,7 +353,7 @@ export function LoginPage() {
       >
         <div className="space-y-5">
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[#8B97AE]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[#8E8BA0]">
               Saved Gmail Accounts
             </p>
             <div className="space-y-2">
@@ -359,17 +362,17 @@ export function LoginPage() {
                   key={acct.email}
                   type="button"
                   onClick={() => completeGoogleSignIn(acct.email, acct.name)}
-                  className="w-full p-3 rounded-xl border border-[var(--border-subtle)] dark:border-[#262E3D] bg-[var(--bg-surface-subtle)] dark:bg-[#1C222D] hover:border-[var(--accent-primary)] dark:hover:border-[#E87524] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                  className="w-full p-3 rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] hover:border-[var(--accent-primary)] dark:hover:border-[#A855F7] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-full bg-[var(--accent-primary)] dark:bg-[#E87524] text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-full nx-landing-btn-gradient text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
                       {acct.initials}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-[var(--text-primary)] dark:text-[#F1F4F9] truncate">
+                      <div className="text-[13px] font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8] truncate">
                         {acct.name}
                       </div>
-                      <div className="text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2] truncate">
+                      <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] truncate">
                         {acct.email}
                       </div>
                     </div>
@@ -381,11 +384,11 @@ export function LoginPage() {
           </div>
 
           <div className="relative flex items-center">
-            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
-            <span className="px-2.5 text-xs text-[var(--text-muted)] dark:text-[#8B97AE] whitespace-nowrap">
+            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-white/10" />
+            <span className="px-2.5 text-xs text-[var(--text-muted)] dark:text-[#8E8BA0] whitespace-nowrap">
               or use another Gmail
             </span>
-            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-[#262E3D]" />
+            <div className="flex-1 border-t border-[var(--border-subtle)] dark:border-white/10" />
           </div>
 
           <form onSubmit={handleCustomGmailSubmit} className="space-y-3" noValidate>

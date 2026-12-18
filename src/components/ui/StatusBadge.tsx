@@ -24,11 +24,11 @@ export function StatusBadge({
     danger:
       'bg-rose-50 text-rose-700 border-rose-200 dark:text-[#F87171] dark:bg-[#311A1B] dark:border-[#4E2627]',
     info:
-      'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-blue-200 dark:text-[#60A5FA] dark:bg-[#17263A] dark:border-[#243B59]',
+      'bg-[#F5EFFE] text-[#7C3AED] border-[#DFD0FA] dark:text-[#C084FC] dark:bg-[#231938] dark:border-[#A855F7]/30',
     orange:
-      'bg-blue-50 text-blue-700 border-blue-200 dark:text-[#FB923C] dark:bg-[#312015] dark:border-[#4F321E]',
+      'bg-[#FFF1EB] text-[#EA6A3B] border-[#FAD6C6] dark:text-[#EE7444] dark:bg-[#2E1A14] dark:border-[#EE7444]/30',
     neutral:
-      'bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border-[var(--border-subtle)] dark:text-[#A6B0C2] dark:bg-[#1C222D] dark:border-[#262E3D]',
+      'bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border-[var(--border-subtle)] dark:text-[#A4A1B5] dark:bg-[#1B1B25] dark:border-white/10',
   };
 
   const Icon =
@@ -47,7 +47,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[12px] font-semibold rounded-md border whitespace-nowrap shrink-0 tabular-nums',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[12px] font-semibold rounded-full border whitespace-nowrap shrink-0 tabular-nums',
         styles[tone],
         className
       )}

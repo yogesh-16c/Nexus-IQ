@@ -21,12 +21,12 @@ export const DATE_RANGE_OPTIONS = [
 export type DateRangeValue = (typeof DATE_RANGE_OPTIONS)[number]['value'];
 
 export const CHART_COLORS = {
-  orange: '#E87524',
-  charcoal: '#20242D',
-  slate: '#697386',
+  orange: '#EE7444',
+  charcoal: '#111113',
+  slate: '#6B7280',
   success: '#159B68',
   warning: '#D99A24',
-  danger: '#D9534F',
-  info: '#3985D6',
-  muted: '#9299A5',
+  danger: '#E11D48',
+  info: '#7C3AED',
+  muted: '#8E8BA0',
 } as const;

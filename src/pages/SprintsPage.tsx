@@ -102,8 +102,8 @@ export function SprintsPage() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-[16px] font-semibold">{sprint.name}</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">
+            <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">{sprint.name}</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               {formatDate(sprint.startDate)} – {formatDate(sprint.endDate)} · 14-day iteration
             </p>
           </div>
@@ -112,22 +112,22 @@ export function SprintsPage() {
 
         <Progress value={completionPct} tone={sprint.blockedItems > 0 ? 'warning' : 'success'} />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-1 text-xs">
           <div>
-            <span className="text-[#9299A5] block">Planned Points</span>
-            <span className="text-xl font-bold tabular-nums">{sprint.plannedPoints} pts</span>
+            <span className="text-[var(--text-muted)] block">Planned Points</span>
+            <span className="text-xl font-bold text-[var(--text-primary)] tabular-nums">{sprint.plannedPoints} pts</span>
           </div>
           <div>
-            <span className="text-[#9299A5] block">Completed Points</span>
-            <span className="text-xl font-bold text-[#159B68] tabular-nums">{sprint.completedPoints} pts</span>
+            <span className="text-[var(--text-muted)] block">Completed Points</span>
+            <span className="text-xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">{sprint.completedPoints} pts</span>
           </div>
           <div>
-            <span className="text-[#9299A5] block">Remaining Points</span>
-            <span className="text-xl font-bold tabular-nums">{remainingPoints} pts</span>
+            <span className="text-[var(--text-muted)] block">Remaining Points</span>
+            <span className="text-xl font-bold text-[var(--text-primary)] tabular-nums">{remainingPoints} pts</span>
           </div>
           <div>
-            <span className="text-[#9299A5] block">Completion Rate</span>
-            <span className="text-xl font-bold text-[#E87524] tabular-nums">{completionPct}%</span>
+            <span className="text-[var(--text-muted)] block">Completion Rate</span>
+            <span className="text-xl font-bold text-[var(--accent-primary)] tabular-nums">{completionPct}%</span>
           </div>
         </div>
       </Card>
@@ -135,9 +135,9 @@ export function SprintsPage() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card className="lg:col-span-5 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Sprint Burndown</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Remaining story points vs ideal 14-day guideline</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Burndown</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Remaining story points vs ideal 14-day guideline</p>
           </div>
           <NexusAreaChart
             data={sprint.burndown}
@@ -152,9 +152,9 @@ export function SprintsPage() {
         </Card>
 
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Velocity & Completion History</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Planned vs delivered points across recent sprints</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Velocity & Completion History</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Planned vs delivered points across recent sprints</p>
           </div>
           <NexusBarChart
             data={velocityTrend}
@@ -169,9 +169,9 @@ export function SprintsPage() {
         </Card>
 
         <Card className="lg:col-span-3 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Work Status Mix</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Sprint issue breakdown by state</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Work Status Mix</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Sprint issue breakdown by state</p>
           </div>
           <NexusDonutChart data={statusDistribution} height={255} centerLabel="Tasks" />
         </Card>
@@ -181,8 +181,8 @@ export function SprintsPage() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-[15px] font-semibold">Sprint Comparison</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Comparison</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               Compare {sprint.name.split('—')[0].trim()} against a prior sprint baseline
             </p>
           </div>
@@ -202,10 +202,10 @@ export function SprintsPage() {
             { label: 'Blocked Work', a: `${sprint.blockedItems} items`, b: `${compareSprint.blockedItems} items` },
             { label: 'Carryover Items', a: `${sprint.carryoverItems} items`, b: `${compareSprint.carryoverItems} items` },
           ].map((m) => (
-            <div key={m.label} className="p-3 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D]">
-              <div className="text-[#9299A5]">{m.label}</div>
-              <div className="mt-1 text-base font-bold tabular-nums">{m.a}</div>
-              <div className="text-xs text-[#697386] tabular-nums">Baseline: {m.b}</div>
+            <div key={m.label} className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+              <div className="text-[var(--text-muted)]">{m.label}</div>
+              <div className="mt-1 text-base font-bold text-[var(--text-primary)] tabular-nums">{m.a}</div>
+              <div className="text-xs text-[var(--text-secondary)] tabular-nums">Baseline: {m.b}</div>
             </div>
           ))}
         </div>
@@ -251,26 +251,26 @@ export function SprintsPage() {
         description={selectedIssue?.summary}
       >
         {selectedIssue && (
-          <div className="grid grid-cols-2 gap-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <span className="text-[#9299A5] block">Assignee</span>
-              <span className="font-semibold">{selectedIssue.assignee}</span>
+              <span className="text-[var(--text-muted)] block">Assignee</span>
+              <span className="font-semibold text-[var(--text-primary)]">{selectedIssue.assignee}</span>
             </div>
             <div>
-              <span className="text-[#9299A5] block">Story Points</span>
-              <span className="font-semibold tabular-nums">{selectedIssue.storyPoints}</span>
+              <span className="text-[var(--text-muted)] block">Story Points</span>
+              <span className="font-semibold text-[var(--text-primary)] tabular-nums">{selectedIssue.storyPoints}</span>
             </div>
             <div>
-              <span className="text-[#9299A5] block">Priority</span>
+              <span className="text-[var(--text-muted)] block">Priority</span>
               <div className="mt-1"><StatusBadge label={selectedIssue.priority} tone={getToneForValue(selectedIssue.priority)} /></div>
             </div>
             <div>
-              <span className="text-[#9299A5] block">Status</span>
+              <span className="text-[var(--text-muted)] block">Status</span>
               <div className="mt-1"><StatusBadge label={selectedIssue.status} tone={getToneForValue(selectedIssue.status)} /></div>
             </div>
             <div>
-              <span className="text-[#9299A5] block">Due Date</span>
-              <span className="font-semibold">{formatDate(selectedIssue.dueDate)}</span>
+              <span className="text-[var(--text-muted)] block">Due Date</span>
+              <span className="font-semibold text-[var(--text-primary)]">{formatDate(selectedIssue.dueDate)}</span>
             </div>
           </div>
         )}

@@ -149,8 +149,8 @@ export function ProjectsPage() {
       sortValue: (r) => r.name,
       render: (r) => (
         <div className="min-w-[180px]">
-          <div className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">{r.name}</div>
-          <div className="text-xs text-[#64748B] font-display font-medium">{r.repository}</div>
+          <div className="font-semibold text-[var(--text-primary)]">{r.name}</div>
+          <div className="text-xs text-[var(--text-muted)] font-display font-medium">{r.repository}</div>
         </div>
       ),
     },
@@ -158,7 +158,7 @@ export function ProjectsPage() {
       key: 'key',
       header: 'Key',
       sortValue: (r) => r.key,
-      render: (r) => <span className="font-mono text-xs font-semibold">{r.key}</span>,
+      render: (r) => <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">{r.key}</span>,
     },
     {
       key: 'owner',
@@ -171,7 +171,7 @@ export function ProjectsPage() {
       header: 'Team',
       sortValue: (r) => teams.find((t) => t.id === r.teamId)?.name || '',
       render: (r) => (
-        <span className="text-[#697386] dark:text-[#A6B0C2]">
+        <span className="text-[var(--text-secondary)]">
           {teams.find((t) => t.id === r.teamId)?.name || 'Engineering'}
         </span>
       ),
@@ -186,7 +186,7 @@ export function ProjectsPage() {
             aria-label={`Change status for ${r.name}`}
             value={r.status}
             onChange={(e) => handleStatusChange(r, e.target.value as ProjectStatus)}
-            className="text-xs px-2 py-1 rounded-md border border-[#E5E8ED] dark:border-[#262E3D] bg-[#F9FAFB] dark:bg-[#1C222D]"
+            className="text-xs px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
           >
             <option value="Active">Active</option>
             <option value="At Risk">At Risk</option>
@@ -219,7 +219,7 @@ export function ProjectsPage() {
       key: 'updated',
       header: 'Updated',
       sortValue: (r) => r.updatedAt,
-      render: (r) => <span className="text-xs text-[#697386] whitespace-nowrap">{formatDate(r.updatedAt)}</span>,
+      render: (r) => <span className="text-xs text-[var(--text-muted)] whitespace-nowrap">{formatDate(r.updatedAt)}</span>,
     },
     {
       key: 'actions',
@@ -231,7 +231,7 @@ export function ProjectsPage() {
             type="button"
             title="View project details"
             onClick={() => navigate(`/projects/${r.id}`)}
-            className="p-1.5 rounded-md text-[#697386] hover:text-[#252A34] dark:hover:text-white hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
@@ -239,7 +239,7 @@ export function ProjectsPage() {
             type="button"
             title="Edit project"
             onClick={() => openEditModal(r)}
-            className="p-1.5 rounded-md text-[#697386] hover:text-[#252A34] dark:hover:text-white hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Edit2 className="w-3.5 h-3.5" />
           </button>
@@ -247,7 +247,7 @@ export function ProjectsPage() {
             type="button"
             title="Delete project"
             onClick={() => setDeleteTarget(r)}
-            className="p-1.5 rounded-md text-[#697386] hover:text-[#D9534F] hover:bg-[#FEF2F2] dark:hover:bg-[#311A1B] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[#E11D48] hover:bg-[#FEF2F2] dark:hover:bg-[#311A1B] cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -270,26 +270,26 @@ export function ProjectsPage() {
       />
 
       {/* Overview Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card padding="sm">
-          <span className="text-xs text-[#697386] dark:text-[#9299A5]">Total Projects</span>
-          <div className="mt-1 font-display text-2xl font-bold tabular-nums">{projects.length}</div>
+          <span className="text-xs text-[var(--text-secondary)]">Total Projects</span>
+          <div className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{projects.length}</div>
         </Card>
         <Card padding="sm">
-          <span className="text-xs text-[#697386] dark:text-[#9299A5]">Active Projects</span>
-          <div className="mt-1 font-display text-2xl font-bold text-[#3985D6] tabular-nums">
+          <span className="text-xs text-[var(--text-secondary)]">Active Projects</span>
+          <div className="mt-1 font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">
             {projects.filter((p) => p.status === 'Active').length}
           </div>
         </Card>
         <Card padding="sm">
-          <span className="text-xs text-[#697386] dark:text-[#9299A5]">Completed Projects</span>
-          <div className="mt-1 font-display text-2xl font-bold text-[#159B68] tabular-nums">
+          <span className="text-xs text-[var(--text-secondary)]">Completed Projects</span>
+          <div className="mt-1 font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">
             {projects.filter((p) => p.status === 'Completed').length}
           </div>
         </Card>
         <Card padding="sm">
-          <span className="text-xs text-[#697386] dark:text-[#9299A5]">At-Risk Projects</span>
-          <div className="mt-1 font-display text-2xl font-bold text-[#D9534F] tabular-nums">
+          <span className="text-xs text-[var(--text-secondary)]">At-Risk Projects</span>
+          <div className="mt-1 font-display text-2xl font-bold text-[#E11D48] dark:text-[#FB7185] tabular-nums">
             {projects.filter((p) => p.status === 'At Risk').length}
           </div>
         </Card>

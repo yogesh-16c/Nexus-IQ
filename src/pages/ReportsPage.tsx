@@ -93,8 +93,8 @@ export function ReportsPage() {
       sortValue: (r) => r.name,
       render: (r) => (
         <div>
-          <div className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">{r.name}</div>
-          <div className="text-xs text-[#9299A5]">{r.period}</div>
+          <div className="font-semibold text-[var(--text-primary)]">{r.name}</div>
+          <div className="text-xs text-[var(--text-muted)]">{r.period}</div>
         </div>
       ),
     },
@@ -113,7 +113,7 @@ export function ReportsPage() {
             type="button"
             title="Open report"
             onClick={() => navigate(`/reports/${r.id}`)}
-            className="p-1.5 rounded hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
@@ -124,7 +124,7 @@ export function ReportsPage() {
               setRenameTarget(r);
               setRenameText(r.name);
             }}
-            className="p-1.5 rounded hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Edit2 className="w-3.5 h-3.5" />
           </button>
@@ -135,7 +135,7 @@ export function ReportsPage() {
               setReports(reportService.duplicate(r.id));
               pushToast({ title: 'Report duplicated', variant: 'info' });
             }}
-            className="p-1.5 rounded hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Copy className="w-3.5 h-3.5" />
           </button>
@@ -143,7 +143,7 @@ export function ReportsPage() {
             type="button"
             title="Export CSV"
             onClick={() => handleExportReport(r)}
-            className="p-1.5 rounded hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
@@ -151,7 +151,7 @@ export function ReportsPage() {
             type="button"
             title="Delete report"
             onClick={() => setDeleteTarget(r)}
-            className="p-1.5 rounded hover:text-[#D9534F] hover:bg-[#FEF2F2] dark:hover:bg-[#311A1B] cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[#E11D48] hover:bg-[#FEF2F2] dark:hover:bg-[#311A1B] cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -173,26 +173,26 @@ export function ReportsPage() {
         }
       />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="block text-xs text-[#697386] dark:text-[#9299A5]">Total Reports</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{reports.length}</div>
+          <span className="block text-xs text-[var(--text-secondary)]">Total Reports</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{reports.length}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="block text-xs text-[#697386] dark:text-[#9299A5]">Saved / Published</span>
-          <div className="font-display text-2xl font-bold text-[#159B68] tabular-nums">
+          <span className="block text-xs text-[var(--text-secondary)]">Saved / Published</span>
+          <div className="font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">
             {reports.filter((r) => r.status === 'Published').length}
           </div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="block text-xs text-[#697386] dark:text-[#9299A5]">Draft Reports</span>
-          <div className="font-display text-2xl font-bold tabular-nums">
+          <span className="block text-xs text-[var(--text-secondary)]">Draft Reports</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">
             {reports.filter((r) => r.status === 'Draft').length}
           </div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="block text-xs text-[#697386] dark:text-[#9299A5]">Scheduled (Demo Only)</span>
-          <div className="font-display text-2xl font-bold text-[#E87524] tabular-nums">
+          <span className="block text-xs text-[var(--text-secondary)]">Scheduled (Demo Only)</span>
+          <div className="font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">
             {reports.filter((r) => r.status === 'Scheduled (Demo)').length}
           </div>
         </Card>

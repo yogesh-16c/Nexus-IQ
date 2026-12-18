@@ -44,25 +44,33 @@ interface CustomTooltipProps {
 
 function resolveSeriesColor(color: string, index: number, isDark: boolean): string {
   if (isDark) {
-    return color === CHART_COLORS.charcoal ? '#5B8DEF' : color;
+    if (color === CHART_COLORS.charcoal) return '#C084FC';
+    if (color === CHART_COLORS.info) return '#A855F7';
+    if (color === CHART_COLORS.orange) return '#EE7444';
+    return color;
   }
-  // Light Mode editorial-tech palette: Cobalt Blue primary (#2563EB), Teal secondary (#0D9488)
+  // Light Mode landing-harmonized palette: Violet primary (#7C3AED), Coral secondary (#EA6A3B), Magenta (#B852A1)
   if (color === CHART_COLORS.danger) return '#E11D48';
   if (color === CHART_COLORS.warning) return '#D97706';
-  if (index === 0) return '#2563EB';
-  if (index === 1) return '#0D9488';
+  if (index === 0) return '#7C3AED';
+  if (index === 1) return '#EA6A3B';
+  if (index === 2) return '#B852A1';
   if (color === CHART_COLORS.success) return '#0D9488';
-  return '#64748B';
+  return '#6B7280';
 }
 
 function resolveLightSliceColor(color: string, index: number, isDark: boolean): string {
-  if (isDark) return color;
+  if (isDark) {
+    if (color === CHART_COLORS.info) return '#A855F7';
+    if (color === CHART_COLORS.orange) return '#EE7444';
+    return color;
+  }
   if (color === CHART_COLORS.success) return '#0D9488';
   if (color === CHART_COLORS.danger) return '#E11D48';
   if (color === CHART_COLORS.warning) return '#D97706';
-  if (color === CHART_COLORS.info) return '#2563EB';
-  if (color === CHART_COLORS.orange) return '#3B82F6';
-  const palette = ['#2563EB', '#0D9488', '#D97706', '#E11D48'];
+  if (color === CHART_COLORS.info) return '#7C3AED';
+  if (color === CHART_COLORS.orange) return '#EA6A3B';
+  const palette = ['#7C3AED', '#EA6A3B', '#B852A1', '#0D9488'];
   return palette[index % palette.length];
 }
 
@@ -70,23 +78,23 @@ function CustomChartTooltip({ active, payload, label, unit = '' }: CustomTooltip
   if (!active || !payload || payload.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#0B101D]/92 dark:backdrop-blur-md shadow-[0_10px_28px_rgba(15,23,42,0.09)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.6)] px-3.5 py-2.5 text-xs min-w-[168px] tabular-nums">
+    <div className="rounded-xl border border-[#DDD0CE] dark:border-white/15 bg-white dark:bg-[#13131A]/95 dark:backdrop-blur-md shadow-[0_10px_28px_rgba(17,17,19,0.09)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.6)] px-3.5 py-2.5 text-xs min-w-[168px] tabular-nums">
       {label && (
-        <div className="font-mono font-semibold text-[#0F172A] dark:text-[#F1F5F9] pb-1.5 mb-1.5 border-b border-[#E2E8F0] dark:border-white/10 tabular-nums">
+        <div className="font-mono font-semibold text-[#111113] dark:text-[#F4F3F8] pb-1.5 mb-1.5 border-b border-[#ECE2E0] dark:border-white/10 tabular-nums">
           {label}
         </div>
       )}
       <div className="space-y-1.5">
         {payload.map((entry, idx) => (
           <div key={`${entry.dataKey}-${idx}`} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-[#475569] dark:text-[#A1ADC2]">
+            <span className="flex items-center gap-1.5 text-[#52525B] dark:text-[#A4A1B5]">
               <span
                 className="w-2 h-2 rounded-full shrink-0"
-                style={{ backgroundColor: entry.color || '#2563EB' }}
+                style={{ backgroundColor: entry.color || '#7C3AED' }}
               />
               <span>{entry.name}</span>
             </span>
-            <span className="font-mono font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular-nums">
+            <span className="font-mono font-semibold text-[#111113] dark:text-[#F4F3F8] tabular-nums">
               {entry.value}
               {unit}
             </span>
@@ -114,8 +122,8 @@ export function NexusLineChart<T extends object>({
 }: ChartBaseProps<T>) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0';
-  const tickColor = isDark ? '#8B97AE' : '#64748B';
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#EFE5E3';
+  const tickColor = isDark ? '#8E8BA0' : '#6B7280';
 
   if (!data.length) {
     return <EmptyState title="No trend data" description="Adjust filters to view trend series." />;
@@ -162,7 +170,7 @@ export function NexusLineChart<T extends object>({
                 strokeWidth={2.4}
                 strokeDasharray={s.dashed ? '5 4' : undefined}
                 dot={{ r: 3, fill: strokeColor, strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: strokeColor, stroke: isDark ? '#0E1320' : '#FFFFFF', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: strokeColor, stroke: isDark ? '#13131A' : '#FFFFFF', strokeWidth: 2 }}
                 animationDuration={450}
               />
             );
@@ -183,15 +191,15 @@ export function NexusAreaChart<T extends object>({
   const uid = useId().replace(/:/g, '');
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0';
-  const tickColor = isDark ? '#8B97AE' : '#64748B';
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#EFE5E3';
+  const tickColor = isDark ? '#8E8BA0' : '#6B7280';
 
   if (!data.length) {
     return <EmptyState title="No area data" description="Adjust filters to view area series." />;
   }
 
   return (
-    <div className="w-full pt-1 tabular-nums" style={{ height }}>
+    <div className="w-full pt-1 tabular-nums nx-chart-wrap" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 14, right: 18, left: 4, bottom: 8 }}>
           <defs>
@@ -228,7 +236,7 @@ export function NexusAreaChart<T extends object>({
             iconType="circle"
             iconSize={8}
             wrapperStyle={{ fontSize: '13px', paddingTop: '14px', color: tickColor }}
-            formatter={(value) => <span className="text-[#475569] dark:text-[#A1ADC2]">{value}</span>}
+            formatter={(value) => <span className="text-[#52525B] dark:text-[#A4A1B5]">{value}</span>}
           />
           {series.map((s, idx) => {
             const strokeColor = resolveSeriesColor(s.color, idx, isDark);
@@ -242,7 +250,7 @@ export function NexusAreaChart<T extends object>({
                 strokeDasharray={s.dashed ? '5 4' : undefined}
                 fill={`url(#nxArea-${uid}-${idx})`}
                 strokeWidth={2.2}
-                activeDot={{ r: 5, fill: strokeColor, stroke: isDark ? '#0E1320' : '#FFFFFF', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: strokeColor, stroke: isDark ? '#13131A' : '#FFFFFF', strokeWidth: 2 }}
                 animationDuration={450}
               />
             );
@@ -263,15 +271,15 @@ export function NexusBarChart<T extends object>({
 }: ChartBaseProps<T> & { stacked?: boolean }) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0';
-  const tickColor = isDark ? '#8B97AE' : '#64748B';
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#EFE5E3';
+  const tickColor = isDark ? '#8E8BA0' : '#6B7280';
 
   if (!data.length) {
     return <EmptyState title="No bar data" description="Adjust filters to view distribution." />;
   }
 
   return (
-    <div className="w-full pt-1 tabular-nums" style={{ height }}>
+    <div className="w-full pt-1 tabular-nums nx-chart-wrap" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
@@ -297,14 +305,14 @@ export function NexusBarChart<T extends object>({
             width={unit ? 54 : 42}
           />
           <Tooltip
-            cursor={{ fill: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(37,99,235,0.06)' }}
+            cursor={{ fill: isDark ? 'rgba(168,85,247,0.08)' : 'rgba(124,58,237,0.06)' }}
             content={<CustomChartTooltip unit={unit} />}
           />
           <Legend
             iconType="circle"
             iconSize={8}
             wrapperStyle={{ fontSize: '13px', paddingTop: '14px', color: tickColor }}
-            formatter={(value) => <span className="text-[#475569] dark:text-[#A1ADC2]">{value}</span>}
+            formatter={(value) => <span className="text-[#52525B] dark:text-[#A4A1B5]">{value}</span>}
           />
           {series.map((s, idx) => {
             const isTopStacked = stacked && idx === series.length - 1;
@@ -370,7 +378,7 @@ export function NexusDonutChart({
               outerRadius={74}
               paddingAngle={3}
               cornerRadius={4}
-              stroke={isDark ? '#0E1320' : '#FFFFFF'}
+              stroke={isDark ? '#13131A' : '#FFFFFF'}
               strokeWidth={2}
               animationDuration={450}
             >
@@ -418,7 +426,7 @@ export function NexusDonutChart({
  */
 export function Sparkline({
   data,
-  color = '#2563EB',
+  color = '#7C3AED',
 }: {
   data: number[];
   color?: string;
@@ -502,18 +510,18 @@ export function EngineeringInvestmentBar({
   const getBarColor = (cat: InvestmentCategory, idx: number) => {
     if (isDark) return cat.color;
     const lightMap: Record<string, string> = {
-      feature: '#2563EB',
-      debt: '#0D9488',
-      ai: '#4F46E5',
+      feature: '#7C3AED',
+      debt: '#B852A1',
+      ai: '#EA6A3B',
       bugs: '#D97706',
     };
-    return lightMap[cat.id] || ['#2563EB', '#0D9488', '#4F46E5', '#D97706'][idx % 4];
+    return lightMap[cat.id] || ['#7C3AED', '#B852A1', '#EA6A3B', '#D97706'][idx % 4];
   };
 
   return (
     <div className="space-y-4">
       {/* Stacked Horizontal Allocation Bar */}
-      <div className="h-4 w-full rounded-full overflow-hidden flex gap-0.5 bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] p-0.5 border border-[var(--border-subtle)] dark:border-white/10">
+      <div className="h-4 w-full rounded-full overflow-hidden flex gap-0.5 bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] p-0.5 border border-[var(--border-subtle)] dark:border-white/10">
         {categories.map((cat, idx) => {
           const isHighlighted = active?.id === cat.id;
           const color = getBarColor(cat, idx);
@@ -526,7 +534,7 @@ export function EngineeringInvestmentBar({
               onClick={() => onSelect?.(selectedId === cat.id ? null : cat.id)}
               aria-label={`${cat.label}: ${cat.percentage}%`}
               className={cn(
-                'h-full rounded-sm transition-all duration-300 cursor-pointer relative focus-visible:outline-none',
+                'h-full rounded-full transition-all duration-300 cursor-pointer relative focus-visible:outline-none',
                 isHighlighted ? 'opacity-100 brightness-110' : 'opacity-75 hover:opacity-95'
               )}
               style={{
@@ -552,26 +560,26 @@ export function EngineeringInvestmentBar({
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => onSelect?.(selectedId === cat.id ? null : cat.id)}
               className={cn(
-                'text-left p-3.5 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2',
+                'text-left p-3.5 rounded-2xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2',
                 isActive
-                  ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-blue-200 dark:border-white/25 shadow-xs'
-                  : 'bg-[var(--bg-surface)] dark:bg-[#0E1320] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
+                  ? 'bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#231938] dark:to-[#281816] border-[#DFD0FA] dark:border-[#A855F7]/35 shadow-xs'
+                  : 'bg-[var(--bg-surface)] dark:bg-[#13131A] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
               )}
             >
               <div className="flex items-center justify-between gap-2 min-w-0">
-                <span className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] min-w-0">
+                <span className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] dark:text-[#A4A1B5] min-w-0">
                   <span
-                    className="w-2.5 h-2.5 rounded-sm shrink-0"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: color }}
                   />
                   <span className="truncate">{cat.label}</span>
                 </span>
-                <span className="font-display text-xs font-medium text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap shrink-0">
+                <span className="font-display text-xs font-medium text-[var(--text-muted)] dark:text-[#8E8BA0] tabular-nums whitespace-nowrap shrink-0">
                   {cat.fte.toFixed(1)} FTE
                 </span>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
-                <span className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
+                <span className="font-mono text-xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8] tabular-nums whitespace-nowrap">
                   {cat.percentage}%
                 </span>
                 <span
@@ -592,7 +600,7 @@ export function EngineeringInvestmentBar({
 
       {/* Live Hover Breakdown Callout */}
       {active && (
-        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
             <span
               className="w-2.5 h-2.5 rounded-full shrink-0 mt-1 sm:mt-0"
@@ -603,23 +611,23 @@ export function EngineeringInvestmentBar({
                 ),
               }}
             />
-            <p className="min-w-0 leading-relaxed text-[var(--text-secondary)] dark:text-[#A1ADC2]">
-              <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] mr-1.5">
+            <p className="min-w-0 leading-relaxed text-[var(--text-secondary)] dark:text-[#A4A1B5]">
+              <span className="font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8] mr-1.5">
                 {active.label}:
               </span>
               {active.summary}
             </p>
           </div>
           <div className="flex items-center gap-4 font-display font-medium tabular-nums text-xs shrink-0 whitespace-nowrap">
-            <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+            <span className="text-[var(--text-secondary)] dark:text-[#A4A1B5]">
               Effort:{' '}
-              <strong className="text-[var(--text-primary)] dark:text-[#F1F5F9]">
+              <strong className="text-[var(--text-primary)] dark:text-[#F4F3F8]">
                 {active.fte.toFixed(1)} FTE
               </strong>
             </span>
-            <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+            <span className="text-[var(--text-secondary)] dark:text-[#A4A1B5]">
               Volume:{' '}
-              <strong className="text-[var(--text-primary)] dark:text-[#F1F5F9]">
+              <strong className="text-[var(--text-primary)] dark:text-[#F4F3F8]">
                 {active.storyPoints} pts
               </strong>
             </span>
@@ -660,10 +668,10 @@ export function SdlcBottleneckBar({
   const getStageColor = (stage: SdlcStage) => {
     if (isDark) return stage.color;
     const map: Record<SdlcStage['id'], string> = {
-      coding: '#2563EB',
-      pickup: '#4F46E5',
+      coding: '#7C3AED',
+      pickup: '#B852A1',
       review: '#D97706',
-      deploy: stage.status === 'Bottleneck' ? '#E11D48' : '#0D9488',
+      deploy: stage.status === 'Bottleneck' ? '#E11D48' : '#EA6A3B',
     };
     return map[stage.id];
   };
@@ -673,10 +681,10 @@ export function SdlcBottleneckBar({
       {/* Proportional Flow Bar */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="text-[var(--text-secondary)] dark:text-[#A1ADC2]">
+          <span className="text-[var(--text-secondary)] dark:text-[#A4A1B5]">
             Click or hover any SDLC phase to inspect latency &amp; filter risks
           </span>
-          <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
+          <span className="font-mono font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8] tabular-nums whitespace-nowrap">
             Total End-to-End: {totalHours.toFixed(1)}h
           </span>
         </div>
@@ -702,16 +710,16 @@ export function SdlcBottleneckBar({
                 onMouseLeave={() => setHoveredStage(null)}
                 onClick={() => onSelectStage(isSelected ? null : stage.id)}
                 className={cn(
-                  'text-left p-3.5 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2.5',
+                  'text-left p-3.5 rounded-2xl border transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-2.5',
                   isSelected
-                    ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] border-[var(--accent-primary)] dark:border-[#F48638] ring-1 ring-[#2563EB]/25 dark:ring-[#E87524]/30'
+                    ? 'bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#231938] dark:to-[#281816] border-[var(--accent-primary)] dark:border-[#EE7444] ring-1 ring-[#7C3AED]/25 dark:ring-[#EE7444]/30'
                     : isFocused
-                    ? 'bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border-[var(--border-strong)] dark:border-white/25'
-                    : 'bg-[var(--bg-surface)] dark:bg-[#0E1320] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
+                    ? 'bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border-[var(--border-strong)] dark:border-white/25'
+                    : 'bg-[var(--bg-surface)] dark:bg-[#13131A] border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)] dark:hover:border-white/20'
                 )}
               >
                 <div className="flex items-center justify-between gap-2 text-xs min-w-0">
-                  <span className="font-display font-semibold text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap">
+                  <span className="font-display font-semibold text-[var(--text-muted)] dark:text-[#8E8BA0] tabular-nums whitespace-nowrap">
                     0{idx + 1} · {sharePct}%
                   </span>
                   <span className={cn('font-semibold whitespace-nowrap shrink-0', statusTextClass)}>
@@ -719,20 +727,20 @@ export function SdlcBottleneckBar({
                   </span>
                 </div>
 
-                <div className="font-semibold text-[15px] text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">
+                <div className="font-semibold text-[15px] text-[var(--text-primary)] dark:text-[#F4F3F8] truncate">
                   {stage.label}
                 </div>
 
                 <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
-                  <span className="font-display text-xl font-bold text-[var(--text-primary)] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
+                  <span className="font-display text-xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8] tabular-nums whitespace-nowrap">
                     {stage.hours.toFixed(1)}h
                   </span>
-                  <span className="font-display font-medium text-xs text-[var(--text-muted)] dark:text-[#707D94] tabular-nums whitespace-nowrap">
+                  <span className="font-display font-medium text-xs text-[var(--text-muted)] dark:text-[#8E8BA0] tabular-nums whitespace-nowrap">
                     SLA ≤ {stage.slaHours}h
                   </span>
                 </div>
 
-                <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#070A12] overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#0B0B0E] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
@@ -749,34 +757,34 @@ export function SdlcBottleneckBar({
 
       {/* Active Stage Diagnostic Bar */}
       {focused && (
-        <div className="p-3.5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <div className="space-y-1 min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: getStageColor(focused) }}
               />
-              <span className="font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9]">
+              <span className="font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8]">
                 {focused.label} Stage Telemetry
               </span>
               {selectedStageId && (
-                <span className="font-display font-semibold text-xs text-[var(--accent-primary)] dark:text-[#F48638]">
+                <span className="font-display font-semibold text-xs text-[var(--accent-primary)] dark:text-[#EE7444]">
                   · Active Risk Filter
                 </span>
               )}
             </div>
-            <p className="text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-relaxed">{focused.detail}</p>
+            <p className="text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">{focused.detail}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <span className="font-display font-medium text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] whitespace-nowrap">
-              Focus: <strong className="text-[var(--text-primary)] dark:text-[#F1F5F9]">{focused.ownerHint}</strong>
+            <span className="font-display font-medium text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] whitespace-nowrap">
+              Focus: <strong className="text-[var(--text-primary)] dark:text-[#F4F3F8]">{focused.ownerHint}</strong>
             </span>
             {selectedStageId && (
               <button
                 type="button"
                 onClick={() => onSelectStage(null)}
-                className="text-xs font-medium text-[var(--accent-primary)] dark:text-[#E87524] hover:underline cursor-pointer whitespace-nowrap"
+                className="text-xs font-medium text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline cursor-pointer whitespace-nowrap"
               >
                 Clear stage filter
               </button>

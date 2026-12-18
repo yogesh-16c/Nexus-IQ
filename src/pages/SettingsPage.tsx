@@ -101,9 +101,9 @@ export function SettingsPage() {
         description="Manage workspace configuration, profile details, appearance, notifications, and demo persistence."
       />
 
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 items-start">
         {/* Left Navigation */}
-        <Card padding="sm" className="lg:col-span-3 space-y-1">
+        <Card padding="sm" className="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
           {SETTINGS_NAV.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -112,10 +112,10 @@ export function SettingsPage() {
                 type="button"
                 onClick={() => selectTab(item.id)}
                 className={cn(
-                  'w-full text-left px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                  'shrink-0 lg:w-full text-left px-3 py-2 rounded-xl text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap',
                   active
-                    ? 'bg-[#FFF3E9] dark:bg-[#312015] text-[#C25811] dark:text-[#FB923C]'
-                    : 'text-[#697386] dark:text-[#A6B0C2] hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D]'
+                    ? 'bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] text-[var(--accent-primary)] dark:text-[#EE7444] font-semibold'
+                    : 'text-[var(--text-secondary)] dark:text-[#A4A1B5] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25]'
                 )}
               >
                 {item.label}
@@ -161,10 +161,10 @@ export function SettingsPage() {
             <div className="space-y-4">
               <h2 className="text-[16px] font-semibold">Profile Settings</h2>
               <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-full bg-[#20242D] text-white font-semibold flex items-center justify-center">
+                <span className="w-12 h-12 rounded-full nx-landing-btn-gradient text-white font-semibold flex items-center justify-center shrink-0">
                   {session?.user.avatar || 'EV'}
                 </span>
-                <div className="text-xs text-[#697386]">Avatar initials update automatically from your display name.</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Avatar initials update automatically from your display name.</div>
               </div>
               <Input label="Full Name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
               <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -176,7 +176,7 @@ export function SettingsPage() {
           {activeTab === 'workspace' && (
             <div className="space-y-4">
               <h2 className="text-[16px] font-semibold">Workspace & Team Defaults</h2>
-              <div className="p-4 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 space-y-2 text-xs">
                 <div><strong>Workspace ID:</strong> <span className="font-mono">{activeWorkspace.id}</span></div>
                 <div><strong>Active Projects:</strong> {projects.length}</div>
                 <div><strong>Default Scope:</strong> {wsDefaultProj === 'all' ? 'All Projects' : wsDefaultProj}</div>
@@ -196,7 +196,7 @@ export function SettingsPage() {
           {activeTab === 'notifications' && (
             <div className="space-y-4">
               <h2 className="text-[16px] font-semibold">Notification Settings</h2>
-              <div className="space-y-4 divide-y divide-[#E5E8ED] dark:divide-[#262E3D]">
+              <div className="space-y-4 divide-y divide-[var(--border-subtle)] dark:divide-white/10">
                 <div className="pt-1">
                   <Switch
                     label="Risk alerts"
@@ -247,8 +247,8 @@ export function SettingsPage() {
               <div className="grid sm:grid-cols-3 gap-3">
                 {(
                   [
-                    { id: 'light', title: 'Light Mode', desc: 'Crisp neutral workspace canvas' },
-                    { id: 'dark', title: 'Dark Mode', desc: 'Low-glare dark slate palette' },
+                    { id: 'light', title: 'Light Mode', desc: 'Warm blush-ivory workspace canvas' },
+                    { id: 'dark', title: 'Dark Mode', desc: 'Obsidian violet & coral slate' },
                     { id: 'system', title: 'System Preference', desc: 'Match OS color scheme' },
                   ] as Array<{ id: ThemeMode; title: string; desc: string }>
                 ).map((opt) => (
@@ -260,19 +260,19 @@ export function SettingsPage() {
                       pushToast({ title: `Theme set to ${opt.title}`, variant: 'info' });
                     }}
                     className={cn(
-                      'p-4 rounded-xl border text-left transition-colors cursor-pointer',
+                      'p-4 rounded-2xl border text-left transition-colors cursor-pointer',
                       theme === opt.id
-                        ? 'border-[#E87524] bg-[#FFF3E9] dark:bg-[#312015]'
-                        : 'border-[#E5E8ED] dark:border-[#262E3D] hover:border-[#CFD5DF]'
+                        ? 'border-[#7C3AED] dark:border-[#EE7444] bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18]'
+                        : 'border-[var(--border-subtle)] dark:border-white/10 hover:border-[var(--border-strong)]'
                     )}
                   >
                     <div className="text-sm font-semibold">{opt.title}</div>
-                    <div className="text-xs text-[#697386] dark:text-[#9299A5] mt-0.5">{opt.desc}</div>
+                    <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] mt-0.5">{opt.desc}</div>
                   </button>
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#E5E8ED] dark:border-[#262E3D]">
+              <div className="pt-2 border-t border-[var(--border-subtle)] dark:border-white/10">
                 <Switch
                   label="Compact workspace density"
                   description="Reduce vertical page padding for higher information density."
@@ -286,13 +286,13 @@ export function SettingsPage() {
           {activeTab === 'security' && (
             <div className="space-y-4">
               <h2 className="text-[16px] font-semibold">Security & Session</h2>
-              <div className="p-4 rounded-lg bg-[#FFF3E9] dark:bg-[#312015] border border-[#FAD7BC] dark:border-[#4F321E] flex items-start gap-3 text-xs text-[#C25811] dark:text-[#FB923C]">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[#DFD0FA] dark:border-[#A855F7]/30 flex items-start gap-3 text-xs text-[var(--accent-primary)] dark:text-[#EE7444]">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   <strong>Demo Authentication Notice:</strong> This frontend session is simulated via LocalStorage and is not production-secure authentication. Production security, SSO federation, and token validation require a dedicated backend API (such as Spring Boot with OIDC/OAuth2).
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 space-y-2 text-xs">
                 <div><strong>Session Mode:</strong> Simulated Frontend Demo (<span className="font-mono">{session?.mode}</span>)</div>
                 <div><strong>Signed-in User:</strong> {session?.user.email}</div>
                 <div><strong>Session Initialized:</strong> {session?.signedInAt ? formatDateTime(session.signedInAt) : '—'}</div>
@@ -313,10 +313,10 @@ export function SettingsPage() {
                 options={DATE_RANGE_OPTIONS.map((d) => ({ value: d.value, label: d.label }))}
               />
 
-              <div className="pt-4 border-t border-[#E5E8ED] dark:border-[#262E3D] space-y-3">
+              <div className="pt-4 border-t border-[var(--border-subtle)] dark:border-white/10 space-y-3">
                 <div>
                   <h3 className="text-sm font-semibold">Reset Demonstration Data</h3>
-                  <p className="text-xs text-[#697386] dark:text-[#9299A5] mt-0.5">
+                  <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] mt-0.5">
                     Restore all projects, integrations, risks, reports, and Copilot conversations back to initial deterministic seed data.
                   </p>
                 </div>

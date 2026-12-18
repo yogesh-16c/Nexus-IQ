@@ -198,8 +198,8 @@ export function IntegrationsPage() {
         description="Connect your tools and bring your engineering workflows into one intelligence layer."
       />
 
-      <div className="p-3 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D] flex items-center gap-2.5 text-xs text-[#697386] dark:text-[#A6B0C2]">
-        <Info className="w-4 h-4 text-[#E87524] shrink-0" />
+      <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+        <Info className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
         <span>
           Demo integration — no live provider API is connected. Connection status, configuration edits, and sync events are simulated locally.
         </span>
@@ -214,7 +214,7 @@ export function IntegrationsPage() {
               key={item.id}
               className={cn(
                 'flex flex-col justify-between gap-4 transition-colors',
-                isSelected && 'border-[#E87524] ring-1 ring-[#E87524]/30'
+                isSelected && 'border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]/30'
               )}
             >
               <div className="space-y-3">
@@ -222,8 +222,8 @@ export function IntegrationsPage() {
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
                     <ProviderIcon provider={item.provider} />
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-sm font-semibold truncate">{item.name}</h2>
-                      <p className="text-xs text-[#9299A5] truncate">
+                      <h2 className="text-sm font-semibold text-[var(--text-primary)] truncate">{item.name}</h2>
+                      <p className="text-xs text-[var(--text-muted)] truncate">
                         {item.displayName}
                       </p>
                     </div>
@@ -231,16 +231,16 @@ export function IntegrationsPage() {
                   <StatusBadge label={item.status} tone={getToneForValue(item.status)} />
                 </div>
 
-                <p className="text-xs text-[#697386] dark:text-[#A6B0C2] leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {item.description}
                 </p>
 
-                <div className="text-xs text-[#9299A5]">
+                <div className="text-xs text-[var(--text-muted)]">
                   Last sync: {item.lastSyncAt ? formatRelativeTime(item.lastSyncAt) : 'Never'}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E5E8ED] dark:border-[#262E3D] flex flex-wrap items-center gap-2">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
                 <Button
                   size="sm"
                   variant={isSelected ? 'primary' : 'outline'}
@@ -255,7 +255,7 @@ export function IntegrationsPage() {
                   size="sm"
                   variant="ghost"
                   onClick={() => handleToggleConnection(item)}
-                  className={item.status === 'Connected' ? 'text-[#D9534F]' : 'text-[#159B68]'}
+                  className={item.status === 'Connected' ? 'text-[#E11D48] dark:text-[#FB7185]' : 'text-[#0D9488] dark:text-[#34D399]'}
                 >
                   {item.status === 'Disconnected' ? 'Connect' : 'Disconnect'}
                 </Button>
@@ -267,8 +267,8 @@ export function IntegrationsPage() {
 
       {/* Provider Selector Tabs + Dynamic Provider Workspace */}
       <div className="grid lg:grid-cols-12 gap-5 items-start">
-        <Card padding="sm" className="lg:col-span-3 space-y-1">
-          <div className="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#9299A5]">
+        <Card padding="sm" className="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto">
+          <div className="hidden lg:block px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Select Provider
           </div>
           {integrations.map((item) => {
@@ -279,17 +279,17 @@ export function IntegrationsPage() {
                 type="button"
                 onClick={() => selectProvider(item.provider)}
                 className={cn(
-                  'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer',
+                  'shrink-0 lg:w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                   active
-                    ? 'bg-[#FFF3E9] dark:bg-[#312015] text-[#C25811] dark:text-[#FB923C]'
-                    : 'text-[#697386] dark:text-[#A6B0C2] hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D]'
+                    ? 'bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] text-[var(--accent-primary)] font-semibold'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]'
                 )}
               >
                 <span className="flex items-center gap-2.5">
                   <ProviderIcon provider={item.provider} className="w-7 h-7" />
                   <span>{item.name}</span>
                 </span>
-                <span className="text-xs opacity-80">{item.status}</span>
+                <span className="text-xs opacity-80 hidden sm:inline">{item.status}</span>
               </button>
             );
           })}
@@ -297,18 +297,18 @@ export function IntegrationsPage() {
 
         <div className="lg:col-span-9 space-y-5">
           <Card className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E8ED] dark:border-[#262E3D]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
               <div className="flex items-center gap-3">
                 <ProviderIcon provider={activeIntegration.provider} className="w-11 h-11" />
                 <div>
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="font-display text-lg font-bold">{activeIntegration.name} Integration</h2>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">{activeIntegration.name} Integration</h2>
                     <StatusBadge
                       label={activeIntegration.status}
                       tone={getToneForValue(activeIntegration.status)}
                     />
                   </div>
-                  <p className="text-xs text-[#697386] dark:text-[#A6B0C2] mt-0.5">
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                     {activeIntegration.description}
                   </p>
                 </div>
@@ -351,7 +351,7 @@ export function IntegrationsPage() {
             ) : (
               <>
                 {activeIntegration.status === 'Sync Error' && (
-                  <div className="p-3 rounded-lg bg-[#FEF2F2] dark:bg-[#311A1B] border border-[#F8CCCC] dark:border-[#4E2627] text-xs text-[#B93A37] dark:text-[#F87171]">
+                  <div className="p-3 rounded-xl bg-[#FEF2F2] dark:bg-[#311A1B] border border-[#F8CCCC] dark:border-[#4E2627] text-xs text-[#BE123C] dark:text-[#FB7185]">
                     Simulated sync error active. Click &ldquo;Simulate Sync&rdquo; to restore healthy demo sync state.
                   </div>
                 )}
@@ -360,10 +360,10 @@ export function IntegrationsPage() {
                   {providerSpecificMetrics.map((m) => (
                     <div
                       key={m.label}
-                      className="p-3.5 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D]"
+                      className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]"
                     >
-                      <span className="text-[#9299A5] block">{m.label}</span>
-                      <span className="font-semibold text-[#252A34] dark:text-[#F1F4F9] mt-1 block break-words">
+                      <span className="text-[var(--text-muted)] block">{m.label}</span>
+                      <span className="font-semibold text-[var(--text-primary)] mt-1 block break-words">
                         {m.value}
                       </span>
                     </div>
@@ -372,14 +372,14 @@ export function IntegrationsPage() {
 
                 {/* Provider Configuration Summary */}
                 <div className="space-y-2 text-xs">
-                  <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">
+                  <h3 className="font-semibold text-[var(--text-primary)]">
                     Active Configuration ({activeIntegration.displayName})
                   </h3>
-                  <div className="grid sm:grid-cols-2 gap-3 p-3.5 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D]">
+                  <div className="grid sm:grid-cols-2 gap-3 p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
                     {Object.entries(activeIntegration.settings).map(([key, val]) => (
                       <div key={key}>
-                        <span className="text-[#9299A5] capitalize block">{key.replace(/([A-Z])/g, ' $1')}</span>
-                        <span className="font-mono text-[#252A34] dark:text-[#E2E8F0] break-all">
+                        <span className="text-[var(--text-muted)] capitalize block">{key.replace(/([A-Z])/g, ' $1')}</span>
+                        <span className="font-mono text-[var(--text-primary)] break-all">
                           {val || '—'}
                         </span>
                       </div>
@@ -391,15 +391,15 @@ export function IntegrationsPage() {
 
             {/* Sync History */}
             <div className="space-y-2.5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#9299A5]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Simulated Sync History
               </h3>
-              <div className="divide-y divide-[#E5E8ED] dark:divide-[#262E3D] border border-[#E5E8ED] dark:border-[#262E3D] rounded-lg">
+              <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden">
                 {activeIntegration.syncHistory.map((h) => (
                   <div key={h.id} className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                     <div className="space-y-0.5">
-                      <div className="font-medium text-[#252A34] dark:text-[#F1F4F9]">{h.summary}</div>
-                      <div className="text-xs text-[#9299A5]">
+                      <div className="font-medium text-[var(--text-primary)]">{h.summary}</div>
+                      <div className="text-xs text-[var(--text-muted)]">
                         {formatDateTime(h.timestamp)} · {h.recordsProcessed} records · {h.durationSec}s
                       </div>
                     </div>
@@ -430,7 +430,7 @@ export function IntegrationsPage() {
         }
       >
         <div className="space-y-4">
-          <div className="p-3 rounded-lg bg-[#FFF3E9] dark:bg-[#312015] border border-[#FAD7BC] dark:border-[#4F321E] flex items-start gap-2.5 text-xs text-[#C25811] dark:text-[#FB923C]">
+          <div className="p-3 rounded-xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[var(--border-subtle)] flex items-start gap-2.5 text-xs text-[var(--accent-primary)]">
             <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               Secure credential management will be provided through the NexusIQ backend. Do not enter real API tokens or secrets here.

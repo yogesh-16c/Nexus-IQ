@@ -192,32 +192,32 @@ export function ProjectDetailPage() {
               <div className="lg:col-span-8 space-y-5">
                 <Card spotlight className="space-y-4">
                   <div className="relative z-10 flex items-center justify-between">
-                    <h2 className="text-[15px] font-semibold">Delivery &amp; Execution Progress</h2>
-                    <span className="font-mono text-sm font-bold tabular-nums">{project.progress}%</span>
+                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery &amp; Execution Progress</h2>
+                    <span className="font-mono text-sm font-bold text-[var(--text-primary)] tabular-nums">{project.progress}%</span>
                   </div>
                   <Progress value={project.progress} tone={project.health === 'Critical' ? 'danger' : 'orange'} />
                   <div className="relative z-10 grid sm:grid-cols-3 gap-4 pt-2 text-xs">
                     <div>
-                      <span className="text-[#8A93A4] dark:text-[#707D94] block">Owner</span>
-                      <span className="font-semibold">{project.owner}</span>
+                      <span className="text-[var(--text-muted)] block">Owner</span>
+                      <span className="font-semibold text-[var(--text-primary)]">{project.owner}</span>
                     </div>
                     <div>
-                      <span className="text-[#8A93A4] dark:text-[#707D94] block">Timeline</span>
-                      <span className="font-mono font-semibold tabular-nums">
+                      <span className="text-[var(--text-muted)] block">Timeline</span>
+                      <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {formatDate(project.startDate)} – {formatDate(project.targetDate)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#8A93A4] dark:text-[#707D94] block">Priority</span>
-                      <span className="font-semibold">{project.priority}</span>
+                      <span className="text-[var(--text-muted)] block">Priority</span>
+                      <span className="font-semibold text-[var(--text-primary)]">{project.priority}</span>
                     </div>
                   </div>
                 </Card>
 
                 <Card spotlight className="space-y-4">
-                  <div className="relative z-10 pb-3 border-b border-[var(--border-subtle)] dark:border-white/10">
-                    <h2 className="text-[15px] font-semibold">Project Investment Mix</h2>
-                    <p className="text-xs text-[#5E687B] dark:text-[#8B97AE]">
+                  <div className="relative z-10 pb-3 border-b border-[var(--border-subtle)]">
+                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Project Investment Mix</h2>
+                    <p className="text-xs text-[var(--text-secondary)]">
                       Engineering effort allocation across roadmap work, tech debt, AI tooling, and bugs
                     </p>
                   </div>
@@ -231,44 +231,44 @@ export function ProjectDetailPage() {
                 </Card>
 
                 <Card className="space-y-3">
-                  <h2 className="text-[15px] font-semibold">Connected Integration Context</h2>
+                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Connected Integration Context</h2>
                   <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex items-center gap-3">
-                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#2A3040] to-[#1D222E] dark:from-[#333E54] dark:to-[#242C3D] border border-[#3B445B] dark:border-[#566585] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-center shrink-0">
+                    <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
+                      <span className="w-10 h-8 rounded-lg bg-[#111113] dark:bg-[#232330] border border-[#2A2A35] text-white flex items-center justify-center shrink-0">
                         <GitBranch className="w-4 h-4 stroke-[2.15]" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-semibold">GitHub Repository</div>
-                        <div className="font-display font-medium text-[#475569] dark:text-[#94A3B8] truncate">{project.repository}</div>
+                        <div className="font-semibold text-[var(--text-primary)]">GitHub Repository</div>
+                        <div className="font-display font-medium text-[var(--text-secondary)] truncate">{project.repository}</div>
                       </div>
                     </div>
-                    <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex items-center gap-3">
-                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#EDF4FF] to-[#DFECFF] dark:from-[#1C365E] dark:to-[#142746] border border-[#ADCFFF] dark:border-[#3464A6] text-[#0052CC] dark:text-[#60A5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+                    <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
+                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#F5EFFE] to-[#EDE2FD] dark:from-[#261B3D] dark:to-[#1D1530] border border-[#DEC9FA] dark:border-[#493275] text-[#7C3AED] dark:text-[#C084FC] flex items-center justify-center shrink-0">
                         <Kanban className="w-4 h-4 stroke-[2.15]" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-semibold">Jira Project Key</div>
-                        <div className="font-display font-medium text-[#475569] dark:text-[#94A3B8] truncate">{project.key} · {sprint.name.split('—')[0].trim()}</div>
+                        <div className="font-semibold text-[var(--text-primary)]">Jira Project Key</div>
+                        <div className="font-display font-medium text-[var(--text-secondary)] truncate">{project.key} · {sprint.name.split('—')[0].trim()}</div>
                       </div>
                     </div>
-                    <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex items-center gap-3">
-                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#E9FBF3] to-[#D9F5E9] dark:from-[#153C2E] dark:to-[#0E2B21] border border-[#9AE1C4] dark:border-[#266E54] text-[#098257] dark:text-[#34D399] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+                    <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
+                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#E9FBF3] to-[#D9F5E9] dark:from-[#153C2E] dark:to-[#0E2B21] border border-[#9AE1C4] dark:border-[#266E54] text-[#098257] dark:text-[#34D399] flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-4 h-4 stroke-[2.15]" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-semibold">SonarQube Gate</div>
-                        <div className="font-display font-medium text-[#475569] dark:text-[#94A3B8] truncate tabular-nums">
+                        <div className="font-semibold text-[var(--text-primary)]">SonarQube Gate</div>
+                        <div className="font-display font-medium text-[var(--text-secondary)] truncate tabular-nums">
                           {quality ? `${quality.qualityGate} (${quality.coverage}% cov)` : 'Pending analysis'}
                         </div>
                       </div>
                     </div>
-                    <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 flex items-center gap-3">
-                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#FFF4EB] to-[#FFE7D4] dark:from-[#402515] dark:to-[#2E1A0E] border border-[#F8C398] dark:border-[#7A4421] text-[#D4550C] dark:text-[#FB923C] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+                    <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
+                      <span className="w-10 h-8 rounded-lg bg-gradient-to-b from-[#FFF1EB] to-[#FFE1D4] dark:from-[#3B2118] dark:to-[#291710] border border-[#F7C2AC] dark:border-[#6B3B2B] text-[#EA6A3B] dark:text-[#FB923C] flex items-center justify-center shrink-0">
                         <Workflow className="w-4 h-4 stroke-[2.15]" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-semibold">Jenkins Pipelines</div>
-                        <div className="font-display font-medium text-[#475569] dark:text-[#94A3B8] truncate tabular-nums">{builds.length} recent builds tracked</div>
+                        <div className="font-semibold text-[var(--text-primary)]">Jenkins Pipelines</div>
+                        <div className="font-display font-medium text-[var(--text-secondary)] truncate tabular-nums">{builds.length} recent builds tracked</div>
                       </div>
                     </div>
                   </div>
@@ -278,22 +278,22 @@ export function ProjectDetailPage() {
               <div className="lg:col-span-4 space-y-5">
                 <Card className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-[15px] font-semibold">Team Members</h2>
+                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Members</h2>
                     {team && (
-                      <Link to={`/teams/${team.id}`} className="text-xs text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
+                      <Link to={`/teams/${team.id}`} className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">
                         {team.name}
                       </Link>
                     )}
                   </div>
-                  <ul className="divide-y divide-[#E3E7EF] dark:divide-white/10">
+                  <ul className="divide-y divide-[var(--border-subtle)]">
                     {(team?.members || []).map((m) => (
                       <li key={m.id} className="py-2.5 flex items-center gap-2.5 text-xs">
-                        <span className="w-7 h-7 rounded-full bg-[#20242D] dark:bg-[#151C2F] border border-transparent dark:border-white/15 text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-full nx-landing-btn-gradient text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
                           {m.avatarInitials}
                         </span>
                         <div className="min-w-0">
-                          <div className="font-medium truncate">{m.name}</div>
-                          <div className="text-xs text-[#8A93A4] dark:text-[#707D94] truncate">{m.role}</div>
+                          <div className="font-medium text-[var(--text-primary)] truncate">{m.name}</div>
+                          <div className="text-xs text-[var(--text-muted)] truncate">{m.role}</div>
                         </div>
                       </li>
                     ))}
@@ -305,9 +305,9 @@ export function ProjectDetailPage() {
 
           {activeTab === 'delivery' && (
             <Card className="flex flex-col gap-4">
-              <div className="pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10 space-y-0.5">
-                <h2 className="text-[15px] font-semibold">Delivery Velocity &amp; Lead Time Trend</h2>
-                <p className="text-xs text-[#5E687B] dark:text-[#8B97AE]">Weekly deployments, lead time, and completed item throughput</p>
+              <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+                <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery Velocity &amp; Lead Time Trend</h2>
+                <p className="text-xs text-[var(--text-secondary)]">Weekly deployments, lead time, and completed item throughput</p>
               </div>
               <NexusLineChart
                 data={deliverySeries}
@@ -324,24 +324,24 @@ export function ProjectDetailPage() {
 
           {activeTab === 'sprint' && (
             <Card className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-[15px] font-semibold">{sprint.name}</h2>
-                  <p className="text-[13px] font-display font-medium text-[#475569] dark:text-[#94A3B8] tabular-nums">
+                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">{sprint.name}</h2>
+                  <p className="text-[13px] font-display font-medium text-[var(--text-secondary)] tabular-nums">
                     {sprint.completedPoints} / {sprint.plannedPoints} story points completed
                   </p>
                 </div>
-                <Link to="/sprints" className="text-xs text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">Open Sprint Intelligence →</Link>
+                <Link to="/sprints" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">Open Sprint Intelligence →</Link>
               </div>
-              <div className="divide-y divide-[#E3E7EF] dark:divide-white/10">
+              <div className="divide-y divide-[var(--border-subtle)]">
                 {sprint.issues.map((issue) => (
-                  <div key={issue.key} className="py-2.5 flex items-center justify-between gap-4 text-xs">
-                    <div className="min-w-0">
-                      <span className="font-display font-semibold text-[#64748B] mr-2">{issue.key}</span>
-                      <span className="font-medium">{issue.summary}</span>
+                  <div key={issue.key} className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="min-w-0 flex-1">
+                      <span className="font-display font-semibold text-[var(--accent-primary)] mr-2">{issue.key}</span>
+                      <span className="font-medium text-[var(--text-primary)]">{issue.summary}</span>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-display font-semibold tabular-nums text-[#475569] dark:text-[#A1ADC2]">{issue.storyPoints} pts</span>
+                      <span className="font-display font-semibold tabular-nums text-[var(--text-secondary)]">{issue.storyPoints} pts</span>
                       <StatusBadge label={issue.status} tone={getToneForValue(issue.status)} />
                     </div>
                   </div>
@@ -352,19 +352,19 @@ export function ProjectDetailPage() {
 
           {activeTab === 'prs' && (
             <Card className="space-y-3">
-              <h2 className="text-[15px] font-semibold">Project Pull Requests</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Project Pull Requests</h2>
               {prs.length === 0 ? (
                 <EmptyState title="No pull requests" description="No PRs recorded for this project." />
               ) : (
-                <div className="divide-y divide-[#E3E7EF] dark:divide-white/10">
+                <div className="divide-y divide-[var(--border-subtle)]">
                   {prs.map((pr) => (
-                    <div key={pr.id} className="py-3 flex items-center justify-between gap-4 text-xs">
-                      <div className="min-w-0">
-                        <div className="font-semibold">
-                          <span className="font-display font-semibold text-[#64748B] mr-1.5">{pr.id}</span>
+                    <div key={pr.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-[var(--text-primary)]">
+                          <span className="font-display font-semibold text-[var(--accent-primary)] mr-1.5">{pr.id}</span>
                           {pr.title}
                         </div>
-                        <div className="text-[#64748B] font-display font-medium mt-0.5 tabular-nums">
+                        <div className="text-[var(--text-muted)] font-display font-medium mt-0.5 tabular-nums">
                           Author: {pr.author} · Reviewer: {pr.reviewer} · Age {pr.ageHours}h
                         </div>
                       </div>
@@ -378,28 +378,28 @@ export function ProjectDetailPage() {
 
           {activeTab === 'quality' && (
             <Card className="space-y-4">
-              <h2 className="text-[15px] font-semibold">SonarQube Quality Metrics</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">SonarQube Quality Metrics</h2>
               {quality ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
-                  <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
-                    <span className="text-[#8A93A4] block">Gate</span>
+                  <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+                    <span className="text-[var(--text-muted)] block">Gate</span>
                     <div className="mt-1"><StatusBadge label={quality.qualityGate} tone={getToneForValue(quality.qualityGate)} /></div>
                   </div>
-                  <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
-                    <span className="text-[#8A93A4] block">Coverage</span>
-                    <span className="font-mono text-lg font-bold tabular-nums">{quality.coverage}%</span>
+                  <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+                    <span className="text-[var(--text-muted)] block">Coverage</span>
+                    <span className="font-mono text-lg font-bold text-[var(--text-primary)] tabular-nums">{quality.coverage}%</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
-                    <span className="text-[#8A93A4] block">Tech Debt</span>
-                    <span className="font-mono text-lg font-bold tabular-nums">{quality.technicalDebtHours}h</span>
+                  <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+                    <span className="text-[var(--text-muted)] block">Tech Debt</span>
+                    <span className="font-mono text-lg font-bold text-[var(--text-primary)] tabular-nums">{quality.technicalDebtHours}h</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
-                    <span className="text-[#8A93A4] block">Bugs</span>
-                    <span className="font-mono text-lg font-bold tabular-nums">{quality.bugs}</span>
+                  <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+                    <span className="text-[var(--text-muted)] block">Bugs</span>
+                    <span className="font-mono text-lg font-bold text-[var(--text-primary)] tabular-nums">{quality.bugs}</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10">
-                    <span className="text-[#8A93A4] block">Duplications</span>
-                    <span className="font-mono text-lg font-bold tabular-nums">{quality.duplications}%</span>
+                  <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+                    <span className="text-[var(--text-muted)] block">Duplications</span>
+                    <span className="font-mono text-lg font-bold text-[var(--text-primary)] tabular-nums">{quality.duplications}%</span>
                   </div>
                 </div>
               ) : (
@@ -410,18 +410,18 @@ export function ProjectDetailPage() {
 
           {activeTab === 'cicd' && (
             <Card className="space-y-3">
-              <h2 className="text-[15px] font-semibold">Recent Jenkins Pipeline Runs</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Recent Jenkins Pipeline Runs</h2>
               {builds.length === 0 ? (
                 <EmptyState title="No builds recorded" description="No pipeline runs exist for this project." />
               ) : (
-                <div className="divide-y divide-[#E3E7EF] dark:divide-white/10">
+                <div className="divide-y divide-[var(--border-subtle)]">
                   {builds.map((b) => (
-                    <div key={b.id} className="py-3 flex items-center justify-between gap-4 text-xs">
-                      <div>
-                        <div className="font-semibold">
+                    <div key={b.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[var(--text-primary)]">
                           {b.pipeline} <span className="font-display font-semibold">#{b.buildNumber}</span>
                         </div>
-                        <div className="text-[#64748B] font-display font-medium tabular-nums">
+                        <div className="text-[var(--text-muted)] font-display font-medium tabular-nums">
                           {b.branch} ({b.commitHash}) · {formatRelativeTime(b.startedAt)} · {b.durationSec}s
                         </div>
                       </div>
@@ -435,19 +435,19 @@ export function ProjectDetailPage() {
 
           {activeTab === 'risks' && (
             <Card className="space-y-3">
-              <h2 className="text-[15px] font-semibold">Project Risks</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Project Risks</h2>
               {projectRisks.length === 0 ? (
                 <EmptyState title="No active risks" description="No engineering risks are flagged for this project." />
               ) : (
-                <div className="divide-y divide-[#E3E7EF] dark:divide-white/10">
+                <div className="divide-y divide-[var(--border-subtle)]">
                   {projectRisks.map((r) => (
-                    <div key={r.id} className="py-3 flex items-center justify-between gap-4 text-xs">
-                      <div>
-                        <div className="font-semibold">
-                          <span className="font-mono text-[#8A93A4] mr-1.5">{r.id}</span>
+                    <div key={r.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-[var(--text-primary)]">
+                          <span className="font-mono text-[var(--text-muted)] mr-1.5">{r.id}</span>
                           {r.title}
                         </div>
-                        <div className="text-[#5E687B] dark:text-[#A1ADC2] mt-0.5">{r.mitigation}</div>
+                        <div className="text-[var(--text-secondary)] mt-0.5">{r.mitigation}</div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <StatusBadge label={r.severity} tone={getToneForValue(r.severity)} />

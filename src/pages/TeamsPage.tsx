@@ -45,8 +45,8 @@ export function TeamsPage() {
       sortValue: (r) => r.name,
       render: (r) => (
         <div>
-          <div className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">{r.name}</div>
-          <div className="text-xs text-[#9299A5] truncate max-w-[260px]">{r.description}</div>
+          <div className="font-semibold text-[var(--text-primary)]">{r.name}</div>
+          <div className="text-xs text-[var(--text-muted)] truncate max-w-[260px]">{r.description}</div>
         </div>
       ),
     },
@@ -57,7 +57,7 @@ export function TeamsPage() {
       header: 'Projects',
       sortValue: (r) => r.projectIds.length,
       render: (r) => (
-        <span className="text-xs text-[#697386]">
+        <span className="text-xs text-[var(--text-secondary)]">
           {r.projectIds.map((id) => projects.find((p) => p.id === id)?.key || id).join(', ')}
         </span>
       ),
@@ -75,31 +75,31 @@ export function TeamsPage() {
       />
 
       {/* Team Overview Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Total Teams</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{teams.length}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Total Teams</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{teams.length}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Active Engineers</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{totalEngineers}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Active Engineers</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{totalEngineers}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Active Projects</span>
-          <div className="font-display text-2xl font-bold text-[#3985D6] tabular-nums">{projects.length}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Active Projects</span>
+          <div className="font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">{projects.length}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Work in Progress</span>
-          <div className="font-display text-2xl font-bold text-[#E87524] tabular-nums">{totalWip}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Work in Progress</span>
+          <div className="font-display text-2xl font-bold text-[var(--accent-secondary)] tabular-nums">{totalWip}</div>
         </Card>
       </div>
 
       {/* Team Analytics */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Team Throughput &amp; Open Work Distribution</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Weekly delivered items vs active work in progress</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Throughput &amp; Open Work Distribution</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Weekly delivered items vs active work in progress</p>
           </div>
           <NexusBarChart
             data={teamChartData}
@@ -113,9 +113,9 @@ export function TeamsPage() {
         </Card>
 
         <Card className="flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Sprint Completion Consistency (%)</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Average planned commitment achieved per team</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Completion Consistency (%)</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Average planned commitment achieved per team</p>
           </div>
           <NexusBarChart
             data={teamChartData}

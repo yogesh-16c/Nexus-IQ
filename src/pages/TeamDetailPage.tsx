@@ -45,31 +45,31 @@ export function TeamDetailPage() {
       />
 
       {/* Team Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Members</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{team.members.length}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Members</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{team.members.length}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Weekly Throughput</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{team.weeklyThroughput} items</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Weekly Throughput</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{team.weeklyThroughput} items</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Avg PR Review Wait</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{team.avgReviewHours}h</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Avg PR Review Wait</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{team.avgReviewHours}h</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Sprint Completion</span>
-          <div className="font-display text-2xl font-bold text-[#159B68] tabular-nums">{team.sprintCompletionRate}%</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Sprint Completion</span>
+          <div className="font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">{team.sprintCompletionRate}%</div>
         </Card>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-5">
         <div className="lg:col-span-8 space-y-5">
           <Card className="flex flex-col gap-4">
-            <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-              <h2 className="text-[15px] font-semibold">Team Delivery &amp; Cycle Time Trend</h2>
-              <p className="text-xs text-[#697386] dark:text-[#9299A5]">Completed items vs pull request cycle duration</p>
+            <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Delivery &amp; Cycle Time Trend</h2>
+              <p className="text-xs text-[var(--text-secondary)]">Completed items vs pull request cycle duration</p>
             </div>
             <NexusLineChart
               data={deliveryTrend}
@@ -83,17 +83,17 @@ export function TeamDetailPage() {
           </Card>
 
           <Card className="space-y-3">
-            <h2 className="text-[15px] font-semibold">Assigned Projects & Sprint Health</h2>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Assigned Projects & Sprint Health</h2>
             <div className="space-y-3">
               {assignedProjects.map((proj) => (
                 <Link
                   key={proj.id}
                   to={`/projects/${proj.id}`}
-                  className="block p-3.5 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D] hover:border-[#E87524] transition-colors"
+                  className="block p-3.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] transition-colors bg-[var(--bg-surface-subtle)]"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2.5 font-semibold text-[13px]">
-                      <span className="w-8 h-6 rounded-md bg-gradient-to-b from-[#FFF4EB] to-[#FFE7D4] dark:from-[#402515] dark:to-[#2E1A0E] border border-[#F8C398] dark:border-[#7A4421] text-[#D4550C] dark:text-[#FB923C] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2.5 font-semibold text-[13px] text-[var(--text-primary)]">
+                      <span className="w-8 h-6 rounded-lg bg-gradient-to-b from-[#FFF1EB] to-[#FFE1D4] dark:from-[#3B2118] dark:to-[#291710] border border-[#F7C2AC] dark:border-[#6B3B2B] text-[#EA6A3B] dark:text-[#FB923C] flex items-center justify-center shrink-0">
                         <FolderKanban className="w-3.5 h-3.5 stroke-[2.15]" />
                       </span>
                       <span>{proj.name} ({proj.key})</span>
@@ -107,12 +107,12 @@ export function TeamDetailPage() {
           </Card>
 
           <Card className="space-y-3">
-            <h2 className="text-[15px] font-semibold">Active PR Workflow ({prs.length})</h2>
-            <div className="divide-y divide-[#E5E8ED] dark:divide-[#262E3D] text-xs">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Active PR Workflow ({prs.length})</h2>
+            <div className="divide-y divide-[var(--border-subtle)] text-xs">
               {prs.slice(0, 4).map((pr) => (
                 <div key={pr.id} className="py-2.5 flex items-center justify-between gap-3">
-                  <span className="truncate font-medium">
-                    <span className="font-display font-semibold text-[#64748B] mr-1.5">{pr.id}</span>
+                  <span className="truncate font-medium text-[var(--text-primary)]">
+                    <span className="font-display font-semibold text-[var(--accent-primary)] mr-1.5">{pr.id}</span>
                     {pr.title}
                   </span>
                   <StatusBadge label={pr.status} tone={getToneForValue(pr.status)} />
@@ -124,21 +124,21 @@ export function TeamDetailPage() {
 
         <div className="lg:col-span-4 space-y-5">
           <Card className="space-y-3">
-            <h2 className="text-[15px] font-semibold flex items-center gap-2.5">
-              <span className="w-9 h-8 rounded-lg bg-gradient-to-b from-[#EDF4FF] to-[#DFECFF] dark:from-[#1C365E] dark:to-[#142746] border border-[#ADCFFF] dark:border-[#3464A6] text-[#0052CC] dark:text-[#60A5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)] flex items-center gap-2.5">
+              <span className="w-9 h-8 rounded-lg bg-gradient-to-b from-[#F5EFFE] to-[#EDE2FD] dark:from-[#261B3D] dark:to-[#1D1530] border border-[#DEC9FA] dark:border-[#493275] text-[#7C3AED] dark:text-[#C084FC] flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4 stroke-[2.15]" />
               </span>
               <span>Team Roster &amp; Focus</span>
             </h2>
-            <ul className="divide-y divide-[#E5E8ED] dark:divide-[#262E3D]">
+            <ul className="divide-y divide-[var(--border-subtle)]">
               {team.members.map((m) => (
                 <li key={m.id} className="py-2.5 flex items-center gap-2.5 text-xs">
-                  <span className="w-7 h-7 rounded-full bg-[#20242D] text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-full nx-landing-btn-gradient text-white text-xs font-semibold flex items-center justify-center shrink-0">
                     {m.avatarInitials}
                   </span>
                   <div className="min-w-0">
-                    <div className="font-semibold truncate">{m.name}</div>
-                    <div className="text-xs text-[#697386] truncate">
+                    <div className="font-semibold text-[var(--text-primary)] truncate">{m.name}</div>
+                    <div className="text-xs text-[var(--text-muted)] truncate">
                       {m.role} · {m.focusArea}
                     </div>
                   </div>
@@ -148,12 +148,12 @@ export function TeamDetailPage() {
           </Card>
 
           <Card className="space-y-3">
-            <h2 className="text-[15px] font-semibold">Recent Team Activity</h2>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Recent Team Activity</h2>
             <ul className="space-y-3 text-xs">
               {team.recentActivity.map((act) => (
-                <li key={act.id} className="pb-2.5 border-b last:border-b-0 border-[#E5E8ED] dark:border-[#262E3D]">
-                  <p className="text-[#252A34] dark:text-[#E2E8F0] leading-relaxed">{act.text}</p>
-                  <span className="text-xs text-[#9299A5]">{formatRelativeTime(act.timestamp)}</span>
+                <li key={act.id} className="pb-2.5 border-b last:border-b-0 border-[var(--border-subtle)]">
+                  <p className="text-[var(--text-primary)] leading-relaxed">{act.text}</p>
+                  <span className="text-xs text-[var(--text-muted)]">{formatRelativeTime(act.timestamp)}</span>
                 </li>
               ))}
             </ul>

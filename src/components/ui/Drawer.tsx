@@ -36,37 +36,37 @@ export function Drawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#20242D]/40"
+      className="fixed inset-0 z-50 flex justify-end p-2 sm:p-0 bg-[#0B0B0E]/55 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          'w-full h-full bg-white dark:bg-[#161B24] border-l border-[#E5E8ED] dark:border-[#262E3D] shadow-xl flex flex-col',
+          'w-full h-full bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] sm:border-y-0 sm:border-r-0 sm:border-l dark:border-white/15 rounded-2xl sm:rounded-none sm:rounded-l-2xl shadow-2xl overflow-hidden flex flex-col',
           width === 'md' ? 'max-w-md' : 'max-w-xl'
         )}
       >
-        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[#E5E8ED] dark:border-[#262E3D]">
+        <div className="flex items-start justify-between gap-4 px-4 sm:px-5 py-4 border-b border-[var(--border-subtle)] dark:border-white/10">
           <div className="space-y-0.5 min-w-0">
-            <h2 className="text-[16px] font-semibold text-[#252A34] dark:text-[#F1F4F9]">{title}</h2>
+            <h2 className="text-[16px] font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8]">{title}</h2>
             {subtitle && (
-              <p className="text-xs text-[#697386] dark:text-[#9299A5] truncate">{subtitle}</p>
+              <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] truncate">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             aria-label="Close drawer"
             onClick={onClose}
-            className="p-1.5 rounded-md text-[#697386] hover:text-[#252A34] dark:hover:text-white hover:bg-[#F5F6F8] dark:hover:bg-[#1C222D] cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:hover:text-white hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25] cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto flex-1 space-y-5">{children}</div>
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5">{children}</div>
 
         {footer && (
-          <div className="px-5 py-3.5 bg-[#F9FAFB] dark:bg-[#1C222D] border-t border-[#E5E8ED] dark:border-[#262E3D] flex items-center justify-end gap-2.5">
+          <div className="px-4 sm:px-5 py-3.5 bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border-t border-[var(--border-subtle)] dark:border-white/10 flex flex-wrap items-center justify-end gap-2.5">
             {footer}
           </div>
         )}

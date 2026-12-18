@@ -108,7 +108,7 @@ export function Sidebar({
     const pillLayoutId = isMobile ? 'sidebar-active-pill-mobile' : 'sidebar-active-pill-desktop';
 
     return (
-      <div className="flex flex-col h-full bg-[var(--bg-sidebar)] dark:bg-[#0B0F1A] border-r border-[#E2E8F0] dark:border-white/10">
+      <div className="flex flex-col h-full bg-[var(--bg-sidebar)] dark:bg-[#0F0F15] border-r border-[var(--border-subtle)] dark:border-white/10">
         {/* Brand Header */}
         <div
           className={cn(
@@ -122,7 +122,7 @@ export function Sidebar({
               navigate('/dashboard');
               if (isMobile) onCloseMobile();
             }}
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 dark:focus-visible:ring-[#E87524]/40 rounded-md active:scale-[0.98] transition-transform cursor-pointer"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/40 dark:focus-visible:ring-[#A855F7]/40 rounded-lg active:scale-[0.98] transition-transform cursor-pointer"
           >
             <NexusLogo collapsed={isCollapsed} />
           </button>
@@ -131,7 +131,7 @@ export function Sidebar({
               type="button"
               aria-label="Close navigation menu"
               onClick={onCloseMobile}
-              className="p-1.5 rounded-md text-[var(--text-secondary)] dark:text-[#B4BED0] hover:text-[var(--text-primary)] dark:hover:text-white active:scale-[0.98] cursor-pointer"
+              className="p-2 rounded-lg text-[var(--text-secondary)] dark:text-[#B4BED0] hover:text-[var(--text-primary)] dark:hover:text-white active:scale-[0.98] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -146,20 +146,20 @@ export function Sidebar({
             aria-expanded={wsOpen}
             title={activeWorkspace.name}
             className={cn(
-              'w-full flex items-center gap-2.5 p-2 rounded-lg border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#0E1320] hover:border-[var(--border-strong)] dark:hover:border-white/20 transition-all duration-150 active:scale-[0.98] cursor-pointer shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
+              'w-full flex items-center gap-2.5 p-2 rounded-xl border border-[var(--border-subtle)] dark:border-white/10 bg-[var(--bg-surface)] dark:bg-[#13131A] hover:border-[var(--border-strong)] dark:hover:border-white/20 transition-all duration-150 active:scale-[0.98] cursor-pointer shadow-[0_1px_2px_rgba(17,17,19,0.03)]',
               isCollapsed && 'justify-center px-1'
             )}
           >
-            <span className="w-7 h-7 rounded-md bg-[var(--accent-primary)] dark:bg-[#151C2F] border border-transparent dark:border-white/15 text-white text-xs font-mono font-semibold flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg nx-landing-btn-gradient text-white text-xs font-mono font-semibold flex items-center justify-center shrink-0">
               {workspaceInitials || 'NX'}
             </span>
             {!isCollapsed && (
               <>
                 <span className="flex-1 text-left min-w-0">
-                  <span className="block text-[13px] font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">
+                  <span className="block text-[13px] font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8] truncate">
                     {activeWorkspace.name}
                   </span>
-                  <span className="block text-xs text-[var(--text-muted)] dark:text-[#707D94] truncate">
+                  <span className="block text-xs text-[var(--text-muted)] dark:text-[#8E8BA0] truncate">
                     Enterprise Workspace
                   </span>
                 </span>
@@ -169,7 +169,7 @@ export function Sidebar({
           </button>
 
           {wsOpen && (
-            <div className="absolute left-3 right-3 top-full mt-1 z-30 bg-[var(--bg-surface)] dark:bg-[#0E1320] border border-[var(--border-subtle)] dark:border-white/15 rounded-xl shadow-xl p-1.5 space-y-0.5 min-w-[210px]">
+            <div className="absolute left-3 right-3 top-full mt-1 z-30 bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/15 rounded-2xl shadow-xl p-1.5 space-y-0.5 min-w-[210px]">
               <div className="px-2 py-1 text-xs font-medium text-[var(--text-muted)]">Switch Workspace</div>
               {workspaces.map((ws) => {
                 const selected = ws.id === activeWorkspace.id;
@@ -182,10 +182,10 @@ export function Sidebar({
                       setWsOpen(false);
                     }}
                     className={cn(
-                      'w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-all duration-150 active:scale-[0.98] cursor-pointer',
+                      'w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-xs transition-all duration-150 active:scale-[0.98] cursor-pointer',
                       selected
-                        ? 'bg-[var(--accent-soft)] dark:bg-[#151C2F] text-[var(--accent-primary)] dark:text-[#FB923C] font-semibold'
-                        : 'text-[var(--text-primary)] dark:text-[#E2E8F0] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#151C2F]/60'
+                        ? 'bg-[var(--accent-soft)] dark:bg-[#231938] text-[var(--accent-primary)] dark:text-[#EE7444] font-semibold'
+                        : 'text-[var(--text-primary)] dark:text-[#E2E8F0] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25]'
                     )}
                   >
                     <span className="truncate">{ws.name}</span>
@@ -202,7 +202,7 @@ export function Sidebar({
           {NAV_SECTIONS.map((section) => (
             <div key={section.title} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[#707D94]">
+                <div className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[#8E8BA0]">
                   {section.title}
                 </div>
               )}
@@ -222,24 +222,24 @@ export function Sidebar({
                         }}
                         title={isCollapsed ? item.label : undefined}
                         className={cn(
-                          'relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 dark:focus-visible:ring-[#E87524]/40',
+                          'relative flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/40 dark:focus-visible:ring-[#A855F7]/40',
                           isCollapsed && 'justify-center px-2',
                           active
                             ? 'text-[var(--accent-primary)] font-semibold dark:text-white'
-                            : 'font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#151C2F]/60 hover:text-[var(--text-primary)] dark:hover:text-[#F1F5F9]'
+                            : 'font-medium text-[var(--text-secondary)] dark:text-[#A4A1B5] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25]/80 hover:text-[var(--text-primary)] dark:hover:text-[#F4F3F8]'
                         )}
                       >
                         {active && (
                           <motion.span
                             layoutId={pillLayoutId}
                             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                            className="absolute inset-0 rounded-lg bg-[var(--accent-soft)] dark:bg-[#151C2F] border border-blue-200/75 dark:border-white/15 -z-0"
+                            className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[#DFD0FA] dark:border-[#A855F7]/30 -z-0"
                           />
                         )}
                         <Icon
                           className={cn(
                             'w-4 h-4 shrink-0 relative z-10',
-                            active && 'text-[var(--accent-primary)] dark:text-[#F48638]'
+                            active && 'text-[var(--accent-primary)] dark:text-[#EE7444]'
                           )}
                         />
                         {!isCollapsed && <span className="truncate relative z-10">{item.label}</span>}
@@ -262,7 +262,7 @@ export function Sidebar({
             }}
             title="Help and documentation"
             className={cn(
-              'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[var(--text-secondary)] dark:text-[#A1ADC2] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#151C2F] hover:text-[var(--text-primary)] dark:hover:text-[#F1F5F9] transition-all duration-150 active:scale-[0.98] cursor-pointer',
+              'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--text-secondary)] dark:text-[#A4A1B5] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25] hover:text-[var(--text-primary)] dark:hover:text-[#F4F3F8] transition-all duration-150 active:scale-[0.98] cursor-pointer',
               isCollapsed && 'justify-center px-2'
             )}
           >
@@ -278,19 +278,19 @@ export function Sidebar({
             }}
             title={session?.user.name || 'Profile'}
             className={cn(
-              'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#151C2F] transition-all duration-150 active:scale-[0.98] cursor-pointer',
+              'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25] transition-all duration-150 active:scale-[0.98] cursor-pointer',
               isCollapsed && 'justify-center px-2'
             )}
           >
-            <span className="w-6 h-6 rounded-full bg-[var(--accent-primary)] dark:bg-[#E87524] text-white text-xs font-mono font-semibold flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-full nx-landing-btn-gradient text-white text-xs font-mono font-semibold flex items-center justify-center shrink-0">
               {session?.user.avatar || 'EV'}
             </span>
             {!isCollapsed && (
               <span className="text-left min-w-0 flex-1">
-                <span className="block text-[13px] font-medium text-[var(--text-primary)] dark:text-[#F1F5F9] truncate">
+                <span className="block text-[13px] font-medium text-[var(--text-primary)] dark:text-[#F4F3F8] truncate">
                   {session?.user.name}
                 </span>
-                <span className="block text-xs text-[var(--text-muted)] dark:text-[#707D94] truncate">
+                <span className="block text-xs text-[var(--text-muted)] dark:text-[#8E8BA0] truncate">
                   {session?.user.role}
                 </span>
               </span>
@@ -303,7 +303,7 @@ export function Sidebar({
               onClick={onToggleCollapse}
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               className={cn(
-                'w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#151C2F] transition-all duration-150 active:scale-[0.98] cursor-pointer',
+                'w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] hover:bg-[var(--bg-surface-subtle)] dark:hover:bg-[#1B1B25] transition-all duration-150 active:scale-[0.98] cursor-pointer',
                 isCollapsed && 'justify-center px-2'
               )}
             >
@@ -327,7 +327,7 @@ export function Sidebar({
       {/* Desktop / Tablet Persistent Sidebar */}
       <aside
         className={cn(
-          'hidden md:block shrink-0 h-screen sticky top-0 transition-[width] duration-200',
+          'hidden md:block shrink-0 nx-app-sidebar-sticky sticky top-0 transition-[width] duration-200',
           collapsed ? 'w-[72px]' : 'w-[250px]'
         )}
       >
@@ -337,10 +337,10 @@ export function Sidebar({
       {/* Mobile Off-Canvas Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden flex bg-[#070A12]/65 backdrop-blur-xs"
+          className="fixed inset-0 z-50 md:hidden flex bg-[#0B0B0E]/70 backdrop-blur-xs"
           onClick={onCloseMobile}
         >
-          <aside className="w-[260px] h-full" onClick={(e) => e.stopPropagation()}>
+          <aside className="w-[270px] max-w-[85vw] h-full rounded-r-2xl overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
             {content(true)}
           </aside>
         </div>

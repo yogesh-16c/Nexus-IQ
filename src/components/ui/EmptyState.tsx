@@ -23,15 +23,15 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center text-center py-12 px-6 border border-dashed border-[var(--border-strong)] dark:border-white/10 rounded-xl bg-[var(--bg-surface-subtle)]/70 dark:bg-[#151C2F]/60',
+        'flex flex-col items-center justify-center text-center py-12 px-6 border border-dashed border-[var(--border-strong)] dark:border-white/15 rounded-2xl bg-[var(--bg-surface-subtle)]/75 dark:bg-[#13131A]/70',
         className
       )}
     >
-      <div className="w-10 h-10 rounded-lg bg-[var(--bg-surface)] dark:bg-[#0E1320] border border-[var(--border-subtle)] dark:border-white/10 flex items-center justify-center text-[var(--text-muted)] dark:text-[#A1ADC2] mb-3">
+      <div className="w-10 h-10 rounded-xl bg-[var(--bg-surface)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex items-center justify-center text-[var(--accent-primary)] dark:text-[#C084FC] mb-3">
         {icon || <FolderOpen className="w-5 h-5" />}
       </div>
-      <h3 className="text-sm font-semibold text-[var(--text-primary)] dark:text-[#F1F5F9] mb-1">{title}</h3>
-      <p className="text-xs text-[var(--text-secondary)] dark:text-[#A1ADC2] max-w-sm mb-4">{description}</p>
+      <h3 className="text-sm font-semibold text-[var(--text-primary)] dark:text-[#F4F3F8] mb-1">{title}</h3>
+      <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] max-w-sm mb-4">{description}</p>
       {actionLabel && onAction && (
         <Button size="sm" variant="outline" onClick={onAction}>
           {actionLabel}
@@ -45,7 +45,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'nx-skeleton-shimmer rounded-md bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F]',
+        'nx-skeleton-shimmer rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25]',
         className
       )}
     />
@@ -61,16 +61,16 @@ interface ProgressProps {
 export function Progress({ value, tone = 'orange', className }: ProgressProps) {
   const clamped = Math.max(0, Math.min(100, value));
   const barColors = {
-    orange: 'bg-[var(--accent-primary)] dark:bg-[#E87524]',
-    success: 'bg-teal-600 dark:bg-[#159B68]',
-    warning: 'bg-amber-500 dark:bg-[#D99A24]',
-    danger: 'bg-rose-600 dark:bg-[#D9534F]',
-    info: 'bg-blue-600 dark:bg-[#3985D6]',
+    orange: 'bg-gradient-to-r from-[#7C3AED] to-[#EE7444]',
+    success: 'bg-emerald-600 dark:bg-[#22C58B]',
+    warning: 'bg-amber-500 dark:bg-[#F5B335]',
+    danger: 'bg-rose-600 dark:bg-[#F26D69]',
+    info: 'bg-[#7C3AED] dark:bg-[#A855F7]',
   };
   return (
     <div
       className={cn(
-        'w-full h-1.5 rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] overflow-hidden',
+        'w-full h-1.5 rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] overflow-hidden',
         className
       )}
     >

@@ -37,8 +37,8 @@ function getPasswordStrength(pw: string): { label: string; score: number; color:
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
   if (score <= 1) return { label: 'Weak', score: 25, color: 'bg-rose-600' };
   if (score === 2) return { label: 'Fair', score: 50, color: 'bg-amber-500' };
-  if (score === 3) return { label: 'Good', score: 75, color: 'bg-blue-600' };
-  return { label: 'Strong', score: 100, color: 'bg-teal-600' };
+  if (score === 3) return { label: 'Good', score: 75, color: 'bg-[#7C3AED]' };
+  return { label: 'Strong', score: 100, color: 'bg-emerald-600' };
 }
 
 export function SignupPage() {
@@ -100,164 +100,167 @@ export function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-[var(--bg-canvas)] dark:bg-[#0E1117]">
-      {/* Left Hero Column — Light Mode: soft cobalt/teal radial mesh + crisp white feature cards + #0F172A typography; Dark Mode intact */}
-      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-[var(--bg-canvas)] dark:bg-[#0B0F1A] border-r border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-primary)] dark:text-white nx-canvas-grid">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_20%_15%,rgba(37,99,235,0.12),transparent_65%),radial-gradient(ellipse_65%_55%_at_85%_85%,rgba(13,148,136,0.11),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.1),transparent_65%)]"
-        />
+    <div className="nx-app-gradient-frame">
+      <div className="nx-app-inner-sheet grid lg:grid-cols-2 bg-[var(--bg-canvas)] dark:bg-[#0B0B0E] border border-white/50 dark:border-white/10">
+        {/* Left Hero Column — Blush canvas + violet/coral radial mesh + crisp white feature cards */}
+        <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-[var(--bg-canvas)] dark:bg-[#0F0F15] border-r border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-primary)] dark:text-white nx-canvas-grid">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_20%_15%,rgba(124,58,237,0.12),transparent_65%),radial-gradient(ellipse_65%_55%_at_85%_85%,rgba(238,116,68,0.12),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.14),transparent_65%)]"
+          />
 
-        <Link to="/" className="relative z-10 inline-flex w-fit">
-          <NexusLogo size="lg" />
-        </Link>
+          <Link to="/" className="relative z-10 inline-flex w-fit">
+            <NexusLogo size="lg" />
+          </Link>
 
-        <div className="relative z-10 space-y-6 max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] dark:text-[#F48638]">
-            Workspace Provisioning
-          </p>
-          <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
-            Launch your connected engineering workspace.
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)] dark:text-[#A6B0C2] leading-relaxed">
-            Create a local demonstration workspace to explore DORA delivery metrics, PR review
-            intelligence, SonarQube gates, and Jenkins pipeline stability.
-          </p>
+          <div className="relative z-10 space-y-6 max-w-md">
+            <p className="text-xs font-semibold uppercase tracking-wider nx-landing-gradient-text">
+              Workspace Provisioning
+            </p>
+            <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
+              Launch your connected{' '}
+              <span className="nx-landing-gradient-text">engineering workspace.</span>
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
+              Create a local demonstration workspace to explore DORA delivery metrics, PR review
+              intelligence, SonarQube gates, and Jenkins pipeline stability.
+            </p>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-xl bg-[var(--bg-surface)] dark:bg-[#0E1320] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
-              <div className="font-mono text-lg font-bold text-[var(--accent-primary)] dark:text-[#60A5FA] tabular-nums">4 Tools</div>
-              <div className="text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2]">GitHub, Jira, SonarQube &amp; Jenkins pre-linked</div>
-            </div>
-            <div className="p-4 rounded-xl bg-[var(--bg-surface)] dark:bg-[#0E1320] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
-              <div className="font-mono text-lg font-bold text-teal-700 dark:text-[#34D399] tabular-nums">Instant</div>
-              <div className="text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2]">Deterministic sample datasets ready on launch</div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
+                <div className="font-mono text-lg font-bold text-[#7C3AED] dark:text-[#C084FC] tabular-nums">4 Tools</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">GitHub, Jira, SonarQube &amp; Jenkins pre-linked</div>
+              </div>
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
+                <div className="font-mono text-lg font-bold text-[#EA6A3B] dark:text-[#EE7444] tabular-nums">Instant</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Deterministic sample datasets ready on launch</div>
+              </div>
             </div>
           </div>
+
+          <p className="relative z-10 text-xs font-mono text-[var(--text-muted)] dark:text-[#8E8BA0]">
+            Demo workspace setup · Data stored locally in your browser.
+          </p>
         </div>
 
-        <p className="relative z-10 text-xs font-mono text-[var(--text-muted)] dark:text-[#9299A5]">
-          Demo workspace setup · Data stored locally in your browser.
-        </p>
-      </div>
+        <div className="flex items-center justify-center p-4 sm:p-8 lg:p-10 bg-[var(--bg-canvas)] dark:bg-[#0B0B0E]">
+          <div className="w-full max-w-md bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] rounded-2xl p-5 sm:p-8 space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <BackButton fallbackTo="/login" label="Back" />
+              <ThemeToggle showLabel />
+            </div>
 
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-[var(--bg-surface)] dark:bg-[#161B24] border border-[var(--border-subtle)] dark:border-[#262E3D] shadow-[var(--shadow-card)] rounded-xl p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between gap-2">
-            <BackButton fallbackTo="/login" label="Back" />
-            <ThemeToggle showLabel />
-          </div>
+            <div className="lg:hidden">
+              <Link to="/">
+                <NexusLogo />
+              </Link>
+            </div>
 
-          <div className="lg:hidden">
-            <Link to="/">
-              <NexusLogo />
-            </Link>
-          </div>
-
-          <div className="space-y-1">
-            <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F1F4F9]">
-              Create Demo Workspace
-            </h2>
-            <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A6B0C2]">
-              Provision an illustrative NexusIQ engineering organization.
-            </p>
-          </div>
-
-          {successName ? (
-            <div className="p-5 rounded-xl bg-emerald-50 dark:bg-[#132C22] border border-emerald-200 dark:border-[#1E4736] text-center space-y-2">
-              <CheckCircle2 className="w-7 h-7 text-emerald-700 dark:text-[#159B68] mx-auto" />
-              <p className="text-sm font-semibold text-emerald-800 dark:text-[#34D399]">
-                Workspace &ldquo;{successName}&rdquo; ready
-              </p>
-              <p className="text-xs text-[var(--text-secondary)] dark:text-[#A6B0C2]">
-                Redirecting to Engineering Overview...
+            <div className="space-y-1">
+              <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8]">
+                Create Demo Workspace
+              </h2>
+              <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
+                Provision an illustrative NexusIQ engineering organization.
               </p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-              <Input
-                label="Full Name"
-                placeholder="Jordan Taylor"
-                error={errors.fullName?.message}
-                {...register('fullName')}
-              />
-              <Input
-                label="Work Email"
-                type="email"
-                placeholder="jordan@company.com"
-                error={errors.email?.message}
-                {...register('email')}
-              />
-              <Input
-                label="Workspace Name"
-                placeholder="Acme Platform Engineering"
-                error={errors.workspaceName?.message}
-                {...register('workspaceName')}
-              />
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="signup-password"
-                  className="block text-xs font-medium text-[var(--text-primary)] dark:text-[#E2E8F0]"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    id="signup-password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="At least 8 characters"
-                    className="w-full h-9 pl-3 pr-10 text-[13px] rounded-lg border border-[var(--border-subtle)] dark:border-[#262E3D] bg-[var(--bg-surface)] dark:bg-[#161B24] text-[var(--text-primary)] dark:text-[#F1F4F9] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:ring-[#E87524]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#E87524]"
-                    {...register('password')}
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    onClick={() => setShowPassword((s) => !s)}
-                    className="absolute right-2.5 top-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-                {passwordVal && (
-                  <div className="space-y-1 pt-1">
-                    <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#262E3D] overflow-hidden">
-                      <div
-                        className={cn('h-full transition-all duration-200', strength.color)}
-                        style={{ width: `${strength.score}%` }}
-                      />
-                    </div>
-                    <p className="text-xs text-[var(--text-muted)] dark:text-[#9299A5]">
-                      Strength: <span className="font-medium text-[var(--text-primary)] dark:text-[#E2E8F0]">{strength.label}</span>
-                    </p>
-                  </div>
-                )}
-                {errors.password && (
-                  <p className="text-xs text-rose-600 dark:text-[#D9534F]">{errors.password.message}</p>
-                )}
+            {successName ? (
+              <div className="p-5 rounded-2xl bg-emerald-50 dark:bg-[#132C22] border border-emerald-200 dark:border-[#1E4736] text-center space-y-2">
+                <CheckCircle2 className="w-7 h-7 text-emerald-700 dark:text-[#34D399] mx-auto" />
+                <p className="text-sm font-semibold text-emerald-800 dark:text-[#34D399]">
+                  Workspace &ldquo;{successName}&rdquo; ready
+                </p>
+                <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
+                  Redirecting to Engineering Overview...
+                </p>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+                <Input
+                  label="Full Name"
+                  placeholder="Jordan Taylor"
+                  error={errors.fullName?.message}
+                  {...register('fullName')}
+                />
+                <Input
+                  label="Work Email"
+                  type="email"
+                  placeholder="jordan@company.com"
+                  error={errors.email?.message}
+                  {...register('email')}
+                />
+                <Input
+                  label="Workspace Name"
+                  placeholder="Acme Platform Engineering"
+                  error={errors.workspaceName?.message}
+                  {...register('workspaceName')}
+                />
 
-              <Input
-                label="Confirm Password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Re-enter password"
-                error={errors.confirmPassword?.message}
-                {...register('confirmPassword')}
-              />
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="signup-password"
+                    className="block text-xs font-medium text-[var(--text-primary)] dark:text-[#E2E8F0]"
+                  >
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="signup-password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="At least 8 characters"
+                      className="w-full h-9.5 pl-3 pr-10 text-[13px] rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#F4F3F8] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 dark:focus:ring-[#A855F7]/30 focus:border-[var(--accent-primary)] dark:focus:border-[#A855F7]"
+                      {...register('password')}
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword((s) => !s)}
+                      className="absolute right-2.5 top-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] dark:hover:text-white cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                  {passwordVal && (
+                    <div className="space-y-1 pt-1">
+                      <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] overflow-hidden">
+                        <div
+                          className={cn('h-full transition-all duration-200', strength.color)}
+                          style={{ width: `${strength.score}%` }}
+                        />
+                      </div>
+                      <p className="text-xs text-[var(--text-muted)] dark:text-[#8E8BA0]">
+                        Strength: <span className="font-medium text-[var(--text-primary)] dark:text-[#E2E8F0]">{strength.label}</span>
+                      </p>
+                    </div>
+                  )}
+                  {errors.password && (
+                    <p className="text-xs text-rose-600 dark:text-[#F87171]">{errors.password.message}</p>
+                  )}
+                </div>
 
-              <Button type="submit" className="w-full" loading={submitting}>
-                <span>Create Workspace</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            </form>
-          )}
+                <Input
+                  label="Confirm Password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Re-enter password"
+                  error={errors.confirmPassword?.message}
+                  {...register('confirmPassword')}
+                />
 
-          <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#9299A5]">
-            Already have a session?{' '}
-            <Link to={loginPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#E87524] hover:underline">
-              Sign in
-            </Link>
-          </p>
+                <Button type="submit" className="w-full" loading={submitting}>
+                  <span>Create Workspace</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </form>
+            )}
+
+            <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">
+              Already have a session?{' '}
+              <Link to={loginPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline">
+                Sign in
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

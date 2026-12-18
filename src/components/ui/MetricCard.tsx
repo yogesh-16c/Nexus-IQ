@@ -49,14 +49,14 @@ export function MetricCard({
     trendDirection === 'neutral'
       ? isDark
         ? CHART_COLORS.slate
-        : '#64748B'
+        : '#6B7280'
       : trendIsGood
       ? isDark
-        ? CHART_COLORS.success
-        : '#0D9488'
+        ? '#A855F7'
+        : '#7C3AED'
       : isDark
-      ? CHART_COLORS.orange
-      : '#2563EB';
+      ? '#EE7444'
+      : '#EA6A3B';
 
   const KpiIcon = IconComponent || Activity;
 
@@ -68,13 +68,13 @@ export function MetricCard({
       onClick={onClick}
       className="flex flex-col justify-between gap-3.5 p-4 sm:p-5"
     >
-      {/* Header Label Row with Soft Cobalt Icon Container */}
+      {/* Header Label Row with Soft Violet Icon Container */}
       <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)] dark:border-white/10">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-6 h-6 rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)] dark:bg-[#151C2F] dark:text-[#F48638] border border-blue-200/70 dark:border-white/10 inline-flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-lg bg-[#F5EFFE] text-[#7C3AED] dark:bg-[#231938] dark:text-[#C084FC] border border-[#DFD0FA] dark:border-[#A855F7]/25 inline-flex items-center justify-center shrink-0">
             <KpiIcon className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
-          <span className="text-[13px] font-semibold text-[var(--text-secondary)] dark:text-[#A1ADC2] leading-snug truncate">
+          <span className="text-[13px] font-semibold text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-snug truncate">
             {label}
           </span>
         </div>
@@ -82,7 +82,7 @@ export function MetricCard({
           <span
             title={tooltip}
             aria-label={tooltip}
-            className="w-5 h-5 rounded-md bg-[var(--bg-surface-subtle)] dark:bg-[#151C2F] border border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-muted)] dark:text-[#A1ADC2] hover:text-[var(--accent-primary)] dark:hover:text-[#FB923C] inline-flex items-center justify-center shrink-0 transition-colors"
+            className="w-5 h-5 rounded-lg bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 text-[var(--text-muted)] dark:text-[#A4A1B5] hover:text-[var(--accent-primary)] dark:hover:text-[#EE7444] inline-flex items-center justify-center shrink-0 transition-colors"
           >
             <Info className="w-3 h-3" />
           </span>

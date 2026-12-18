@@ -65,7 +65,7 @@ export function CICDPage() {
   const columns: ColumnDef<Build>[] = [
     { key: 'id', header: 'Build ID', sortValue: (r) => r.buildNumber, render: (r) => <span className="font-mono text-xs font-semibold">#{r.buildNumber}</span> },
     { key: 'pipeline', header: 'Pipeline', sortValue: (r) => r.pipeline, render: (r) => <span className="font-medium">{r.pipeline}</span> },
-    { key: 'branch', header: 'Branch', sortValue: (r) => r.branch, render: (r) => <span className="font-display font-medium text-xs text-[#64748B]">{r.branch}</span> },
+    { key: 'branch', header: 'Branch', sortValue: (r) => r.branch, render: (r) => <span className="font-display font-medium text-xs text-[var(--text-muted)]">{r.branch}</span> },
     { key: 'commit', header: 'Commit', render: (r) => <span className="font-display font-semibold text-xs">{r.commitHash}</span> },
     { key: 'actor', header: 'Triggered By', sortValue: (r) => r.triggeredBy, render: (r) => r.triggeredBy },
     { key: 'started', header: 'Started', sortValue: (r) => r.startedAt, render: (r) => <span className="text-xs whitespace-nowrap">{formatRelativeTime(r.startedAt)}</span> },
@@ -83,30 +83,30 @@ export function CICDPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Total Pipelines</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{pipelines.length}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Total Pipelines</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{pipelines.length}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Successful Builds</span>
-          <div className="font-display text-2xl font-bold text-[#159B68] tabular-nums">{successCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Successful Builds</span>
+          <div className="font-display text-2xl font-bold text-[#0D9488] dark:text-[#34D399] tabular-nums">{successCount}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Failed Builds</span>
-          <div className="font-display text-2xl font-bold text-[#D9534F] tabular-nums">{failedCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Failed Builds</span>
+          <div className="font-display text-2xl font-bold text-[#E11D48] dark:text-[#FB7185] tabular-nums">{failedCount}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Build Success Rate</span>
-          <div className="font-display text-2xl font-bold tabular-nums">{passRate}%</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Build Success Rate</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{passRate}%</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Avg Build Duration</span>
-          <div className="font-display text-2xl font-bold tabular-nums">
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Avg Build Duration</span>
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">
             {Math.floor(avgDuration / 60)}m {avgDuration % 60}s
           </div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">Deployments</span>
-          <div className="font-display text-2xl font-bold text-[#E87524] tabular-nums">{deploymentCount}</div>
+          <span className="text-xs font-medium text-[var(--text-secondary)]">Deployments</span>
+          <div className="font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">{deploymentCount}</div>
         </Card>
       </div>
 
@@ -118,14 +118,14 @@ export function CICDPage() {
             interactive
             padding="sm"
             onClick={() => setPipelineFilter(pipelineFilter === p.pipeline ? 'all' : p.pipeline)}
-            className={pipelineFilter === p.pipeline ? 'border-[#E87524] ring-1 ring-[#E87524]/30' : ''}
+            className={pipelineFilter === p.pipeline ? 'border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]/30 bg-gradient-to-br from-[#F5EFFE]/70 to-[#FFF1EB]/70 dark:from-[#261B3D]/60 dark:to-[#2D1A18]/60' : ''}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#EAEDF2] dark:border-[#242C3A] min-w-0">
-              <span className="text-xs font-semibold truncate min-w-0 flex-1">{p.pipeline}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border-subtle)] min-w-0">
+              <span className="text-xs font-semibold text-[var(--text-primary)] truncate min-w-0 flex-1">{p.pipeline}</span>
               <StatusBadge label={p.status} tone={getToneForValue(p.status)} />
             </div>
-            <div className="text-xs text-[#64748B] font-display font-medium truncate">{p.repository.split('/')[1]}</div>
-            <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[#697386] dark:text-[#9299A5] tabular-nums">
+            <div className="text-xs text-[var(--text-muted)] font-display font-medium truncate">{p.repository.split('/')[1]}</div>
+            <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)] tabular-nums">
               <span className="truncate">{formatRelativeTime(p.startedAt)}</span>
               <span className="whitespace-nowrap shrink-0">{Math.floor(p.durationSec / 60)}m {p.durationSec % 60}s</span>
             </div>
@@ -136,9 +136,9 @@ export function CICDPage() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card className="lg:col-span-5 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Build Activity Trend</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Daily passing vs failed pipeline executions</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Build Activity Trend</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Daily passing vs failed pipeline executions</p>
           </div>
           <NexusBarChart
             data={buildTrend}
@@ -153,9 +153,9 @@ export function CICDPage() {
         </Card>
 
         <Card className="lg:col-span-4 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Build Duration Trend (sec)</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Mean pipeline execution time in seconds</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Build Duration Trend (sec)</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Mean pipeline execution time in seconds</p>
           </div>
           <NexusLineChart
             data={buildTrend}
@@ -167,9 +167,9 @@ export function CICDPage() {
         </Card>
 
         <Card className="lg:col-span-3 flex flex-col gap-4">
-          <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-            <h2 className="text-[15px] font-semibold">Pass / Fail Ratio</h2>
-            <p className="text-xs text-[#697386] dark:text-[#9299A5]">Overall CI pipeline reliability</p>
+          <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Pass / Fail Ratio</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Overall CI pipeline reliability</p>
           </div>
           <NexusDonutChart data={statusMix} height={255} centerLabel="Builds" />
         </Card>
@@ -223,33 +223,33 @@ export function CICDPage() {
       >
         {selectedBuild && (
           <div className="space-y-5 text-xs">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-lg bg-[#F9FAFB] dark:bg-[#1C222D] border border-[#E5E8ED] dark:border-[#262E3D]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
               <div>
-                <span className="text-[#9299A5] block">Status</span>
+                <span className="text-[var(--text-muted)] block">Status</span>
                 <div className="mt-1"><StatusBadge label={selectedBuild.status} tone={getToneForValue(selectedBuild.status)} /></div>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Commit</span>
-                <span className="font-mono font-semibold">{selectedBuild.commitHash}</span>
+                <span className="text-[var(--text-muted)] block">Commit</span>
+                <span className="font-mono font-semibold text-[var(--text-primary)]">{selectedBuild.commitHash}</span>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Triggered By</span>
-                <span className="font-semibold">{selectedBuild.triggeredBy}</span>
+                <span className="text-[var(--text-muted)] block">Triggered By</span>
+                <span className="font-semibold text-[var(--text-primary)]">{selectedBuild.triggeredBy}</span>
               </div>
               <div>
-                <span className="text-[#9299A5] block">Started</span>
-                <span className="font-semibold">{formatDateTime(selectedBuild.startedAt)}</span>
+                <span className="text-[var(--text-muted)] block">Started</span>
+                <span className="font-semibold text-[var(--text-primary)]">{formatDateTime(selectedBuild.startedAt)}</span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">Execution Stages</h3>
+              <h3 className="font-semibold text-[var(--text-primary)]">Execution Stages</h3>
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {selectedBuild.stages.map((st) => (
-                  <div key={st.name} className="p-3 rounded-lg border border-[#E5E8ED] dark:border-[#262E3D] flex items-center justify-between gap-2">
+                  <div key={st.name} className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-between gap-2">
                     <div>
-                      <div className="font-medium">{st.name}</div>
-                      <div className="text-xs text-[#9299A5] tabular-nums">{st.durationSec}s</div>
+                      <div className="font-medium text-[var(--text-primary)]">{st.name}</div>
+                      <div className="text-xs text-[var(--text-muted)] tabular-nums">{st.durationSec}s</div>
                     </div>
                     <StatusBadge label={st.status} tone={getToneForValue(st.status)} />
                   </div>
@@ -258,8 +258,8 @@ export function CICDPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[#252A34] dark:text-[#F1F4F9]">Illustrative Build Logs</h3>
-              <pre className="p-3.5 rounded-lg bg-[#20242D] text-[#E2E8F0] text-xs overflow-x-auto leading-relaxed">
+              <h3 className="font-semibold text-[var(--text-primary)]">Illustrative Build Logs</h3>
+              <pre className="p-3.5 rounded-xl bg-[#111113] text-[#F1EFF7] border border-white/10 text-xs overflow-x-auto leading-relaxed">
                 {selectedBuild.logs.join('\n')}
               </pre>
             </div>

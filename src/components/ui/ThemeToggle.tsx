@@ -22,14 +22,14 @@ export function ThemeToggle({ showLabel = false, className }: ThemeToggleProps) 
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-[#DCE1EA] dark:border-[#323C4F] bg-[#F9FAFB] dark:bg-[#1C222D] text-[#374151] dark:text-[#E2E8F0] hover:text-[#111827] dark:hover:text-white hover:border-[#B9C3D4] dark:hover:border-[#4A5873] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87524]/40',
+        'inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-white/15 bg-[var(--bg-surface)] dark:bg-[#13131A] text-[var(--text-primary)] dark:text-[#E2E8F0] hover:border-[var(--border-strong)] dark:hover:border-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/40',
         className
       )}
     >
       {isDark ? (
-        <Sun className="w-4 h-4 stroke-[2.2] text-[#FBBF24]" />
+        <Sun className="w-4 h-4 stroke-[2.2] text-[#EE7444]" />
       ) : (
-        <Moon className="w-4 h-4 stroke-[2.2] text-[#4F46E5]" />
+        <Moon className="w-4 h-4 stroke-[2.2] text-[#7C3AED]" />
       )}
       {showLabel && (
         <span className="text-xs font-medium">{isDark ? 'Light' : 'Dark'}</span>

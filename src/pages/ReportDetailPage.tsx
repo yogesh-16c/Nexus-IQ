@@ -36,7 +36,7 @@ export function ReportDetailPage() {
         backTo="/reports"
         backLabel="All Reports"
         actions={
-          <div className="flex items-center gap-2 no-print">
+          <div className="flex flex-wrap items-center gap-2 no-print">
             <StatusBadge label={report.status} tone={getToneForValue(report.status)} />
             <Button
               variant="outline"
@@ -61,26 +61,26 @@ export function ReportDetailPage() {
       />
 
       <Card className="space-y-2">
-        <div className="text-xs text-[#9299A5]">
+        <div className="text-xs text-[var(--text-muted)]">
           Prepared by {report.owner} · Generated {formatDate(report.createdAt)} · Illustrative demonstration data
         </div>
-        <p className="text-[14px] text-[#252A34] dark:text-[#E2E8F0] leading-relaxed">{report.summary}</p>
+        <p className="text-[14px] text-[var(--text-primary)] leading-relaxed">{report.summary}</p>
       </Card>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {report.kpis.map((k) => (
           <Card key={k.label} padding="sm" className="space-y-1.5">
-            <span className="text-xs font-medium text-[#697386] dark:text-[#9299A5]">{k.label}</span>
-            <div className="font-display text-2xl font-bold tabular-nums">{k.value}</div>
-            <div className="text-xs text-[#697386] dark:text-[#9299A5]">{k.delta}</div>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">{k.label}</span>
+            <div className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums">{k.value}</div>
+            <div className="text-xs text-[var(--text-muted)]">{k.delta}</div>
           </Card>
         ))}
       </div>
 
       <Card className="flex flex-col gap-4">
-        <div className="pb-3.5 border-b border-[#EAEDF2] dark:border-[#242C3A] space-y-0.5">
-          <h2 className="text-[15px] font-semibold">Correlated Delivery &amp; Throughput Trend</h2>
-          <p className="text-xs text-[#697386] dark:text-[#9299A5]">Weekly deployment frequency vs average lead time</p>
+        <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
+          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Correlated Delivery &amp; Throughput Trend</h2>
+          <p className="text-xs text-[var(--text-secondary)]">Weekly deployment frequency vs average lead time</p>
         </div>
         <NexusLineChart
           data={series}
@@ -95,16 +95,16 @@ export function ReportDetailPage() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <Card className="space-y-3">
-          <h2 className="text-[15px] font-semibold">Key Observations</h2>
-          <ul className="space-y-2 list-disc pl-4 text-[13px] text-[#697386] dark:text-[#A6B0C2] leading-relaxed">
+          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Key Observations</h2>
+          <ul className="space-y-2 list-disc pl-4 text-[13px] text-[var(--text-secondary)] leading-relaxed">
             {report.observations.map((o, i) => (
               <li key={i}>{o}</li>
             ))}
           </ul>
         </Card>
         <Card className="space-y-3">
-          <h2 className="text-[15px] font-semibold">Recommendations</h2>
-          <ul className="space-y-2 list-disc pl-4 text-[13px] text-[#697386] dark:text-[#A6B0C2] leading-relaxed">
+          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Recommendations</h2>
+          <ul className="space-y-2 list-disc pl-4 text-[13px] text-[var(--text-secondary)] leading-relaxed">
             {report.recommendations.map((rec, i) => (
               <li key={i}>{rec}</li>
             ))}
