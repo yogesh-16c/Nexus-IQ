@@ -77,7 +77,7 @@ export function CICDPage() {
     <div className="space-y-6">
       <PageHeader
         title="CI/CD Intelligence"
-        description="Monitor Jenkins pipeline stability, execution durations, failure patterns, and deployment activity."
+        description="Check Jenkins pipeline health, how long builds take, why builds fail, and recent live releases."
       />
 
       {/* KPI Cards */}
@@ -138,7 +138,7 @@ export function CICDPage() {
         <Card className="lg:col-span-5 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Build Activity Trend</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Daily passing vs failed pipeline executions</p>
+            <p className="text-xs text-[var(--text-secondary)]">Builds that passed vs failed each day</p>
           </div>
           <NexusBarChart
             data={buildTrend}
@@ -155,7 +155,7 @@ export function CICDPage() {
         <Card className="lg:col-span-4 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Build Duration Trend (sec)</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Mean pipeline execution time in seconds</p>
+            <p className="text-xs text-[var(--text-secondary)]">Average time a build takes to run (in seconds)</p>
           </div>
           <NexusLineChart
             data={buildTrend}
@@ -169,7 +169,7 @@ export function CICDPage() {
         <Card className="lg:col-span-3 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Pass / Fail Ratio</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Overall CI pipeline reliability</p>
+            <p className="text-xs text-[var(--text-secondary)]">Share of CI pipeline builds that pass</p>
           </div>
           <NexusDonutChart data={statusMix} height={255} centerLabel="Builds" />
         </Card>
@@ -243,7 +243,7 @@ export function CICDPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[var(--text-primary)]">Execution Stages</h3>
+              <h3 className="font-semibold text-[var(--text-primary)]">Build Steps</h3>
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {selectedBuild.stages.map((st) => (
                   <div key={st.name} className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-between gap-2">
@@ -258,7 +258,7 @@ export function CICDPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[var(--text-primary)]">Illustrative Build Logs</h3>
+              <h3 className="font-semibold text-[var(--text-primary)]">Sample Build Logs</h3>
               <pre className="p-3.5 rounded-xl bg-[#111113] text-[#F1EFF7] border border-white/10 text-xs overflow-x-auto leading-relaxed">
                 {selectedBuild.logs.join('\n')}
               </pre>

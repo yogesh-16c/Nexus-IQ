@@ -164,7 +164,7 @@ export function ReportsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Engineering Reports"
-        description="Generate, preview, duplicate, and export structured performance and delivery reports."
+        description="Create, view, copy, and download CSV reports on team progress and delivery."
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="w-4 h-4" />
@@ -191,7 +191,7 @@ export function ReportsPage() {
           </div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="block text-xs text-[var(--text-secondary)]">Scheduled (Demo Only)</span>
+          <span className="block text-xs text-[var(--text-secondary)]">Scheduled (Demo)</span>
           <div className="font-display text-2xl font-bold text-[var(--accent-primary)] tabular-nums">
             {reports.filter((r) => r.status === 'Scheduled (Demo)').length}
           </div>
@@ -227,8 +227,8 @@ export function ReportsPage() {
       <Dialog
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Generate Engineering Report"
-        description="Generates an illustrative snapshot from current demo metrics. Scheduled email delivery is disabled in frontend demo mode."
+        title="Create Report"
+        description="Creates a sample snapshot from current demo numbers. Automatic email sending is turned off in demo mode."
         footer={
           <>
             <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>Cancel</Button>
@@ -297,7 +297,7 @@ export function ReportsPage() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         title="Delete Report"
-        description={`Remove "${deleteTarget?.name}" from saved demo reports?`}
+        description={`Remove "${deleteTarget?.name}" from your saved demo reports?`}
         confirmLabel="Delete Report"
         onConfirm={() => {
           if (deleteTarget) {

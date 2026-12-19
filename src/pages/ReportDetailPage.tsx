@@ -21,7 +21,7 @@ export function ReportDetailPage() {
     return (
       <div className="space-y-4">
         <BackButton fallbackTo="/reports" label="Back to Reports" />
-        <EmptyState title="Report not found" description="The requested report does not exist in demo state." />
+        <EmptyState title="Report not found" description="We couldn’t find this report in your demo workspace." />
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function ReportDetailPage() {
 
       <Card className="space-y-2">
         <div className="text-xs text-[var(--text-muted)]">
-          Prepared by {report.owner} · Generated {formatDate(report.createdAt)} · Illustrative demonstration data
+          Prepared by {report.owner} · Created {formatDate(report.createdAt)} · Sample demo data
         </div>
         <p className="text-[14px] text-[var(--text-primary)] leading-relaxed">{report.summary}</p>
       </Card>
@@ -79,8 +79,8 @@ export function ReportDetailPage() {
 
       <Card className="flex flex-col gap-4">
         <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Correlated Delivery &amp; Throughput Trend</h2>
-          <p className="text-xs text-[var(--text-secondary)]">Weekly deployment frequency vs average lead time</p>
+          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery &amp; Completed Work Trend</h2>
+          <p className="text-xs text-[var(--text-secondary)]">Weekly releases compared to average lead time</p>
         </div>
         <NexusLineChart
           data={series}
@@ -95,7 +95,7 @@ export function ReportDetailPage() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <Card className="space-y-3">
-          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Key Observations</h2>
+          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Main Takeaways</h2>
           <ul className="space-y-2 list-disc pl-4 text-[13px] text-[var(--text-secondary)] leading-relaxed">
             {report.observations.map((o, i) => (
               <li key={i}>{o}</li>

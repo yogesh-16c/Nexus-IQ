@@ -22,7 +22,7 @@ import { formatDate } from '@/src/lib/utils';
 const projectSchema = z.object({
   name: z.string().min(2, 'Project name is required'),
   key: z.string().min(2, 'Key must be 2–6 chars').max(6, 'Key max 6 chars'),
-  description: z.string().min(8, 'Provide a concise description'),
+  description: z.string().min(8, 'Write a short description'),
   owner: z.string().min(2, 'Owner is required'),
   teamId: z.string().min(1, 'Team is required'),
   startDate: z.string().min(1, 'Start date is required'),
@@ -260,7 +260,7 @@ export function ProjectsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Projects"
-        description="Track project execution, delivery health and engineering activity."
+        description="See project progress, health, and team activity."
         actions={
           <Button onClick={openCreateModal}>
             <Plus className="w-4 h-4" />
@@ -349,8 +349,8 @@ export function ProjectsPage() {
       <Dialog
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editingProject ? `Edit ${editingProject.name}` : 'Create Engineering Project'}
-        description="Stored locally in your browser's demonstration workspace."
+        title={editingProject ? `Edit ${editingProject.name}` : 'Create Project'}
+        description="Saved only in this browser's demo workspace."
         size="lg"
         footer={
           <>
@@ -384,7 +384,7 @@ export function ProjectsPage() {
           <Textarea
             label="Description"
             rows={3}
-            placeholder="Describe engineering scope and objectives..."
+            placeholder="Briefly describe what this project will build and achieve..."
             error={errors.description?.message}
             {...register('description')}
           />
@@ -435,7 +435,7 @@ export function ProjectsPage() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         title="Delete Project"
-        description={`Remove "${deleteTarget?.name}" from your demo workspace? This action only affects local demonstration state.`}
+        description={`Remove "${deleteTarget?.name}" from your demo workspace? This only changes your local demo data.`}
         confirmLabel="Delete Project"
         onConfirm={() => {
           if (deleteTarget) {

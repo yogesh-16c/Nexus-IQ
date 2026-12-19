@@ -18,12 +18,12 @@ export function NotFoundPage() {
         </div>
         <NexusLogo />
         <div className="space-y-1.5 max-w-md bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-[var(--shadow-card)]">
-          <p className="text-xs font-mono font-semibold nx-landing-gradient-text">404 · Route Not Found</p>
+          <p className="text-xs font-mono font-semibold nx-landing-gradient-text">404 · Page Not Found</p>
           <h1 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8]">
-            This engineering view does not exist
+            We couldn’t find this page
           </h1>
           <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-            The requested URL could not be matched to a NexusIQ module.
+            This link does not match any page in NexusIQ. Go back or return home.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">

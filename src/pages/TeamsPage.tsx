@@ -71,7 +71,7 @@ export function TeamsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Engineering Teams"
-        description="Understand team-level execution, delivery consistency, and collaborative review workload."
+        description="See how teams are doing, how steady their delivery is, and how review work is shared."
       />
 
       {/* Team Overview Cards */}
@@ -98,8 +98,8 @@ export function TeamsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Throughput &amp; Open Work Distribution</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Weekly delivered items vs active work in progress</p>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Completed Work &amp; Open Tasks</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Tasks finished each week vs tasks still in progress</p>
           </div>
           <NexusBarChart
             data={teamChartData}
@@ -115,7 +115,7 @@ export function TeamsPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Completion Consistency (%)</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Average planned commitment achieved per team</p>
+            <p className="text-xs text-[var(--text-secondary)]">Average share of planned sprint work finished by each team</p>
           </div>
           <NexusBarChart
             data={teamChartData}

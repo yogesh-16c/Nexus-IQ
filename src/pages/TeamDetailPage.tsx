@@ -20,7 +20,7 @@ export function TeamDetailPage() {
     return (
       <div className="space-y-4">
         <BackButton fallbackTo="/teams" label="Back to Teams" />
-        <EmptyState title="Team not found" description="No engineering team matches this identifier." />
+        <EmptyState title="Team not found" description="We couldn’t find this team in your workspace." />
       </div>
     );
   }
@@ -69,7 +69,7 @@ export function TeamDetailPage() {
           <Card className="flex flex-col gap-4">
             <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
               <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Team Delivery &amp; Cycle Time Trend</h2>
-              <p className="text-xs text-[var(--text-secondary)]">Completed items vs pull request cycle duration</p>
+              <p className="text-xs text-[var(--text-secondary)]">Tasks finished vs how long PRs take to merge</p>
             </div>
             <NexusLineChart
               data={deliveryTrend}
@@ -128,7 +128,7 @@ export function TeamDetailPage() {
               <span className="w-9 h-8 rounded-lg bg-gradient-to-b from-[#F5EFFE] to-[#EDE2FD] dark:from-[#261B3D] dark:to-[#1D1530] border border-[#DEC9FA] dark:border-[#493275] text-[#7C3AED] dark:text-[#C084FC] flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4 stroke-[2.15]" />
               </span>
-              <span>Team Roster &amp; Focus</span>
+              <span>Team Members &amp; Focus</span>
             </h2>
             <ul className="divide-y divide-[var(--border-subtle)]">
               {team.members.map((m) => (

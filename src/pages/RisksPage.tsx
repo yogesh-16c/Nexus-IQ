@@ -124,13 +124,13 @@ export function RisksPage() {
     <div className="space-y-6">
       <PageHeader
         title="Engineering Risk Center"
-        description="Identify delivery, quality and operational risks before they become larger problems."
+        description="Spot delivery, code quality, and rollout problems early before they get bigger."
       />
 
       <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
         <AlertTriangle className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
         <span>
-          Illustrative Demo Data: Risk indicators, supporting evidence, and status updates are simulated in LocalStorage.
+          Demo Data Note: Risk alerts, details, and status updates are sample data saved in LocalStorage.
         </span>
       </div>
 
@@ -159,15 +159,15 @@ export function RisksPage() {
         <Card className="lg:col-span-4 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Risk Severity Distribution</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Active threat tiers vs resolved items</p>
+            <p className="text-xs text-[var(--text-secondary)]">Open risks by priority vs fixed risks</p>
           </div>
           <NexusDonutChart data={severityChartData} height={250} centerLabel="Tracked Risks" />
         </Card>
 
         <Card className="lg:col-span-8 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Risks by Engineering Domain</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Open vs resolved risk count across delivery categories</p>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Risks by Area</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Open vs fixed risks across each area</p>
           </div>
           <NexusBarChart
             data={categoryChartData}
@@ -290,7 +290,7 @@ export function RisksPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-[var(--text-primary)]">Supporting Evidence (Illustrative)</h3>
+              <h3 className="font-semibold text-[var(--text-primary)]">Why This Was Flagged (Sample Data)</h3>
               <ul className="space-y-1.5 list-disc pl-4 text-[var(--text-secondary)]">
                 {selectedRisk.evidence.map((ev, i) => (
                   <li key={i}>{ev}</li>
@@ -299,7 +299,7 @@ export function RisksPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[var(--border-subtle)] space-y-1">
-              <div className="font-semibold text-[var(--accent-primary)]">Suggested Mitigation</div>
+              <div className="font-semibold text-[var(--accent-primary)]">Suggested Fix Plan</div>
               <p className="text-[var(--text-primary)] leading-relaxed">{selectedRisk.mitigation}</p>
             </div>
 

@@ -98,7 +98,7 @@ export function SettingsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Workspace Settings"
-        description="Manage workspace configuration, profile details, appearance, notifications, and demo persistence."
+        description="Update workspace settings, profile details, look and feel, alerts, and saved demo data."
       />
 
       <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 items-start">
@@ -164,7 +164,7 @@ export function SettingsPage() {
                 <span className="w-12 h-12 rounded-full nx-landing-btn-gradient text-white font-semibold flex items-center justify-center shrink-0">
                   {session?.user.avatar || 'EV'}
                 </span>
-                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Avatar initials update automatically from your display name.</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Your initials update automatically from your full name.</div>
               </div>
               <Input label="Full Name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
               <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -183,7 +183,7 @@ export function SettingsPage() {
               </div>
               <Switch
                 label="Enable Copilot prompt suggestions"
-                description="Show recommended engineering queries inside the Copilot workspace."
+                description="Show helpful sample questions inside the Copilot page."
                 checked={preferences.copilotSuggestions}
                 onChange={(val) => {
                   updatePreferences({ copilotSuggestions: val });
@@ -200,7 +200,7 @@ export function SettingsPage() {
                 <div className="pt-1">
                   <Switch
                     label="Risk alerts"
-                    description="Notify when critical or high-severity delivery risks are flagged."
+                    description="Get an alert when critical or high-priority risks show up."
                     checked={preferences.riskAlerts}
                     onChange={(v) => updatePreferences({ riskAlerts: v })}
                   />
@@ -208,7 +208,7 @@ export function SettingsPage() {
                 <div className="pt-4">
                   <Switch
                     label="Build failures"
-                    description="Surface repeated Jenkins pipeline failures in the notification feed."
+                    description="Get an alert when Jenkins builds fail repeatedly."
                     checked={preferences.buildFailures}
                     onChange={(v) => updatePreferences({ buildFailures: v })}
                   />
@@ -216,15 +216,15 @@ export function SettingsPage() {
                 <div className="pt-4">
                   <Switch
                     label="Sprint updates"
-                    description="Receive Sprint 48 milestone and blocker status changes."
+                    description="Get Sprint 48 progress and blocker updates."
                     checked={preferences.sprintUpdates}
                     onChange={(v) => updatePreferences({ sprintUpdates: v })}
                   />
                 </div>
                 <div className="pt-4">
                   <Switch
-                    label="Weekly reports (Demo preference)"
-                    description="Stores weekly digest preference locally; live email delivery requires backend integration."
+                    label="Weekly reports (Demo)"
+                    description="Saves your weekly summary preference in this browser. Real emails need a backend later."
                     checked={preferences.weeklyReports}
                     onChange={(v) => updatePreferences({ weeklyReports: v })}
                   />
@@ -232,7 +232,7 @@ export function SettingsPage() {
                 <div className="pt-4">
                   <Switch
                     label="Copilot suggestions"
-                    description="Display contextual insights and Copilot shortcuts across modules."
+                    description="Show helpful tips and Copilot shortcuts across pages."
                     checked={preferences.copilotSuggestions}
                     onChange={(v) => updatePreferences({ copilotSuggestions: v })}
                   />
@@ -247,9 +247,9 @@ export function SettingsPage() {
               <div className="grid sm:grid-cols-3 gap-3">
                 {(
                   [
-                    { id: 'light', title: 'Light Mode', desc: 'Warm blush-ivory workspace canvas' },
-                    { id: 'dark', title: 'Dark Mode', desc: 'Obsidian violet & coral slate' },
-                    { id: 'system', title: 'System Preference', desc: 'Match OS color scheme' },
+                    { id: 'light', title: 'Light Mode', desc: 'Soft warm light background' },
+                    { id: 'dark', title: 'Dark Mode', desc: 'Dark violet and charcoal look' },
+                    { id: 'system', title: 'System Preference', desc: 'Follow your device theme' },
                   ] as Array<{ id: ThemeMode; title: string; desc: string }>
                 ).map((opt) => (
                   <button
@@ -274,8 +274,8 @@ export function SettingsPage() {
 
               <div className="pt-2 border-t border-[var(--border-subtle)] dark:border-white/10">
                 <Switch
-                  label="Compact workspace density"
-                  description="Reduce vertical page padding for higher information density."
+                  label="Compact view"
+                  description="Use tighter spacing so more information fits on the screen."
                   checked={preferences.compactDensity}
                   onChange={(v) => updatePreferences({ compactDensity: v })}
                 />
@@ -289,13 +289,13 @@ export function SettingsPage() {
               <div className="p-4 rounded-xl bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[#DFD0FA] dark:border-[#A855F7]/30 flex items-start gap-3 text-xs text-[var(--accent-primary)] dark:text-[#EE7444]">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  <strong>Demo Authentication Notice:</strong> This frontend session is simulated via LocalStorage and is not production-secure authentication. Production security, SSO federation, and token validation require a dedicated backend API (such as Spring Boot with OIDC/OAuth2).
+                  <strong>Demo Sign-In Notice:</strong> This demo keeps your sign-in only in browser LocalStorage and is not real security. Real login, SSO, and token checks need a secure backend API (such as Spring Boot with OIDC/OAuth2).
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 space-y-2 text-xs">
-                <div><strong>Session Mode:</strong> Simulated Frontend Demo (<span className="font-mono">{session?.mode}</span>)</div>
+                <div><strong>Session Mode:</strong> Browser Demo (<span className="font-mono">{session?.mode}</span>)</div>
                 <div><strong>Signed-in User:</strong> {session?.user.email}</div>
-                <div><strong>Session Initialized:</strong> {session?.signedInAt ? formatDateTime(session.signedInAt) : '—'}</div>
+                <div><strong>Signed in at:</strong> {session?.signedInAt ? formatDateTime(session.signedInAt) : '—'}</div>
               </div>
             </div>
           )}
@@ -315,9 +315,9 @@ export function SettingsPage() {
 
               <div className="pt-4 border-t border-[var(--border-subtle)] dark:border-white/10 space-y-3">
                 <div>
-                  <h3 className="text-sm font-semibold">Reset Demonstration Data</h3>
+                  <h3 className="text-sm font-semibold">Reset Demo Data</h3>
                   <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] mt-0.5">
-                    Restore all projects, integrations, risks, reports, and Copilot conversations back to initial deterministic seed data.
+                    Reset all projects, tools, risks, reports, and Copilot chats back to the original sample data.
                   </p>
                 </div>
                 <Button variant="outline" size="sm" onClick={() => setResetConfirmOpen(true)}>
@@ -333,8 +333,8 @@ export function SettingsPage() {
       <ConfirmDialog
         open={resetConfirmOpen}
         onClose={() => setResetConfirmOpen(false)}
-        title="Reset Demonstration Data"
-        description="This will restore projects, integration states, risks, reports, and notifications to their original seeded defaults."
+        title="Reset Demo Data"
+        description="This will reset all projects, tool connections, risks, reports, and alerts back to the original sample data."
         confirmLabel="Reset Demo Data"
         onConfirm={() => {
           resetDemoData();

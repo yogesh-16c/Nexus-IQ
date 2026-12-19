@@ -116,8 +116,8 @@ export function LoginPage() {
     window.setTimeout(() => {
       loginDemo('elena.vance@nexusiq.io');
       pushToast({
-        title: 'Demo session initialized',
-        description: 'Loaded NexusIQ Core Engineering workspace.',
+        title: 'Signed in to demo workspace',
+        description: 'Loaded the NexusIQ sample team workspace.',
         variant: 'success',
       });
       setSubmitting(false);
@@ -175,14 +175,14 @@ export function LoginPage() {
               <span className="nx-landing-gradient-text">Connected.</span>
             </h1>
             <p className="text-sm text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
-              Correlate GitHub pull requests, Jira sprint progress, SonarQube quality gates, and
-              Jenkins CI/CD pipelines inside one operational workspace.
+              See your GitHub pull requests, Jira sprint progress, SonarQube quality gates, and
+              Jenkins CI/CD pipelines all in one simple workspace.
             </p>
             <div className="space-y-3">
               {[
-                'DORA delivery velocity, PR cycle bottlenecks, and sprint burndown telemetry.',
-                'Cross-project engineering risk detection and mitigation tracking.',
-                'Simulated Engineering Copilot and executive report exports.',
+                'Track DORA delivery speed, where PR reviews wait, and sprint progress.',
+                'Spot project risks early and follow the plan to fix them.',
+                'Ask the demo Engineering Copilot questions and export easy reports.',
               ].map((item) => (
                 <div
                   key={item}
@@ -196,7 +196,7 @@ export function LoginPage() {
           </div>
 
           <p className="relative z-10 text-[13px] font-display font-medium text-[var(--text-secondary)] dark:text-[#8E8BA0]">
-            Frontend Demonstration Mode · Session state persisted locally in browser storage.
+            Demo Mode · Your changes are saved only in this browser (LocalStorage).
           </p>
         </div>
 
@@ -219,15 +219,15 @@ export function LoginPage() {
                 Sign in to NexusIQ
               </h2>
               <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-                Access your engineering intelligence workspace.
+                Open your team workspace to see what is on track and what is stuck.
               </p>
             </div>
 
             <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex items-start gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
               <ShieldAlert className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#EE7444] shrink-0 mt-0.5" />
               <span>
-                Simulated frontend authentication using LocalStorage. Production SSO and backend token
-                validation are designed for future Spring Boot API integration.
+                Demo sign-in only (saved in your browser via LocalStorage). Real SSO and backend
+                login are planned for a future Spring Boot API.
               </span>
             </div>
 

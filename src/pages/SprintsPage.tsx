@@ -87,7 +87,7 @@ export function SprintsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Sprint Intelligence"
-        description="Monitor sprint burndown, velocity trends, blocked work, and historical sprint comparisons."
+        description="Track sprint burndown, velocity trends, blocked tasks, and compare past sprints."
         actions={
           <Select
             aria-label="Select sprint"
@@ -104,7 +104,7 @@ export function SprintsPage() {
           <div>
             <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">{sprint.name}</h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              {formatDate(sprint.startDate)} – {formatDate(sprint.endDate)} · 14-day iteration
+              {formatDate(sprint.startDate)} – {formatDate(sprint.endDate)} · 2-week sprint
             </p>
           </div>
           <StatusBadge label={sprint.status} tone={getToneForValue(sprint.status)} />
@@ -137,7 +137,7 @@ export function SprintsPage() {
         <Card className="lg:col-span-5 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Burndown</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Remaining story points vs ideal 14-day guideline</p>
+            <p className="text-xs text-[var(--text-secondary)]">Remaining Story Points vs ideal 2-week pace</p>
           </div>
           <NexusAreaChart
             data={sprint.burndown}
@@ -145,7 +145,7 @@ export function SprintsPage() {
             height={255}
             unit=" pts"
             series={[
-              { dataKey: 'ideal', name: 'Ideal Guideline', color: CHART_COLORS.muted, dashed: true },
+              { dataKey: 'ideal', name: 'Target Pace', color: CHART_COLORS.muted, dashed: true },
               { dataKey: 'actual', name: 'Actual Remaining', color: CHART_COLORS.orange },
             ]}
           />
@@ -154,7 +154,7 @@ export function SprintsPage() {
         <Card className="lg:col-span-4 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Velocity & Completion History</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Planned vs delivered points across recent sprints</p>
+            <p className="text-xs text-[var(--text-secondary)]">Planned vs finished Story Points across recent sprints</p>
           </div>
           <NexusBarChart
             data={velocityTrend}
@@ -171,7 +171,7 @@ export function SprintsPage() {
         <Card className="lg:col-span-3 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Work Status Mix</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Sprint issue breakdown by state</p>
+            <p className="text-xs text-[var(--text-secondary)]">Sprint tasks grouped by current status</p>
           </div>
           <NexusDonutChart data={statusDistribution} height={255} centerLabel="Tasks" />
         </Card>
@@ -183,7 +183,7 @@ export function SprintsPage() {
           <div>
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Sprint Comparison</h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Compare {sprint.name.split('—')[0].trim()} against a prior sprint baseline
+              Compare {sprint.name.split('—')[0].trim()} with a previous sprint
             </p>
           </div>
           <Select
@@ -198,14 +198,14 @@ export function SprintsPage() {
           {[
             { label: 'Velocity', a: `${sprint.completedPoints} pts`, b: `${compareSprint.completedPoints} pts` },
             { label: 'Completion', a: `${completionPct}%`, b: `${Math.round((compareSprint.completedPoints / compareSprint.plannedPoints) * 100)}%` },
-            { label: 'Scope Added', a: `+${sprint.scopeAddedPoints} pts`, b: `+${compareSprint.scopeAddedPoints} pts` },
+            { label: 'Extra Work Added', a: `+${sprint.scopeAddedPoints} pts`, b: `+${compareSprint.scopeAddedPoints} pts` },
             { label: 'Blocked Work', a: `${sprint.blockedItems} items`, b: `${compareSprint.blockedItems} items` },
-            { label: 'Carryover Items', a: `${sprint.carryoverItems} items`, b: `${compareSprint.carryoverItems} items` },
+            { label: 'Tasks Moved from Last Sprint', a: `${sprint.carryoverItems} items`, b: `${compareSprint.carryoverItems} items` },
           ].map((m) => (
             <div key={m.label} className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
               <div className="text-[var(--text-muted)]">{m.label}</div>
               <div className="mt-1 text-base font-bold text-[var(--text-primary)] tabular-nums">{m.a}</div>
-              <div className="text-xs text-[var(--text-secondary)] tabular-nums">Baseline: {m.b}</div>
+              <div className="text-xs text-[var(--text-secondary)] tabular-nums">Previous sprint: {m.b}</div>
             </div>
           ))}
         </div>

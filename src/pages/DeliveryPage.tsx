@@ -89,7 +89,7 @@ export function DeliveryPage() {
         fte: 21.6,
         storyPoints: 148,
         color: CHART_COLORS.info,
-        summary: 'Product initiatives across Checkout v3, SSO Federation, and Settlement API.',
+        summary: 'New feature work across Checkout v3, SSO Federation, and Settlement API.',
       },
       {
         id: 'debt',
@@ -99,7 +99,7 @@ export function DeliveryPage() {
         fte: 7.6,
         storyPoints: 52,
         color: CHART_COLORS.orange,
-        summary: 'Architecture refactors and integration container stabilization.',
+        summary: 'Code cleanup and keeping test setups stable.',
       },
       {
         id: 'ai',
@@ -109,7 +109,7 @@ export function DeliveryPage() {
         fte: 6.4,
         storyPoints: 44,
         color: '#8B5CF6',
-        summary: 'AI-assisted pull request verification and automated test expansion.',
+        summary: 'AI help for checking Pull Requests and writing more automated tests.',
       },
       {
         id: 'bugs',
@@ -119,7 +119,7 @@ export function DeliveryPage() {
         fte: 4.4,
         storyPoints: 30,
         color: CHART_COLORS.success,
-        summary: 'Regression fixes and edge-case validation in ingestion webhooks.',
+        summary: 'Fixing bugs and edge cases in Webhook data updates.',
       },
     ],
     []
@@ -140,8 +140,8 @@ export function DeliveryPage() {
         slaHours: 10,
         status: coding > 10 ? 'Elevated' : 'Healthy',
         color: CHART_COLORS.info,
-        detail: 'Elapsed time between initial branch commit and PR review submission.',
-        ownerHint: 'Batch sizing < 250 LOC',
+        detail: 'Time from starting code on a branch until opening a PR for review.',
+        ownerHint: 'Keep PRs under 250 LOC',
       },
       {
         id: 'pickup',
@@ -150,8 +150,8 @@ export function DeliveryPage() {
         slaHours: 4,
         status: pickup > 4 ? 'Elevated' : 'Healthy',
         color: '#8B5CF6',
-        detail: 'Queue duration before first reviewer comment or approval event.',
-        ownerHint: 'Automated codeowner routing',
+        detail: 'How long a PR sits waiting for its first review comment.',
+        ownerHint: 'Auto-assign reviewers',
       },
       {
         id: 'review',
@@ -160,8 +160,8 @@ export function DeliveryPage() {
         slaHours: 6,
         status: review > 6 ? 'Bottleneck' : 'Healthy',
         color: CHART_COLORS.orange,
-        detail: 'Active review iteration cycles across Core Platform & Data Telemetry.',
-        ownerHint: 'Reviewer workload balancing',
+        detail: 'Time spent going back and forth during code review on Core Platform and Data Telemetry.',
+        ownerHint: 'Share reviews evenly',
       },
       {
         id: 'deploy',
@@ -170,8 +170,8 @@ export function DeliveryPage() {
         slaHours: 4,
         status: deploy > 4 ? 'Elevated' : 'Healthy',
         color: CHART_COLORS.success,
-        detail: 'CI build, SonarQube gate check, and production rollout duration.',
-        ownerHint: 'Parallel Jenkins matrix',
+        detail: 'Time for CI builds, SonarQube Quality Gate checks, and live rollout.',
+        ownerHint: 'Run Jenkins builds in parallel',
       },
     ];
   }, [latest]);
@@ -219,7 +219,7 @@ export function DeliveryPage() {
     <div className="space-y-6">
       <PageHeader
         title="Delivery Intelligence"
-        description="Understand how efficiently engineering work moves from planning to production."
+        description="See how fast work moves from planning to live release."
         actions={
           <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] overflow-x-auto max-w-full">
             {DATE_RANGE_OPTIONS.map((opt) => (
@@ -248,11 +248,11 @@ export function DeliveryPage() {
           value={latest?.deployments ?? 34}
           unit="/ week"
           deltaText="+9.7%"
-          previousPeriodText="vs prior period"
+          previousPeriodText="vs previous period"
           trendDirection="up"
           trendIsGood={true}
           sparkline={series.map((s) => s.deployments)}
-          tooltip="Number of production releases per week across selected scope."
+          tooltip="How many times new code went live each week."
           icon={Rocket}
         />
         <MetricCard
@@ -260,22 +260,22 @@ export function DeliveryPage() {
           value={latest?.leadTimeHours ?? 21.4}
           unit="hrs"
           deltaText="-15.7%"
-          previousPeriodText="faster than prior"
+          previousPeriodText="faster than previous period"
           trendDirection="down"
           trendIsGood={true}
           sparkline={series.map((s) => s.leadTimeHours)}
-          tooltip="Average duration from initial commit to production deployment."
+          tooltip="Average time from the first commit to going live."
           icon={Clock}
         />
         <MetricCard
           label="Change Failure Rate"
           value={`${latest?.changeFailureRate ?? 4.2}%`}
           deltaText="-1.2 pts"
-          previousPeriodText="DORA stability benchmark"
+          previousPeriodText="DORA stability target"
           trendDirection="down"
           trendIsGood={true}
           sparkline={series.map((s) => s.changeFailureRate)}
-          tooltip="Share of deployments causing a production incident or rollback."
+          tooltip="Percent of releases that caused an issue or needed a rollback."
           icon={ShieldAlert}
         />
         <MetricCard
@@ -283,11 +283,11 @@ export function DeliveryPage() {
           value={latest?.mttrHours ?? 1.4}
           unit="hrs"
           deltaText="-22%"
-          previousPeriodText="vs prior period"
+          previousPeriodText="vs previous period"
           trendDirection="down"
           trendIsGood={true}
           sparkline={series.map((s) => s.mttrHours)}
-          tooltip="Average elapsed time to restore service after a failed release."
+          tooltip="Average time to fix things after a failed release (MTTR)."
           icon={RefreshCw}
         />
       </div>
@@ -296,8 +296,8 @@ export function DeliveryPage() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <Card spotlight className="xl:col-span-6 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Investment Mix Across Delivery Scope</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Hover or click a segment to inspect FTE allocation vs quarterly goal</p>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Where Team Effort Goes</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Hover or click a bar to compare team size (FTE) with your quarterly goal</p>
           </div>
           <EngineeringInvestmentBar
             categories={investmentCategories}
@@ -308,8 +308,8 @@ export function DeliveryPage() {
 
         <Card spotlight className="xl:col-span-6 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">SDLC Stage Latency &amp; Bottlenecks</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Identify where lead time slows down across coding, pickup, review, and deploy</p>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Where Code Gets Stuck (SDLC)</h2>
+            <p className="text-xs text-[var(--text-secondary)]">See which step takes too long: coding, waiting for review, review, or deploy</p>
           </div>
           <SdlcBottleneckBar
             stages={sdlcStages}
@@ -324,7 +324,7 @@ export function DeliveryPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Lead Time Trend (Hours)</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Commit-to-production vs pull request cycle duration</p>
+            <p className="text-xs text-[var(--text-secondary)]">Time from first commit to live vs Pull Request cycle time</p>
           </div>
           {loadingScope ? (
             <Skeleton className="h-[255px] w-full rounded-lg" />
@@ -345,7 +345,7 @@ export function DeliveryPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Deployment Frequency &amp; Throughput</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Completed work items alongside weekly production releases</p>
+            <p className="text-xs text-[var(--text-secondary)]">Finished tasks compared to weekly live releases</p>
           </div>
           {loadingScope ? (
             <Skeleton className="h-[255px] w-full rounded-lg" />
@@ -365,7 +365,7 @@ export function DeliveryPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Cycle Time Distribution</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Pull request completion volume across time buckets</p>
+            <p className="text-xs text-[var(--text-secondary)]">How many Pull Requests finished within each time range</p>
           </div>
           <NexusBarChart
             data={cycleDistribution}
@@ -378,7 +378,7 @@ export function DeliveryPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery Status Breakdown</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Current stage distribution of active engineering items</p>
+            <p className="text-xs text-[var(--text-secondary)]">Where current active tasks stand right now</p>
           </div>
           <NexusDonutChart data={statusBreakdown} height={250} centerLabel="Work Items" />
         </Card>

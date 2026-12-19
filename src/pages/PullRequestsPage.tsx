@@ -141,7 +141,7 @@ export function PullRequestsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Pull Request Intelligence"
-        description="Uncover review bottlenecks, pull request aging, and merge velocity across repositories."
+        description="See where code reviews get stuck, how long PRs wait, and how fast code gets merged."
       />
 
       {/* KPI Strip */}
@@ -174,7 +174,7 @@ export function PullRequestsPage() {
           <div className="space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Pull Request Workflow Stages</h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Stage distribution across {allPrs.length} tracked pull requests
+              How your {allPrs.length} PRs are split across each step
             </p>
           </div>
           <span className="text-xs text-[var(--text-muted)]">Click a stage to filter table</span>
@@ -225,7 +225,7 @@ export function PullRequestsPage() {
         <Card className="lg:col-span-8 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Review &amp; Cycle Time by Repository (Hours)</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Average review wait vs total pull request age per service</p>
+            <p className="text-xs text-[var(--text-secondary)]">Average wait for review vs how long PRs stay open for each service</p>
           </div>
           <NexusBarChart
             data={repoChartData}
@@ -242,7 +242,7 @@ export function PullRequestsPage() {
         <Card className="lg:col-span-4 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">PR Stage Breakdown</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Proportion of open, reviewed, and merged PRs</p>
+            <p className="text-xs text-[var(--text-secondary)]">Share of open, in-review, and merged PRs</p>
           </div>
           <NexusDonutChart data={statusSlices} height={255} centerLabel="Pull Requests" />
         </Card>
@@ -337,7 +337,7 @@ export function PullRequestsPage() {
 
             <div className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Demo Activity Timeline
+                Activity Timeline
               </h3>
               <div className="space-y-2.5">
                 {selectedPr.events.map((ev) => (

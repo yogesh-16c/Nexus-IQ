@@ -155,7 +155,7 @@ export function DashboardPage() {
         fte: (feat / 100) * 40,
         storyPoints: Math.round(activeSprint.plannedPoints * (feat / 100)),
         color: CHART_COLORS.info,
-        summary: 'Roadmap initiatives across Checkout v3, SSO Federation, and Payments API.',
+        summary: 'Main product features like Checkout v3, SSO Federation, and Payments API.',
       },
       {
         id: 'debt',
@@ -165,7 +165,7 @@ export function DashboardPage() {
         fte: (debt / 100) * 40,
         storyPoints: Math.round(activeSprint.plannedPoints * (debt / 100)),
         color: CHART_COLORS.orange,
-        summary: 'Settlement connection pool hardening and CI container isolation.',
+        summary: 'Cleaning up old code, speeding up database links, and fixing shaky CI setups.',
       },
       {
         id: 'ai',
@@ -175,7 +175,7 @@ export function DashboardPage() {
         fte: (ai / 100) * 40,
         storyPoints: Math.round(activeSprint.plannedPoints * (ai / 100)),
         color: '#8B5CF6',
-        summary: 'Automated PR review assistants, test generation, and risk correlation.',
+        summary: 'AI helpers for PR reviews, writing tests, and spotting risks early.',
       },
       {
         id: 'bugs',
@@ -185,7 +185,7 @@ export function DashboardPage() {
         fte: (bugs / 100) * 40,
         storyPoints: Math.round(activeSprint.plannedPoints * (bugs / 100)),
         color: CHART_COLORS.success,
-        summary: 'Defect remediation across webhook mappers and currency formatting.',
+        summary: 'Fixing errors in webhooks and currency display.',
       },
     ];
   }, [projectId, activeSprint.plannedPoints]);
@@ -205,7 +205,7 @@ export function DashboardPage() {
         slaHours: 12,
         status: codingHrs > 12 ? 'Elevated' : 'Healthy',
         color: CHART_COLORS.info,
-        detail: `Median time from first commit to PR ready for review across ${openPrs.length + mergedPrs.length} tracked PRs.`,
+        detail: `Average time from first commit until a PR is ready for review (${openPrs.length + mergedPrs.length} PRs tracked).`,
         ownerHint: 'Commerce & Core Platform',
       },
       {
@@ -215,8 +215,8 @@ export function DashboardPage() {
         slaHours: 4,
         status: pickupHrs > 4 ? 'Elevated' : 'Healthy',
         color: '#8B5CF6',
-        detail: `${pendingReviews.length} PRs currently awaiting initial peer review assignment.`,
-        ownerHint: 'Secondary reviewer rotation',
+        detail: `${pendingReviews.length} PRs are still waiting for someone to start reviewing them.`,
+        ownerHint: 'Backup reviewers on rotation',
       },
       {
         id: 'review',
@@ -225,8 +225,8 @@ export function DashboardPage() {
         slaHours: 8,
         status: reviewHrs > 8 ? 'Bottleneck' : 'Healthy',
         color: CHART_COLORS.orange,
-        detail: `Review cycles account for the primary latency spike (+18.3% vs prior period) in Core Payments API.`,
-        ownerHint: `${pendingReviews.length} pending reviews`,
+        detail: `Code reviews are the biggest slowdown right now (+18.3% slower than before) in Core Payments API.`,
+        ownerHint: `${pendingReviews.length} waiting for review`,
       },
       {
         id: 'deploy',
@@ -235,8 +235,8 @@ export function DashboardPage() {
         slaHours: 3,
         status: failedBuilds >= 2 ? 'Bottleneck' : 'Healthy',
         color: failedBuilds >= 2 ? CHART_COLORS.danger : CHART_COLORS.success,
-        detail: `${failedBuilds} failed Jenkins runs impacted promotion latency across ${builds.length} builds.`,
-        ownerHint: `${buildPassRate}% pipeline pass`,
+        detail: `${failedBuilds} failed Jenkins runs slowed down releases out of ${builds.length} builds.`,
+        ownerHint: `${buildPassRate}% builds passed`,
       },
     ];
   }, [latestDelivery, avgReviewHours, avgBuildSec, failedBuilds, openPrs.length, mergedPrs.length, pendingReviews.length, builds.length, buildPassRate]);
@@ -247,8 +247,8 @@ export function DashboardPage() {
       setLastRefreshed(new Date().toISOString());
       setRefreshing(false);
       pushToast({
-        title: 'Engineering metrics refreshed',
-        description: 'Demo snapshot updated across connected tool datasets.',
+        title: 'Dashboard numbers refreshed',
+        description: 'Latest sample data loaded across all connected tools.',
         variant: 'success',
       });
     }, 320);
@@ -270,8 +270,8 @@ export function DashboardPage() {
       ]
     );
     pushToast({
-      title: 'Overview exported',
-      description: 'Downloaded CSV summary for current filter scope.',
+      title: 'Summary downloaded',
+      description: 'Saved a CSV file for the filters you picked.',
       variant: 'info',
     });
   };
@@ -285,7 +285,7 @@ export function DashboardPage() {
     <div className="space-y-7">
       <PageHeader
         title="Engineering Overview"
-        description="Monitor engineering performance, investment allocation, SDLC bottlenecks, and delivery risk."
+        description="See how fast your team ships, where time is spent, where work gets stuck, and what needs attention."
         actions={
           <>
             {/* Quick-Filter Date Range Pills */}
@@ -334,10 +334,10 @@ export function DashboardPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--text-secondary)] -mt-4">
         <span className="font-display font-semibold tracking-[-0.01em] tabular-nums">
-          Live telemetry snapshot · Refreshed {formatDateTime(lastRefreshed)}
+          Latest data snapshot · Updated {formatDateTime(lastRefreshed)}
         </span>
         <span className="font-display font-medium tracking-[-0.01em] tabular-nums">
-          Scope: {projectId === 'all' ? `${projects.length} projects` : projects.find((p) => p.id === projectId)?.name} · {DATE_RANGE_OPTIONS.find((d) => d.value === dateRange)?.label}
+          Showing: {projectId === 'all' ? `${projects.length} projects` : projects.find((p) => p.id === projectId)?.name} · {DATE_RANGE_OPTIONS.find((d) => d.value === dateRange)?.label}
         </span>
       </div>
 
@@ -366,7 +366,7 @@ export function DashboardPage() {
             trendDirection="up"
             trendIsGood={true}
             sparkline={[4, 4, 5, 5, 5, activeProjectsCount]}
-            tooltip="Number of non-completed engineering projects in scope."
+            tooltip="How many unfinished projects are currently included."
             icon={FolderKanban}
             onClick={() => navigate('/projects')}
           />
@@ -375,11 +375,11 @@ export function DashboardPage() {
             value={latestDelivery?.deployments ?? 34}
             unit="/ wk"
             deltaText="+9.7%"
-            previousPeriodText="vs prior period"
+            previousPeriodText="vs previous period"
             trendDirection="up"
             trendIsGood={true}
             sparkline={deliverySeries.map((d) => d.deployments)}
-            tooltip="Weekly production deployments across monitored Jenkins pipelines."
+            tooltip="How many times per week new code goes live through Jenkins pipelines."
             icon={Rocket}
             onClick={() => navigate('/delivery')}
           />
@@ -388,11 +388,11 @@ export function DashboardPage() {
             value={latestDelivery?.leadTimeHours ?? 21.4}
             unit="hrs"
             deltaText="-15.7%"
-            previousPeriodText="faster than prior"
+            previousPeriodText="faster than before"
             trendDirection="down"
             trendIsGood={true}
             sparkline={deliverySeries.map((d) => d.leadTimeHours)}
-            tooltip="Median elapsed time from commit to production deployment."
+            tooltip="Typical time from writing code (commit) to going live in production."
             icon={Clock}
             onClick={() => navigate('/delivery')}
           />
@@ -401,11 +401,11 @@ export function DashboardPage() {
             value={latestDelivery?.cycleTimeHours ?? 16.8}
             unit="hrs"
             deltaText="+18.3%"
-            previousPeriodText="slower review wait"
+            previousPeriodText="longer review wait"
             trendDirection="up"
             trendIsGood={false}
             sparkline={deliverySeries.map((d) => d.cycleTimeHours)}
-            tooltip="Average elapsed time from pull request creation to merge."
+            tooltip="Average time from opening a Pull Request until it gets merged."
             icon={GitPullRequest}
             onClick={() => navigate('/pull-requests')}
           />
@@ -413,11 +413,11 @@ export function DashboardPage() {
             label="Change Failure Rate"
             value={`${latestDelivery?.changeFailureRate ?? 4.2}%`}
             deltaText="-1.2 pts"
-            previousPeriodText="vs prior period"
+            previousPeriodText="vs previous period"
             trendDirection="down"
             trendIsGood={true}
             sparkline={deliverySeries.map((d) => d.changeFailureRate)}
-            tooltip="Percentage of deployments requiring rollback or hotfix."
+            tooltip="Percent of releases that broke and needed a quick fix or rollback."
             icon={ShieldAlert}
             onClick={() => navigate('/delivery')}
           />
@@ -426,11 +426,11 @@ export function DashboardPage() {
             value={healthScore}
             unit="/ 100"
             deltaText="-2 pts"
-            previousPeriodText="composite index"
+            previousPeriodText="overall score"
             trendDirection="down"
             trendIsGood={false}
             sparkline={[86, 85, 84, 84, 83, healthScore]}
-            tooltip="Composite index combining delivery flow, quality gates, CI stability, and open risks."
+            tooltip="An overall score built from delivery speed, code quality gates, CI stability, and open risks."
             icon={Activity}
             onClick={() => navigate('/risks')}
           />
@@ -442,13 +442,13 @@ export function DashboardPage() {
         <Card spotlight className="xl:col-span-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
             <div className="space-y-0.5">
-              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Engineering Investment &amp; Allocation</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Where Team Effort Goes</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Interactive FTE &amp; sprint allocation across strategic engineering categories
+                Click a section to see how team time (FTE) is split across work types
               </p>
             </div>
             <Link to="/delivery" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0">
-              Allocation Breakdown →
+              See Full Split →
             </Link>
           </div>
 
@@ -462,9 +462,9 @@ export function DashboardPage() {
         <Card spotlight className="xl:col-span-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
             <div className="space-y-0.5">
-              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">SDLC Bottleneck &amp; PR Flow Bar</h2>
+              <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Where Code Gets Stuck (SDLC Flow)</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Select any phase to inspect SLA variance and filter active risks below
+                Click any step to check target wait times (SLA) and filter the risks below
               </p>
             </div>
             <Link to="/pull-requests" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0">
@@ -483,11 +483,11 @@ export function DashboardPage() {
       {/* Connected Engineering Stack */}
       <section className="space-y-3">
         <SectionHeader
-          title="Connected Engineering Stack"
-          description="Unified status across source control, sprint tracking, code quality, and CI/CD."
+          title="Connected Engineering Tools"
+          description="Live status from your code, sprint, code quality, and CI/CD tools in one place."
           action={
             <Link to="/integrations" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1">
-              <span>Manage integrations</span>
+              <span>Manage tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           }
@@ -570,7 +570,7 @@ export function DashboardPage() {
             <div className="space-y-0.5">
               <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery Trends &amp; Lead Time</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Weekly deployment cadence vs average lead time (hours)
+                How often code ships each week compared to average lead time (in hours)
               </p>
             </div>
             <Link to="/delivery" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0">
@@ -642,8 +642,8 @@ export function DashboardPage() {
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <Card className="xl:col-span-5 flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Weekly Throughput</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Completed engineering work items per week</p>
+            <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Weekly Completed Work</h2>
+            <p className="text-xs text-[var(--text-secondary)]">Tasks finished by the team each week (Throughput)</p>
           </div>
           {switchingScope ? (
             <Skeleton className="h-[255px] w-full rounded-2xl" />
@@ -830,7 +830,7 @@ export function DashboardPage() {
                 Top priority: <span className="font-medium text-[var(--text-primary)]">{stageFilteredRisks[0].title}</span>
               </>
             ) : (
-              'No open risks matching selected SDLC phase.'
+              'No open risks for the step you picked.'
             )}
           </div>
         </Card>
@@ -840,10 +840,10 @@ export function DashboardPage() {
       <section className="space-y-3">
         <SectionHeader
           title={selectedStage ? `Nexus Insights · Filtered by ${selectedStage}` : 'Nexus Insights'}
-          description="Correlated engineering signals and recommended operational actions."
+          description="Key findings from your team data and simple next steps to try."
           action={
             <Link to="/copilot" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">
-              Ask Engineering Copilot →
+              Ask Copilot →
             </Link>
           }
         />

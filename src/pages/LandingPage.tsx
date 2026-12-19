@@ -1,109 +1,97 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowDownRight,
   ArrowRight,
-  ArrowUpRight,
-  Bot,
+  CalendarDays,
   CheckCircle2,
-  ChevronDown,
-  GitMerge,
-  GitPullRequest,
-  Layers,
+  ChevronRight,
+  Eye,
+  Filter,
   Menu,
   Play,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
-  Workflow,
   X,
+  Zap,
 } from 'lucide-react';
 import { NexusLogo } from '@/src/components/ui/NexusLogo';
 import { useAuth } from '@/src/context/AuthContext';
 import { cn } from '@/src/lib/utils';
 
-type SandboxTabId = 'ai-impact' | 'pr-flow' | 'investments' | 'risk-radar';
-type PrStage = 'In Review' | 'CI Passed' | 'Merged';
+type WorkflowStepTabId = 'spot-bottlenecks' | 'unblock-delays' | 'predict-launches' | 'protect-health';
 
-const SANDBOX_TABS: Array<{ id: SandboxTabId; label: string }> = [
-  { id: 'ai-impact', label: 'Measure AI Impact' },
-  { id: 'pr-flow', label: 'Improve PR Flow' },
-  { id: 'investments', label: 'Balance Investments' },
-  { id: 'risk-radar', label: 'Delivery Risk Radar' },
+const WORKFLOW_TABS: Array<{ id: WorkflowStepTabId; label: string }> = [
+  { id: 'spot-bottlenecks', label: '1. Spot Bottlenecks' },
+  { id: 'unblock-delays', label: '2. Unblock Delays' },
+  { id: 'predict-launches', label: '3. Predict Launch Dates' },
+  { id: 'protect-health', label: '4. Protect Team Health' },
 ];
 
-const PR_STAGES: PrStage[] = ['In Review', 'CI Passed', 'Merged'];
+const PIPELINE_STAGES = [
+  { id: 'coding', step: 'Stage 01', label: 'Coding', doneLabel: 'Done', activeLabel: 'In Progress', nextLabel: 'Next' },
+  { id: 'review', step: 'Stage 02', label: 'Waiting for Review', doneLabel: 'Unblocked', activeLabel: 'STUCK · 24h', nextLabel: 'Next' },
+  { id: 'deploy', step: 'Stage 03', label: 'Testing & Deploy', doneLabel: 'Shipped', activeLabel: 'Running CI', nextLabel: 'Next' },
+] as const;
 
-const SANDBOX_TELEMETRY_EVENTS = [
-  { id: 'ev-1', tool: 'GitHub', detail: 'PR #421 · core-payments-api promoted to CI Passed', time: '2m ago' },
-  { id: 'ev-2', tool: 'Jira', detail: 'Sprint 48 · Checkout v3 reached 84% point velocity', time: '6m ago' },
-  { id: 'ev-3', tool: 'SonarQube', detail: 'identity-federation passed 91.4% coverage gate', time: '11m ago' },
-  { id: 'ev-4', tool: 'Jenkins', detail: 'core-payments-api-prod #1094 deployed cleanly', time: '18m ago' },
+const LIVE_SIGNAL_EVENTS = [
+  { id: 'sig-1', source: 'Jira Sprint 48', detail: 'Checkout v3 unblocked by peer review', status: 'Shipping in 4 hours' },
+  { id: 'sig-2', source: 'GitHub PR #421', detail: 'Senior review completed on core-payments-api', status: 'CI passing' },
+  { id: 'sig-3', source: 'Slack #checkout-dev', detail: 'Unblock alert acknowledged in 11 minutes', status: 'On Track' },
+  { id: 'sig-4', source: 'SonarQube Gate', detail: 'Coverage verified at 88.2% with zero blockers', status: 'Ready for Friday' },
 ];
 
-const EXPANDABLE_INSIGHTS = [
+const TIME_BREAKDOWN_ROWS = [
+  { label: 'Waiting on Code Review', hours: '18.6 hrs', pct: 86, color: '#EA6A3B' },
+  { label: 'Writing New Code', hours: '14.2 hrs', pct: 64, color: '#C65595' },
+  { label: 'Waiting on Tests & Deploy', hours: '2.4 hrs', pct: 16, color: '#7C3AED' },
+  { label: 'Handover & Waiting on Approval', hours: '4.1 hrs', pct: 24, color: '#B852A1' },
+];
+
+const PROBLEM_SOLUTION_CARDS = [
   {
-    id: 'ins-flow',
-    number: '01',
-    title: 'Pull request pickup bottlenecks',
-    summary: 'Detect stalled reviews before sprint commitments slip.',
-    metric: '16.8h cycle · 3 PRs > 36h wait',
-    route: '/pull-requests',
-    icon: GitPullRequest,
+    id: 'ps-1',
+    number: 'PROBLEM 01',
+    title: 'Invisible Bottlenecks',
+    subtitle: '(Work sitting idle)',
+    problem:
+      'Code often waits days for someone to review it, but managers only find out after deadlines are missed.',
+    solutionTitle: 'Instant Delay Alerts',
+    solution:
+      'NexusIQ automatically flags when work has been waiting too long so team members can unblock each other before deadlines slip.',
+    icon: Filter,
     accentClass: 'bg-[#F5EFFE] border-[#DFD0FA] text-[#7C3AED]',
-    mechanism:
-      'NexusIQ correlates GitHub review assignments with reviewer workload and Slack turnaround so leads spot overloaded codeowners immediately.',
-    evidence: [
-      '68% of Core Payments API reviews routed to 2 senior engineers',
-      'Reducing PR size under 250 LOC cut review pickup wait by 38%',
-    ],
+    route: '/pull-requests',
   },
   {
-    id: 'ins-ai',
-    number: '02',
-    title: 'AI-assisted delivery impact',
-    summary: 'Measure how AI coding adoption shifts cycle time and quality.',
-    metric: '42% AI share · -24% cycle time',
-    route: '/delivery',
-    icon: Bot,
+    id: 'ps-2',
+    number: 'PROBLEM 02',
+    title: 'Guessing Delivery Dates',
+    subtitle: '(“When will it be ready?”)',
+    problem:
+      'Leaders have no accurate way to know when software will actually launch, leading to stressed teams and delayed promises.',
+    solutionTitle: 'Real-Time Launch Predictions',
+    solution:
+      'Our smart workflow analytics study past patterns to predict exact, realistic shipping dates with 90%+ accuracy.',
+    icon: CalendarDays,
     accentClass: 'bg-[#FFF1EB] border-[#FAD6C6] text-[#EA6A3B]',
-    mechanism:
-      'Compare cohorts with high AI tooling utilization against SonarQube defect density, rework ratio, and change failure rate—never vanity lines-of-code.',
-    evidence: [
-      'AI-assisted PRs merged 1.4 days faster across Checkout Experience v3',
-      'Zero regression in SonarQube reliability gates (88.2% avg coverage)',
-    ],
+    route: '/delivery',
   },
   {
-    id: 'ins-invest',
-    number: '03',
-    title: 'Roadmap vs. maintenance drift',
-    summary: 'Track engineering FTE allocation across features, debt, and bugs.',
-    metric: '54% Feature · 19% Tech Debt',
-    route: '/sprints',
-    icon: Layers,
+    id: 'ps-3',
+    number: 'PROBLEM 03',
+    title: 'Micromanagement hurts teams',
+    subtitle: '(“Developer Surveillance”)',
+    problem:
+      'Traditional tools spy on individual developer keystrokes or activity, killing morale and trust.',
+    solutionTitle: 'Team-Level Insights, Zero Spying',
+    solution:
+      'NexusIQ never tracks or scores individual programmers. We measure workflow bottlenecks, team processes, and tool delays so everyone wins.',
+    icon: Eye,
     accentClass: 'bg-[#FDF0F6] border-[#F6CFE2] text-[#C65595]',
-    mechanism:
-      'Every merged PR and Jira epic rolls into strategic investment categories so VPs of Engineering can verify quarterly roadmap alignment in seconds.',
-    evidence: [
-      'Telemetry Ingestion debt sprint lifted pipeline stability +14 pts',
-      'Unplanned bug triage fell from 16% to 11% across Core Platform',
-    ],
-  },
-  {
-    id: 'ins-cicd',
-    number: '04',
-    title: 'Pipeline flakiness & release risk',
-    summary: 'Pinpoint failing CI stages and isolate risky deploys early.',
-    metric: '88.4% pass · 2 active alerts',
-    route: '/cicd',
-    icon: Workflow,
-    accentClass: 'bg-[#F3F4F6] border-[#E5E7EB] text-[#111113]',
-    mechanism:
-      'Stage-level Jenkins diagnostics map failing integration suites directly back to open pull requests and blocked Jira stories.',
-    evidence: [
-      'Isolated Kafka testcontainer timeout across telemetry-ingestion-ci',
-      'Release Gate Automation cut post-deploy rollback MTTR to 1.4 hours',
-    ],
+    route: '/teams',
   },
 ];
 
@@ -156,7 +144,7 @@ function RevealBlock({
 function MonochromeStackLogo({
   name,
 }: {
-  name: 'GitHub' | 'Jira' | 'Linear' | 'Jenkins' | 'SonarQube' | 'Slack';
+  name: 'GitHub' | 'Jira' | 'Linear' | 'Slack' | 'Jenkins' | 'SonarQube';
 }) {
   return (
     <div className="flex items-center justify-center gap-2.5 px-3 py-2 text-[#111113] opacity-90 hover:opacity-100 transition-opacity">
@@ -220,21 +208,17 @@ export function LandingPage() {
   const navigate = useNavigate();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sandboxTab, setSandboxTab] = useState<SandboxTabId>('pr-flow');
-  const [prStageIdx, setPrStageIdx] = useState<number>(1);
+  const [activeTab, setActiveTab] = useState<WorkflowStepTabId>('spot-bottlenecks');
+  const [pipelineStageIdx, setPipelineStageIdx] = useState<number>(1);
+  const [alertSent, setAlertSent] = useState<boolean>(false);
   const [autoCycle, setAutoCycle] = useState<boolean>(true);
-  const [activeInvestment, setActiveInvestment] = useState<'features' | 'debt' | 'ai' | 'bugs'>('features');
-  const [riskSeverityFilter, setRiskSeverityFilter] = useState<'All' | 'Critical' | 'High'>('All');
-  const [acknowledgedRisks, setAcknowledgedRisks] = useState<string[]>([]);
-  const [telemetryIdx, setTelemetryIdx] = useState<number>(0);
-  const [expandedInsightId, setExpandedInsightId] = useState<string>('ins-flow');
+  const [signalIdx, setSignalIdx] = useState<number>(0);
 
   useEffect(() => {
     if (!autoCycle) return;
     const id = window.setInterval(() => {
-      setPrStageIdx((prev) => (prev + 1) % PR_STAGES.length);
-      setTelemetryIdx((prev) => (prev + 1) % SANDBOX_TELEMETRY_EVENTS.length);
-    }, 3200);
+      setSignalIdx((prev) => (prev + 1) % LIVE_SIGNAL_EVENTS.length);
+    }, 3400);
     return () => window.clearInterval(id);
   }, [autoCycle]);
 
@@ -246,93 +230,73 @@ export function LandingPage() {
     navigate(targetRoute);
   };
 
-  const currentPrStage = PR_STAGES[prStageIdx];
-  const liveEvent = SANDBOX_TELEMETRY_EVENTS[telemetryIdx];
+  const handleSendSlackAlert = () => {
+    setAlertSent(true);
+    setAutoCycle(false);
+    setPipelineStageIdx(2);
+    setSignalIdx(0);
+  };
 
-  const investmentData = [
-    { id: 'features', label: 'Feature Work', pct: 54, fte: '21.6 FTE', delta: '+4% vs Q3', color: '#7C3AED', desc: 'Checkout v3 edge flows & instant settlement webhooks' },
-    { id: 'debt', label: 'Tech Debt', pct: 19, fte: '7.6 FTE', delta: '+2% vs target', color: '#C65595', desc: 'Kafka testcontainer isolation & settlement pool tuning' },
-    { id: 'ai', label: 'AI Tooling', pct: 16, fte: '6.4 FTE', delta: '+6% adoption', color: '#EE7444', desc: 'Automated PR test generation & triage copilots' },
-    { id: 'bugs', label: 'Bugs', pct: 11, fte: '4.4 FTE', delta: '-5% QoQ', color: '#111113', desc: 'Nullable webhook schema guards & auth retries' },
-  ] as const;
+  const handleResetSimulator = () => {
+    setAlertSent(false);
+    setPipelineStageIdx(1);
+    setAutoCycle(true);
+  };
 
-  const selectedInv = investmentData.find((i) => i.id === activeInvestment) || investmentData[0];
-
-  const demoRisks = [
-    {
-      id: 'RSK-104',
-      title: 'Repeated CI timeouts blocking Telemetry Ingestion',
-      evidence: '3 consecutive integration failures · ci-agent-07',
-      severity: 'Critical' as const,
-      route: '/cicd',
-    },
-    {
-      id: 'RSK-109',
-      title: 'Reviewer concentration delaying Core Payments PRs',
-      evidence: '68% of reviews assigned to 2 maintainers · +18.3% cycle wait',
-      severity: 'High' as const,
-      route: '/pull-requests',
-    },
-    {
-      id: 'RSK-112',
-      title: 'SonarQube coverage drift in release-gate-svc',
-      evidence: '79.8% coverage (0.2% below 80% policy threshold)',
-      severity: 'High' as const,
-      route: '/quality',
-    },
-  ].filter((r) => riskSeverityFilter === 'All' || r.severity === riskSeverityFilter);
-
-  const waveformHeights = [18, 34, 24, 48, 32, 56, 22, 44, 62, 28, 40, 20, 52, 36, 46, 24, 38, 54, 28, 42, 22, 32, 20, 26];
+  const currentSignal = LIVE_SIGNAL_EVENTS[signalIdx];
 
   return (
     <div className="nx-landing-shell min-h-screen p-2.5 sm:p-5 lg:p-7">
       <div className="max-w-[1360px] mx-auto space-y-6 lg:space-y-8">
-        {/* Primary Reference Hero Card Sheet (Header + Blush Hero + Crisp White Logo Footer) */}
+        {/* Primary Hero Card Sheet */}
         <div className="rounded-[22px] sm:rounded-[28px] bg-white shadow-[0_24px_70px_rgba(17,17,19,0.2)] overflow-hidden border border-white/60">
           {/* Upper Blush-Rose Surface */}
           <div className="nx-landing-hero-canvas">
-            {/* Top Navigation Bar (Strict 3-zone contract, no dark mode toggle) */}
-            <header className="px-5 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-8">
+            {/* Top Navigation Bar */}
+            <header className="px-5 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-6">
               <Link to="/" className="whitespace-nowrap shrink-0">
                 <NexusLogo forceLight />
               </Link>
 
               <nav
                 aria-label="Primary site navigation"
-                className="hidden md:flex items-center gap-8 text-[14px] font-medium text-[#18181B]"
+                className="hidden lg:flex items-center gap-7 text-[14px] font-medium text-[#18181B]"
               >
                 <a href="#product" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
                   Product
                 </a>
-                <a href="#solutions" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
-                  Solutions
+                <a href="#how-it-works" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
+                  How It Works
                 </a>
-                <a href="#integrations" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
-                  Integrations
+                <a href="#problem-solution" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
+                  Problem &amp; Solution
+                </a>
+                <a href="#why-teams-love-us" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
+                  Why Teams Love Us
                 </a>
                 <a href="#live-demo" className="hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">
                   Live Demo
                 </a>
               </nav>
 
-              <div className="hidden md:flex items-center gap-2.5 shrink-0">
-                <Link
-                  to={isAuthenticated ? '/dashboard' : '/login'}
+              <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+                <a
+                  href="#live-demo"
                   className="h-10 px-4 rounded-xl border border-[#DFD2D0] bg-white/75 hover:bg-white text-[13px] font-medium text-[#111113] inline-flex items-center justify-center transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
                 >
-                  {isAuthenticated ? 'Workspace' : 'Sign in'}
-                </Link>
+                  Watch Demo
+                </a>
                 <button
                   type="button"
                   onClick={() => handleLaunchApp('/dashboard')}
                   className="nx-landing-btn-gradient h-10 px-4 rounded-xl text-[13px] font-semibold text-white inline-flex items-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Launch App</span>
+                  <span>Launch Free App</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="md:hidden flex items-center gap-2 shrink-0">
+              <div className="lg:hidden flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   aria-label="Toggle menu"
@@ -345,849 +309,621 @@ export function LandingPage() {
             </header>
 
             {mobileMenuOpen && (
-              <div className="md:hidden border-t border-[#EBDEDD] bg-white/95 px-5 py-4 space-y-3">
+              <div className="lg:hidden border-t border-[#EBDEDD] bg-white/95 px-5 py-4 space-y-3">
                 <div className="flex flex-col gap-2 text-sm font-medium text-[#18181B]">
                   <a href="#product" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Product</a>
-                  <a href="#solutions" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Solutions</a>
-                  <a href="#integrations" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Integrations</a>
+                  <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-1.5">How It Works</a>
+                  <a href="#problem-solution" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Problem &amp; Solution</a>
+                  <a href="#why-teams-love-us" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Why Teams Love Us</a>
                   <a href="#live-demo" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Live Demo</a>
                 </div>
                 <div className="flex items-center gap-2 pt-2 border-t border-[#EBDEDD]">
-                  <Link
-                    to={isAuthenticated ? '/dashboard' : '/login'}
-                    className="flex-1 h-10 rounded-xl border border-[#DFD2D0] bg-white text-[13px] font-medium text-[#111113] inline-flex items-center justify-center"
+                  <a
+                    href="#live-demo"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex-1 h-10 px-2 rounded-xl border border-[#DFD2D0] bg-white text-[13px] font-medium text-[#111113] inline-flex items-center justify-center whitespace-nowrap"
                   >
-                    {isAuthenticated ? 'Workspace' : 'Sign in'}
-                  </Link>
+                    Watch Demo
+                  </a>
                   <button
                     type="button"
                     onClick={() => handleLaunchApp('/dashboard')}
-                    className="flex-1 nx-landing-btn-gradient h-10 rounded-xl text-[13px] font-semibold text-white inline-flex items-center justify-center cursor-pointer"
+                    className="flex-1 nx-landing-btn-gradient h-10 px-2 rounded-xl text-[13px] font-semibold text-white inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
                   >
-                    Launch App
+                    <span>Launch Free App</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Split Hero Section matching the reference image */}
-            <section className="px-5 sm:px-10 lg:px-14 pt-6 pb-12 lg:pt-10 lg:pb-16">
-              <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                {/* Left Editorial Typographic Column */}
-                <div className="lg:col-span-6 space-y-6">
-                  <p className="font-landing-display text-xs font-semibold uppercase tracking-[0.12em] nx-landing-gradient-text">
-                    Software Engineering Intelligence Platform
+            {/* Centered Hero Content Matching Source Image */}
+            <section id="product" className="px-5 sm:px-10 lg:px-14 pt-8 pb-12 lg:pt-12 lg:pb-16 text-center space-y-10">
+              <div className="max-w-4xl mx-auto space-y-6">
+                <div className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/80 border border-[#EDE3E1] shadow-xs max-w-full">
+                  <Sparkles className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+                  <p className="font-landing-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] nx-landing-gradient-text text-center">
+                    Software Engineering Intelligence for Everyone
                   </p>
+                </div>
 
-                  <h1 className="font-landing-display text-[32px] sm:text-[50px] lg:text-[58px] leading-[1.06] sm:leading-[1.04] font-semibold tracking-[-0.03em] text-balance">
-                    <span className="nx-landing-gradient-text">Turn engineering activity</span>{' '}
-                    <span className="text-[#111113]">into predictable delivery.</span>
-                  </h1>
+                <h1 className="font-landing-display text-[32px] sm:text-[50px] lg:text-[58px] leading-[1.06] sm:leading-[1.04] font-semibold tracking-[-0.03em] text-balance">
+                  <span className="nx-landing-gradient-text">Stop guessing when your software will launch.</span>{' '}
+                  <span className="text-[#111113]">See what’s stuck, and ship features on time.</span>
+                </h1>
 
-                  <p className="text-[15px] sm:text-[16px] text-[#52525B] leading-relaxed max-w-xl">
-                    Connect GitHub, Jira, Linear, Jenkins, and SonarQube to measure AI impact, unblock pull request flow, and align roadmap investments without developer surveillance.
-                  </p>
+                <p className="text-[15px] sm:text-[16px] text-[#52525B] leading-relaxed max-w-3xl mx-auto">
+                  Software projects delay because code gets stuck waiting for review, tests, or answers—not because developers aren’t working. NexusIQ automatically spots where work is stalling, predicts launch dates, and helps teams unblock delays in real-time. Zero developer tracking. Zero micromanagement.
+                </p>
 
-                  <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => handleLaunchApp('/dashboard')}
-                      className="nx-landing-btn-gradient w-full sm:w-auto h-12 px-5 sm:px-6 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span className="w-5 h-5 rounded-full border border-white/75 flex items-center justify-center shrink-0">
-                        <ArrowRight className="w-3 h-3" />
-                      </span>
-                      <span>Launch Interactive Workspace</span>
-                    </button>
+                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleLaunchApp('/dashboard')}
+                    className="nx-landing-btn-gradient w-full sm:w-auto min-h-12 py-2.5 sm:py-0 sm:h-12 px-5 sm:px-6 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] whitespace-normal sm:whitespace-nowrap text-center cursor-pointer"
+                  >
+                    <span>See How It Works (Free Interactive Demo)</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
 
-                    <a
-                      href="#live-demo"
-                      className="w-full sm:w-auto h-12 px-5 sm:px-6 rounded-2xl border border-[#DDD0CE] bg-white/60 hover:bg-white text-sm font-medium text-[#111113] inline-flex items-center justify-center transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
-                    >
-                      Explore Product Sandbox
-                    </a>
+                  <a
+                    href="#live-demo"
+                    className="w-full sm:w-auto min-h-12 py-2.5 sm:py-0 sm:h-12 px-5 sm:px-6 rounded-2xl border border-[#DDD0CE] bg-white/75 hover:bg-white text-sm font-medium text-[#111113] inline-flex items-center justify-center transition-all active:scale-[0.98] whitespace-normal sm:whitespace-nowrap text-center"
+                  >
+                    Explore Sandbox Simulator
+                  </a>
+                </div>
+
+                {/* Dot-separated inline facts */}
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-1 text-xs font-medium text-[#52525B] tabular-nums">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1 h-1 rounded-full bg-[#7C3AED]" />
+                    Average team saves 12+ hours per week
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1 h-1 rounded-full bg-[#C65595]" />
+                    32% faster feature delivery
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1 h-1 rounded-full bg-[#EE7444]" />
+                    Connects in 5 minutes
+                  </span>
+                </div>
+              </div>
+
+              {/* Hero Interactive Team Workspace Preview with Floating Metric Cards */}
+              <div className="relative max-w-4xl mx-auto pt-2 sm:px-8 lg:px-14">
+                {/* Floating Left KPI Card */}
+                <div className="hidden md:block absolute left-0 bottom-8 z-20 w-[168px] p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] text-left space-y-1">
+                  <span className="text-xs font-medium text-[#6B7280] block leading-snug">
+                    Median Delay
+                  </span>
+                  <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">
+                    1.8 Days
+                  </div>
+                  <span className="text-xs font-semibold text-[#7C3AED] inline-flex items-center gap-0.5 tabular-nums">
+                    <ArrowDownRight className="w-3.5 h-3.5" />
+                    -24% this week
+                  </span>
+                </div>
+
+                {/* Floating Right KPI Card */}
+                <div className="hidden md:block absolute right-0 top-10 z-20 w-[184px] p-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] text-left space-y-1">
+                  <span className="text-xs font-medium text-[#6B7280] block leading-snug">
+                    Team Release Confidence
+                  </span>
+                  <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">
+                    92%
+                  </div>
+                  <span className="text-xs font-semibold text-[#7C3AED] block">
+                    On Track
+                  </span>
+                </div>
+
+                {/* Central Interactive Workspace Window */}
+                <div className="relative z-10 rounded-[24px] bg-white border border-[#ECE2E0] shadow-[0_24px_60px_-16px_rgba(17,17,19,0.16)] overflow-hidden text-left">
+                  <div className="px-5 py-4 border-b border-[#EFE7E5] bg-[#FDF6F5] flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <NexusLogo size="sm" collapsed forceLight />
+                      <div>
+                        <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Interactive Team Workspace
+                        </div>
+                        <div className="text-xs font-medium text-[#6B7280]">
+                          What’s Delaying Our Launch?
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Dot-separated inline facts mirroring reference footer micro-line */}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-medium text-[#52525B] tabular-nums">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#7C3AED]" />
-                      Median PR Cycle Time: 1.8d (-24%)
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#C65595]" />
-                      AI-Assisted Code Share: 42%
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#EE7444]" />
-                      88.2% test coverage
-                    </span>
+                  <div className="p-5 sm:p-6 space-y-5">
+                    <div className="text-sm font-landing-display font-semibold text-[#111113] pb-3 border-b border-[#EFE7E5]">
+                      Feature: Customer Payment Checkout v3
+                    </div>
+
+                    {/* 4-Stage Visual Flow */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+                      {/* Step 1 */}
+                      <div className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1]">
+                        <span className="w-8 h-8 rounded-full bg-[#F5EFFE] border border-[#DFD0FA] text-[#7C3AED] flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </span>
+                        <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Writing Code
+                        </div>
+                        <span className="text-xs font-semibold text-[#7C3AED]">Done</span>
+                      </div>
+
+                      {/* Step 2 */}
+                      <div className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-[#FFF1EB] border border-[#FAD6C6]">
+                        <span className="w-8 h-8 rounded-full bg-white border border-[#FAD6C6] text-[#EA6A3B] flex items-center justify-center">
+                          <AlertTriangle className="w-4 h-4" />
+                        </span>
+                        <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Stuck in Code Review
+                        </div>
+                        <span className="text-xs font-semibold text-[#EA6A3B] tabular-nums">
+                          Waiting 24 hours
+                        </span>
+                      </div>
+
+                      {/* Step 3 */}
+                      <div className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-[#FAFAFA] border border-[#ECE6E5]">
+                        <span className="w-8 h-8 rounded-full bg-white border border-[#DFD2D0] text-[#52525B] flex items-center justify-center font-landing-display text-xs font-semibold">
+                          3
+                        </span>
+                        <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Testing &amp; CI
+                        </div>
+                        <span className="text-xs font-medium text-[#6B7280]">Queued</span>
+                      </div>
+
+                      {/* Step 4 */}
+                      <div className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-[#F5EFFE] border border-[#DFD0FA]">
+                        <span className="w-8 h-8 rounded-full bg-white border border-[#DFD0FA] text-[#7C3AED] flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </span>
+                        <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Released to Users
+                        </div>
+                        <span className="text-xs font-medium text-[#52525B]">Target: Friday</span>
+                      </div>
+                    </div>
+
+                    {/* Unblock Needed Callout */}
+                    <div className="max-w-md mx-auto p-3.5 rounded-2xl bg-[#FFF1EB] border border-[#FAD6C6] flex items-start gap-2.5 text-xs">
+                      <AlertTriangle className="w-4 h-4 text-[#EA6A3B] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-[#EA6A3B]">Unblock needed:</div>
+                        <div className="text-[#52525B]">Needs review from senior team</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Right Hero Device & Floating Cluster Composition */}
-                <div className="lg:col-span-6 relative py-4">
-                  <div className="relative max-w-[600px] mx-auto flex items-center justify-center sm:min-h-[410px]">
-                    {/* Subtle Curved Connector Line + Sparkle Dot (Desktop) */}
-                    <svg
-                      aria-hidden="true"
-                      className="hidden sm:block pointer-events-none absolute left-[10%] top-[24%] w-40 h-40 z-10"
-                      viewBox="0 0 180 180"
-                      fill="none"
-                    >
-                      <path
-                        d="M 28 16 C 24 84, 74 120, 146 120"
-                        stroke="url(#nx-hero-curve)"
-                        strokeWidth="1.5"
-                        strokeDasharray="3 3"
-                      />
-                      <defs>
-                        <linearGradient id="nx-hero-curve" x1="28" y1="16" x2="146" y2="120" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#7C3AED" />
-                          <stop offset="1" stopColor="#EE7444" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <span
-                      aria-hidden="true"
-                      className="hidden sm:flex items-center justify-center w-6 h-6 rounded-full nx-landing-btn-gradient text-white absolute left-[15%] top-[44%] z-20"
-                    >
-                      <Sparkles className="w-3 h-3" />
-                    </span>
-
-                    {/* Top-Left Floating KPI Card */}
-                    <div className="hidden sm:block absolute left-0 top-5 z-20 w-[148px] p-3 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] space-y-1">
-                      <span className="text-xs font-medium text-[#6B7280] block leading-snug">
-                        Median PR Cycle Time
-                      </span>
-                      <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums flex items-baseline gap-1.5">
-                        <span>1.8d</span>
-                        <span className="text-xs font-semibold text-[#7C3AED] inline-flex items-center">
-                          <ArrowDownRight className="w-3 h-3" />24%
-                        </span>
-                      </div>
-                      <span className="text-xs text-[#6B7280] block leading-snug">
-                        Across 6 active services
-                      </span>
-                    </div>
-
-                    {/* Bottom-Left Floating Signal Card */}
-                    <div className="hidden sm:block absolute left-0 bottom-5 z-20 w-[152px] p-3 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] space-y-1">
-                      <span className="text-xs font-semibold nx-landing-gradient-text block truncate">
-                        Live · {liveEvent.tool}
-                      </span>
-                      <p className="text-xs font-medium text-[#111113] line-clamp-2 leading-snug">
-                        {liveEvent.detail}
-                      </p>
-                    </div>
-
-                    {/* Top-Right Floating KPI Card */}
-                    <div className="hidden sm:block absolute right-0 top-5 z-20 w-[148px] p-3 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] space-y-1">
-                      <span className="text-xs font-medium text-[#6B7280] block leading-snug">
-                        AI-Assisted Code Share
-                      </span>
-                      <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums flex items-baseline gap-1.5">
-                        <span>42%</span>
-                        <span className="text-xs font-semibold text-[#EA6A3B] inline-flex items-center">
-                          <ArrowUpRight className="w-3 h-3" />+11 pts
-                        </span>
-                      </div>
-                      <span className="text-xs text-[#6B7280] block leading-snug">
-                        88.2% test coverage
-                      </span>
-                    </div>
-
-                    {/* Bottom-Right Floating Status Card */}
-                    <div className="hidden sm:block absolute right-0 bottom-5 z-20 w-[148px] p-3 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#EDE3E1] shadow-[0_14px_32px_rgba(17,17,19,0.08)] space-y-1">
-                      <span className="text-xs font-medium text-[#6B7280] block leading-snug">
-                        Product Sandbox
-                      </span>
-                      <div className="text-xs font-semibold text-[#111113] truncate">
-                        PR-421 · {currentPrStage}
-                      </div>
-                      <span className="text-xs text-[#6B7280] block tabular-nums leading-snug">
-                        {liveEvent.time} · Correlated
-                      </span>
-                    </div>
-
-                    {/* Central Vertical Showcase Card (Dark Upper / White Lower matching reference phone/card) */}
-                    <div className="relative z-10 w-full max-w-[264px] rounded-[28px] bg-white border border-black/10 shadow-[0_28px_70px_-16px_rgba(17,17,19,0.28)] overflow-visible">
-                      {/* Dark Top Half */}
-                      <div className="bg-[#0B0B0E] text-white px-4 pt-4 pb-5 rounded-t-[27px] space-y-3.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="font-landing-display text-sm font-semibold leading-tight text-white truncate">
-                              Acme Core Engineering
-                            </div>
-                            <div className="text-xs text-white/60">
-                              Live Simulation
-                            </div>
-                          </div>
-                          <span className="px-2 py-0.5 rounded-full bg-white/10 text-xs font-medium text-white/90 whitespace-nowrap shrink-0">
-                            {currentPrStage}
-                          </span>
-                        </div>
-
-                        {/* Crisp Telemetry Waveform */}
-                        <div className="h-14 flex items-center justify-between gap-1 px-0.5" aria-hidden="true">
-                          {waveformHeights.map((h, i) => (
-                            <span
-                              key={i}
-                              className={cn(
-                                'w-1 rounded-full transition-all duration-300',
-                                i === 12
-                                  ? 'bg-[#EA6A3B]'
-                                  : i > 8 && i < 16
-                                  ? 'bg-white/80'
-                                  : 'bg-white/30'
-                              )}
-                              style={{ height: `${Math.round(h * 0.78)}%` }}
-                            />
-                          ))}
-                        </div>
-
-                        <div className="flex items-center justify-between text-xs text-white/65 tabular-nums border-t border-white/10 pt-2">
-                          <span>1.8d avg (-24%)</span>
-                          <span>42% AI Share</span>
-                        </div>
-                      </div>
-
-                      {/* White Lower Stream Half */}
-                      <div className="px-4 pt-3 pb-4 space-y-2.5 bg-white rounded-b-[27px]">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[#111113] tabular-nums">PR-421</span>
-                          <span className="inline-flex items-center gap-1 font-medium nx-landing-gradient-text">
-                            <Sparkles className="w-3 h-3 text-[#C65595]" />
-                            Live Signal
-                          </span>
-                        </div>
-
-                        {/* Overlapping Elevated Active PR Card */}
-                        <div className="-mx-1.5 px-3 py-2.5 rounded-2xl bg-white border border-[#EDE3E1] shadow-[0_12px_30px_rgba(17,17,19,0.12)] space-y-1">
-                          <div className="flex flex-wrap items-center justify-between gap-1.5">
-                            <span className="text-xs font-semibold text-[#111113]">
-                              PR Pipeline
-                            </span>
-                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold text-white nx-landing-btn-gradient whitespace-nowrap">
-                              {currentPrStage}
-                            </span>
-                          </div>
-                          <p className="text-xs font-medium text-[#111113] leading-snug">
-                            feat(settlement): idempotent retry lease guard
-                          </p>
-                          <p className="text-xs text-[#6B7280] tabular-nums truncate">
-                            core-payments-api · +184 / -42 LOC
-                          </p>
-                        </div>
-
-                        {/* SDLC Cycle Rows */}
-                        <div className="space-y-1.5 pt-1 text-xs">
-                          {[
-                            { label: 'Coding Time', val: '14.2h' },
-                            { label: 'Review Pickup', val: '4.1h' },
-                            { label: 'Active Review', val: '18.6h' },
-                          ].map((item) => (
-                            <div key={item.label} className="flex items-center justify-between text-[#52525B] tabular-nums">
-                              <span>{item.label}</span>
-                              <span className="font-semibold text-[#111113]">{item.val}</span>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Dark Circular Action Button matching bottom circle in reference image */}
-                        <div className="flex justify-center pt-1">
-                          <button
-                            type="button"
-                            aria-label="Advance PR State"
-                            title="Advance PR State"
-                            onClick={() => {
-                              setAutoCycle(false);
-                              setPrStageIdx((i) => (i + 1) % PR_STAGES.length);
-                            }}
-                            className="w-10 h-10 rounded-full bg-[#111113] hover:bg-[#27272A] text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer"
-                          >
-                            <Play className="w-3.5 h-3.5 ml-0.5" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+                {/* Mobile KPI Cards (< md) */}
+                <div className="grid grid-cols-2 gap-3 mt-4 md:hidden">
+                  <div className="p-3.5 rounded-2xl bg-white/95 border border-[#EDE3E1] text-left space-y-1">
+                    <span className="text-xs font-medium text-[#6B7280] block">Median Delay</span>
+                    <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums">1.8 Days</div>
+                    <span className="text-xs font-semibold text-[#7C3AED] block">-24% this week</span>
                   </div>
-
-                  {/* Mobile KPI Cards Row (< sm) */}
-                  <div className="grid grid-cols-2 gap-3 mt-5 sm:hidden">
-                    <div className="p-3.5 rounded-2xl bg-white/95 border border-[#EDE3E1] space-y-1">
-                      <span className="text-xs font-medium text-[#6B7280] block">Median PR Cycle Time</span>
-                      <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums">1.8d (-24%)</div>
-                    </div>
-                    <div className="p-3.5 rounded-2xl bg-white/95 border border-[#EDE3E1] space-y-1">
-                      <span className="text-xs font-medium text-[#6B7280] block">AI-Assisted Code Share</span>
-                      <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums">42% (+11 pts)</div>
-                    </div>
+                  <div className="p-3.5 rounded-2xl bg-white/95 border border-[#EDE3E1] text-left space-y-1">
+                    <span className="text-xs font-medium text-[#6B7280] block">Team Release Confidence</span>
+                    <div className="font-landing-display text-lg font-semibold text-[#111113] tabular-nums">92%</div>
+                    <span className="text-xs font-semibold text-[#7C3AED] block">On Track</span>
                   </div>
                 </div>
               </div>
             </section>
           </div>
 
-          {/* Crisp Pure-White Bottom Bar Inside Hero Sheet (Matching reference bottom logo strip) */}
-          <div id="integrations" className="bg-white border-t border-[#F1E8E6] px-5 sm:px-10 lg:px-14 py-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs">
-              <span className="font-semibold text-[#111113]">
-                Unified Telemetry Across Your Engineering Stack
-              </span>
-              <span className="text-[#6B7280]">
-                Zero manual surveys · Real-time webhook sync
-              </span>
-              <button
-                type="button"
-                onClick={() => handleLaunchApp('/dashboard')}
-                className="inline-flex items-center gap-1 font-semibold nx-landing-gradient-text hover:opacity-80 cursor-pointer whitespace-nowrap"
-              >
-                <ArrowRight className="w-3.5 h-3.5 text-[#7C3AED]" />
-                <span>Launch App</span>
-              </button>
-            </div>
-
+          {/* Crisp Pure-White Tool Integration Bar */}
+          <div id="integrations" className="bg-white border-t border-[#F1E8E6] px-5 sm:px-10 lg:px-14 py-6 space-y-4">
+            <p className="text-center text-xs font-medium text-[#52525B]">
+              Works instantly with tools your team already uses:
+            </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
-              {(['GitHub', 'Jira', 'Linear', 'Jenkins', 'SonarQube', 'Slack'] as const).map((tool) => (
+              {(['GitHub', 'Jira', 'Linear', 'Slack', 'Jenkins', 'SonarQube'] as const).map((tool) => (
                 <MonochromeStackLogo key={tool} name={tool} />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Interactive Stateful Product Sandbox Section */}
-        <section
-          id="live-demo"
-          className="rounded-[22px] sm:rounded-[28px] bg-white shadow-[0_20px_60px_rgba(17,17,19,0.16)] border border-white/60 overflow-hidden"
-        >
-          {/* Sandbox Window Header + Workflow Tabs */}
-          <div className="px-4 sm:px-8 py-4 border-b border-[#EFE7E5] bg-[#FDF6F5] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <NexusLogo size="sm" collapsed forceLight />
-              <div>
-                <div className="font-landing-display text-sm font-semibold text-[#111113]">
-                  Interactive Product Sandbox
-                </div>
-                <div className="text-xs font-medium text-[#6B7280]">
-                  Acme Core Engineering · Live Simulation
-                </div>
-              </div>
+        {/* How It Works + Interactive Product Sandbox */}
+        <section id="how-it-works" className="space-y-6 scroll-mt-6">
+          <div className="rounded-[22px] sm:rounded-[28px] nx-landing-hero-canvas shadow-[0_20px_60px_rgba(17,17,19,0.16)] border border-white/60 overflow-hidden px-4 sm:px-10 lg:px-14 py-10 sm:py-12 space-y-7">
+            <RevealBlock className="text-center max-w-2xl mx-auto space-y-2">
+              <p className="font-landing-display text-xs font-semibold uppercase tracking-[0.12em] nx-landing-gradient-text">
+                How It Works
+              </p>
+              <h2 className="font-landing-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111113] text-balance">
+                See how a stuck feature gets unblocked in 3 simple steps
+              </h2>
+            </RevealBlock>
+
+            {/* 4 Interactive Step Tabs */}
+            <div
+              role="tablist"
+              aria-label="How NexusIQ works"
+              className="flex flex-wrap items-center justify-center gap-2"
+            >
+              {WORKFLOW_TABS.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    aria-selected={active}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={cn(
+                      'px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer border',
+                      active
+                        ? 'nx-landing-btn-gradient text-white border-transparent'
+                        : 'bg-white text-[#111113] border-[#E9DFDD] hover:border-[#7C3AED]'
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto min-w-0">
-              <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-[#EDE3E1] bg-white text-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
-                <span className="text-[#52525B]">AI Code Share:</span>
-                <span className="font-semibold text-[#111113] tabular-nums">42%</span>
-                <span className="text-[#D4C5C3]">|</span>
-                <span className="text-[#52525B]">Cycle Time:</span>
-                <span className="font-semibold nx-landing-gradient-text tabular-nums">1.8d ↓24%</span>
-              </div>
-
-              {/* Clickable Workflow Switcher */}
-              <div
-                role="tablist"
-                aria-label="Product sandbox workflows"
-                className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#E9DFDD] overflow-x-auto max-w-full"
-              >
-                {SANDBOX_TABS.map((tab) => {
-                  const active = sandboxTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      role="tab"
-                      aria-selected={active}
-                      type="button"
-                      onClick={() => setSandboxTab(tab.id)}
-                      className={cn(
-                        'px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer',
-                        active
-                          ? 'nx-landing-btn-gradient text-white font-semibold'
-                          : 'text-[#52525B] hover:text-[#111113]'
-                      )}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Dynamic Sandbox Viewport */}
-          <div className="p-5 sm:p-8 space-y-6">
-            {sandboxTab === 'pr-flow' && (
-              <div className="grid lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <h2 className="font-landing-display text-lg font-semibold text-[#111113]">
-                        Live Pull Request Transition Pipeline
-                      </h2>
-                      <p className="text-xs text-[#52525B]">
-                        Watch PR #421 advance from peer review through CI gates to production merge.
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAutoCycle(false);
-                          setPrStageIdx((i) => (i + 1) % PR_STAGES.length);
-                        }}
-                        className="h-8 px-3 rounded-lg border border-[#E2D6D4] bg-[#FDF6F5] hover:bg-[#F9EAE8] text-xs font-semibold text-[#111113] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        <Play className="w-3 h-3 text-[#7C3AED]" />
-                        <span>Advance PR State</span>
-                      </button>
-                      {!autoCycle && (
-                        <button
-                          type="button"
-                          onClick={() => setAutoCycle(true)}
-                          className="h-8 px-2.5 rounded-lg text-xs font-medium text-[#52525B] hover:text-[#111113] inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <RotateCcw className="w-3 h-3" />
-                          <span>Auto</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Stage Stepper */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {PR_STAGES.map((stage, idx) => {
-                      const isCurrent = idx === prStageIdx;
-                      const isDone = idx < prStageIdx;
-                      return (
-                        <button
-                          key={stage}
-                          type="button"
-                          onClick={() => {
-                            setAutoCycle(false);
-                            setPrStageIdx(idx);
-                          }}
-                          className={cn(
-                            'p-3.5 rounded-2xl border text-left transition-all duration-200 active:scale-[0.98] cursor-pointer min-w-0',
-                            isCurrent
-                              ? 'bg-[#FDF2F1] border-[#7C3AED]'
-                              : isDone
-                              ? 'bg-[#F5EFFE] border-[#DFD0FA]'
-                              : 'bg-[#FAFAFA] border-[#ECE6E5]'
-                          )}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold mb-1.5">
-                            <span className="text-[#6B7280] whitespace-nowrap">Stage 0{idx + 1}</span>
-                            <span
-                              className={cn(
-                                'font-semibold whitespace-nowrap',
-                                isCurrent
-                                  ? 'nx-landing-gradient-text'
-                                  : isDone
-                                  ? 'text-[#7C3AED]'
-                                  : 'text-[#6B7280]'
-                              )}
-                            >
-                              {isCurrent ? 'Active' : isDone ? 'Complete' : 'Queued'}
-                            </span>
-                          </div>
-                          <div className="font-landing-display font-semibold text-sm text-[#111113]">
-                            {stage}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Active PR Detail Card */}
-                  <div className="p-4 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] flex flex-wrap items-center justify-between gap-4">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center gap-2 text-xs">
-                        <GitMerge className="w-4 h-4 text-[#7C3AED] shrink-0" />
-                        <span className="font-semibold text-[#6B7280]">PR-421</span>
-                        <span className="font-semibold text-[#111113] truncate">
-                          feat(settlement): idempotent retry lease guard
-                        </span>
-                      </div>
-                      <div className="text-xs font-medium text-[#52525B] tabular-nums">
-                        nexusiq-org/core-payments-api · +184 / -42 LOC · Pickup 1.4h
-                      </div>
-                    </div>
-                    <span
-                      className={cn(
-                        'text-xs font-semibold px-3 py-1 rounded-full border whitespace-nowrap',
-                        currentPrStage === 'Merged'
-                          ? 'bg-[#F5EFFE] border-[#DFD0FA] text-[#7C3AED]'
-                          : currentPrStage === 'CI Passed'
-                          ? 'bg-[#FFF1EB] border-[#FAD6C6] text-[#EA6A3B]'
-                          : 'bg-white border-[#E2D6D4] text-[#111113]'
-                      )}
-                    >
-                      {currentPrStage}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 space-y-3">
-                  <div className="p-4 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-3">
-                    <div className="flex items-center justify-between text-xs pb-2.5 border-b border-[#EDE3E1]">
-                      <span className="font-semibold text-[#111113]">SDLC Cycle Breakdown</span>
-                      <span className="font-semibold nx-landing-gradient-text tabular-nums">
-                        1.8d avg (-24%)
-                      </span>
-                    </div>
-                    {[
-                      { label: 'Coding Time', hours: '14.2h', pct: 34, color: '#7C3AED' },
-                      { label: 'Review Pickup', hours: '4.1h', pct: 16, color: '#A855C7' },
-                      { label: 'Active Review', hours: '18.6h', pct: 40, color: '#EE7444' },
-                      { label: 'CI & Deploy', hours: '2.4h', pct: 10, color: '#111113' },
-                    ].map((row) => (
-                      <div key={row.label} className="space-y-1 text-xs">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#52525B]">{row.label}</span>
-                          <span className="font-semibold text-[#111113] tabular-nums">
-                            {row.hours}
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-white overflow-hidden border border-[#EDE3E1]">
-                          <div className="h-full rounded-full" style={{ width: `${row.pct * 2}%`, backgroundColor: row.color }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {sandboxTab === 'ai-impact' && (
-              <div className="grid lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-6 space-y-4">
-                  <h2 className="font-landing-display text-lg font-semibold text-[#111113]">
-                    Correlate AI Adoption with Real Delivery Outcomes
-                  </h2>
-                  <p className="text-xs text-[#52525B] leading-relaxed">
-                    Measure where AI coding assistants compress PR cycle time versus where code review overhead or defect rework increases.
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-1 min-w-0">
-                      <span className="text-xs text-[#52525B] block">AI PR Share</span>
-                      <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">42%</div>
-                      <span className="text-xs font-semibold text-[#7C3AED] block">+11 pts MoM</span>
-                    </div>
-                    <div className="p-3.5 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-1 min-w-0">
-                      <span className="text-xs text-[#52525B] block">Cycle Speedup</span>
-                      <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">-24%</div>
-                      <span className="text-xs font-semibold text-[#EA6A3B] block">1.8d median</span>
-                    </div>
-                    <div className="p-3.5 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-1 min-w-0">
-                      <span className="text-xs text-[#52525B] block">Rework Rate</span>
-                      <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">3.8%</div>
-                      <span className="text-xs font-semibold text-[#111113] block">Within SLA</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 p-4 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-[#EDE3E1]">
-                    <span className="font-semibold text-[#111113]">Team AI Utilization vs Cycle Time</span>
-                    <span className="text-xs text-[#6B7280] whitespace-nowrap">Last 30d</span>
-                  </div>
-                  {[
-                    { team: 'Commerce & Checkout', share: 52, cycle: '1.4d' },
-                    { team: 'Identity & Security', share: 44, cycle: '1.7d' },
-                    { team: 'Core Platform API', share: 39, cycle: '2.1d' },
-                    { team: 'Data & Telemetry', share: 31, cycle: '2.6d' },
-                  ].map((row) => (
-                    <div key={row.team} className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 text-xs">
-                      <span className="sm:col-span-5 font-medium text-[#111113] truncate">{row.team}</span>
-                      <div className="sm:col-span-4 h-2 rounded-full bg-white overflow-hidden border border-[#EDE3E1]">
-                        <div className="h-full rounded-full nx-landing-btn-gradient" style={{ width: `${row.share}%` }} />
-                      </div>
-                      <span className="sm:col-span-3 sm:text-right text-xs font-medium text-[#52525B] tabular-nums whitespace-nowrap">
-                        {row.share}% · {row.cycle}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {sandboxTab === 'investments' && (
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* Interactive Product Sandbox Window */}
+            <div
+              id="live-demo"
+              className="rounded-[24px] bg-white shadow-[0_20px_50px_rgba(17,17,19,0.12)] border border-[#ECE2E0] overflow-hidden scroll-mt-6"
+            >
+              {/* Window Header */}
+              <div className="px-5 sm:px-8 py-4 border-b border-[#EFE7E5] bg-[#FDF6F5] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <NexusLogo size="sm" collapsed forceLight />
                   <div>
-                    <h2 className="font-landing-display text-lg font-semibold text-[#111113]">
-                      Engineering Investment &amp; Resource Allocation
-                    </h2>
-                    <p className="text-xs text-[#52525B]">
-                      Click any allocation category to inspect live FTE effort and sprint focus.
-                    </p>
+                    <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                      Interactive Product Sandbox
+                    </div>
+                    <div className="text-xs font-medium text-[#6B7280]">
+                      Live Workflow Simulator
+                    </div>
                   </div>
+                </div>
+
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => handleLaunchApp('/delivery')}
-                    className="h-9 px-3.5 rounded-xl border border-[#DFD2D0] bg-[#FDF6F5] hover:bg-white text-xs font-semibold text-[#111113] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    onClick={() => {
+                      setAutoCycle(false);
+                      setPipelineStageIdx((i) => (i + 1) % PIPELINE_STAGES.length);
+                    }}
+                    className="h-9 px-3.5 rounded-xl border border-[#E2D6D4] bg-white hover:bg-[#FDF6F5] text-xs font-semibold text-[#111113] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Open Allocation Analytics →
+                    <Play className="w-3 h-3 text-[#7C3AED]" />
+                    <span>Advance Stage</span>
                   </button>
-                </div>
-
-                <div className="h-4 w-full rounded-full bg-[#FDF6F5] p-0.5 flex gap-0.5 border border-[#EDE3E1]">
-                  {investmentData.map((item) => (
+                  {(alertSent || !autoCycle) && (
                     <button
-                      key={item.id}
                       type="button"
-                      onClick={() => setActiveInvestment(item.id)}
-                      style={{ width: `${item.pct}%`, backgroundColor: item.color }}
-                      aria-label={`${item.label}: ${item.pct}%`}
-                      className={cn(
-                        'h-full rounded-full transition-all duration-200 cursor-pointer',
-                        activeInvestment === item.id ? 'opacity-100 brightness-110' : 'opacity-70 hover:opacity-95'
-                      )}
-                    />
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {investmentData.map((item) => {
-                    const active = activeInvestment === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setActiveInvestment(item.id)}
-                        className={cn(
-                          'p-3.5 rounded-2xl border text-left transition-all duration-150 active:scale-[0.98] cursor-pointer min-w-0 space-y-1',
-                          active
-                            ? 'bg-[#FDF2F1] border-[#7C3AED]'
-                            : 'bg-[#FAFAFA] border-[#EDE3E1]'
-                        )}
-                      >
-                        <div className="flex items-center gap-1.5 text-xs text-[#52525B] min-w-0">
-                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                          <span className="truncate">{item.label}</span>
-                        </div>
-                        <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">{item.pct}%</div>
-                        <div className="text-xs text-[#6B7280] tabular-nums whitespace-nowrap">
-                          {item.fte} · {item.delta}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span>
-                    <strong className="text-[#111113]">{selectedInv.label}:</strong>{' '}
-                    <span className="text-[#52525B]">{selectedInv.desc}</span>
-                  </span>
-                  <span className="font-semibold nx-landing-gradient-text tabular-nums">
-                    {selectedInv.fte} allocated
-                  </span>
+                      onClick={handleResetSimulator}
+                      className="h-9 px-3 rounded-xl text-xs font-medium text-[#52525B] hover:text-[#111113] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>Reset</span>
+                    </button>
+                  )}
                 </div>
               </div>
-            )}
 
-            {sandboxTab === 'risk-radar' && (
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="font-landing-display text-lg font-semibold text-[#111113]">
-                      Correlated Delivery Risk Radar
-                    </h2>
-                    <p className="text-xs text-[#52525B]">
-                      Filter by severity or acknowledge active operational alerts inline.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-[#FDF6F5] border border-[#EDE3E1]">
-                    {(['All', 'Critical', 'High'] as const).map((sev) => (
-                      <button
-                        key={sev}
-                        type="button"
-                        onClick={() => setRiskSeverityFilter(sev)}
-                        className={cn(
-                          'px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer',
-                          riskSeverityFilter === sev
-                            ? 'nx-landing-btn-gradient text-white font-semibold'
-                            : 'text-[#52525B] hover:text-[#111113]'
-                        )}
-                      >
-                        {sev}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              <div className="p-5 sm:p-8 space-y-6">
+                {activeTab === 'spot-bottlenecks' && (
+                  <>
+                    <div className="space-y-4">
+                      <h3 className="font-landing-display text-base sm:text-lg font-semibold text-[#111113]">
+                        Live Pipeline: Code Written → Code Merged → Shipped to Customers
+                      </h3>
 
-                <div className="divide-y divide-[#EDE3E1] border border-[#EDE3E1] rounded-2xl overflow-hidden">
-                  {demoRisks.map((risk) => {
-                    const ack = acknowledgedRisks.includes(risk.id);
-                    return (
-                      <div
-                        key={risk.id}
-                        className="p-3.5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              className={cn(
-                                'px-2.5 py-0.5 rounded-full border font-semibold shrink-0',
-                                risk.severity === 'Critical'
-                                  ? 'bg-[#FFF1EB] text-[#EA6A3B] border-[#FAD6C6]'
-                                  : 'bg-[#F5EFFE] text-[#7C3AED] border-[#DFD0FA]'
+                      {/* 3-Stage Interactive Pipeline */}
+                      <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+                        {PIPELINE_STAGES.map((stage, idx) => {
+                          const isCurrent = idx === pipelineStageIdx;
+                          const isDone = idx < pipelineStageIdx;
+                          const isStuck = idx === 1 && isCurrent && !alertSent;
+                          return (
+                            <React.Fragment key={stage.id}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAutoCycle(false);
+                                  setPipelineStageIdx(idx);
+                                }}
+                                className={cn(
+                                  'md:col-span-3 p-4 rounded-2xl border text-left transition-all duration-200 active:scale-[0.98] cursor-pointer space-y-1',
+                                  isStuck
+                                    ? 'bg-[#FFF1EB] border-[#EA6A3B]'
+                                    : isCurrent
+                                    ? 'bg-[#FDF2F1] border-[#7C3AED]'
+                                    : isDone
+                                    ? 'bg-[#F5EFFE] border-[#DFD0FA]'
+                                    : 'bg-[#FAFAFA] border-[#ECE6E5]'
+                                )}
+                              >
+                                <div className="text-xs font-medium text-[#6B7280]">{stage.step}</div>
+                                <div className="font-landing-display text-sm font-semibold text-[#111113]">
+                                  {stage.label}
+                                </div>
+                                <div
+                                  className={cn(
+                                    'text-xs font-semibold inline-flex items-center gap-1',
+                                    isStuck
+                                      ? 'text-[#EA6A3B]'
+                                      : isDone || (idx === 1 && alertSent)
+                                      ? 'text-[#7C3AED]'
+                                      : 'text-[#6B7280]'
+                                  )}
+                                >
+                                  {isStuck && <AlertTriangle className="w-3.5 h-3.5" />}
+                                  <span>
+                                    {isDone
+                                      ? stage.doneLabel
+                                      : isCurrent
+                                      ? stage.activeLabel
+                                      : stage.nextLabel}
+                                  </span>
+                                </div>
+                              </button>
+                              {idx < PIPELINE_STAGES.length - 1 && (
+                                <div className="hidden md:flex md:col-span-1 justify-center text-[#6B7280]" aria-hidden="true">
+                                  <ChevronRight className="w-4 h-4" />
+                                </div>
                               )}
-                            >
-                              {risk.severity}
-                            </span>
-                            <span className="font-semibold text-[#6B7280] shrink-0">{risk.id}</span>
-                            <span className="font-semibold text-[#111113]">
-                              {risk.title}
-                            </span>
-                          </div>
-                          <p className="font-medium text-xs text-[#52525B]">
-                            {risk.evidence}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setAcknowledgedRisks((prev) =>
-                                prev.includes(risk.id) ? prev.filter((id) => id !== risk.id) : [...prev, risk.id]
-                              )
-                            }
-                            className="h-8 px-3 rounded-lg border border-[#E2D6D4] bg-[#FDF6F5] hover:bg-white text-xs font-medium text-[#111113] transition-colors whitespace-nowrap cursor-pointer"
-                          >
-                            {ack ? 'Acknowledged' : 'Acknowledge'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleLaunchApp(risk.route)}
-                            className="h-8 px-2.5 rounded-lg text-xs font-semibold nx-landing-gradient-text hover:opacity-80 whitespace-nowrap cursor-pointer"
-                          >
-                            Inspect →
-                          </button>
-                        </div>
+                            </React.Fragment>
+                          );
+                        })}
                       </div>
-                    );
-                  })}
+
+                      {/* Full-width Slack Unblock Action */}
+                      <div className="p-2 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1]">
+                        <button
+                          type="button"
+                          onClick={handleSendSlackAlert}
+                          className="nx-landing-btn-gradient w-full sm:w-auto sm:min-w-[280px] mx-auto h-11 px-6 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
+                        >
+                          <Zap className="w-4 h-4" />
+                          <span>
+                            {alertSent ? 'Unblock Alert Sent to Slack ✓' : 'Send Unblock Alert to Slack'}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Weekly Average Time Breakdown */}
+                    <div className="p-5 rounded-2xl border border-[#EDE3E1] bg-[#FDF6F5] space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EDE3E1]">
+                        <span className="font-landing-display text-sm font-semibold text-[#111113]">
+                          Where Time Is Actually Spent on Your Team (Weekly Average)
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF1EB] border border-[#FAD6C6] text-xs font-semibold text-[#EA6A3B]">
+                          <AlertTriangle className="w-3 h-3" />
+                          <span>Main delay!</span>
+                        </span>
+                      </div>
+
+                      <div className="space-y-3.5">
+                        {TIME_BREAKDOWN_ROWS.map((row) => (
+                          <div key={row.label} className="space-y-1.5 text-xs">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-medium text-[#111113]">{row.label}</span>
+                              <span className="font-semibold text-[#111113] tabular-nums whitespace-nowrap">
+                                {row.hours}
+                              </span>
+                            </div>
+                            <div className="h-2 rounded-full bg-white overflow-hidden border border-[#EDE3E1]">
+                              <div
+                                className="h-full rounded-full transition-all duration-500"
+                                style={{
+                                  width: `${alertSent && row.label === 'Waiting on Code Review' ? 32 : row.pct}%`,
+                                  backgroundColor: row.color,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'unblock-delays' && (
+                  <div className="grid lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-6 space-y-3">
+                      <h3 className="font-landing-display text-lg font-semibold text-[#111113]">
+                        Instant Delay Alerts Where Teams Already Talk
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                        Instead of chasing engineers for status updates, NexusIQ automatically nudges the right Slack channel the moment a pull request or review crosses your team’s waiting threshold.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleLaunchApp('/pull-requests')}
+                        className="nx-landing-btn-gradient h-10 px-5 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>Open Pull Request View</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <div className="lg:col-span-6 space-y-3">
+                      {[
+                        { title: 'PR #421 · Customer Payment Checkout v3', status: 'Waiting 24h · Alert Ready', tag: 'Senior Review' },
+                        { title: 'PR #418 · Retry Queue Guard', status: 'Picked up in 11m via Slack', tag: 'Unblocked' },
+                        { title: 'PR #409 · Billing Webhook Timeout Fix', status: 'Passed CI & Ready to Ship', tag: 'On Track' },
+                      ].map((item) => (
+                        <div key={item.title} className="p-4 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] flex flex-wrap items-center justify-between gap-3">
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="text-xs font-semibold text-[#111113] truncate">{item.title}</div>
+                            <div className="text-xs text-[#52525B]">{item.status}</div>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-white border border-[#DFD0FA] text-xs font-semibold text-[#7C3AED] whitespace-nowrap">
+                            {item.tag}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'predict-launches' && (
+                  <div className="grid lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-6 space-y-3">
+                      <h3 className="font-landing-display text-lg font-semibold text-[#111113]">
+                        Realistic Shipping Dates Without Guesswork
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                        NexusIQ learns from historical review speed, test reliability, and sprint throughput to forecast exact launch windows with 90%+ confidence—before deadlines slip.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleLaunchApp('/delivery')}
+                        className="nx-landing-btn-gradient h-10 px-5 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>Explore Delivery Forecasts</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="p-4 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] space-y-1">
+                        <span className="text-xs text-[#52525B] block">Release Confidence</span>
+                        <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">92%</div>
+                        <span className="text-xs font-semibold text-[#7C3AED]">On Track</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] space-y-1">
+                        <span className="text-xs text-[#52525B] block">Median Delay</span>
+                        <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">1.8d</div>
+                        <span className="text-xs font-semibold text-[#EA6A3B]">-24% this week</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] space-y-1">
+                        <span className="text-xs text-[#52525B] block">Forecast Accuracy</span>
+                        <div className="font-landing-display text-2xl font-semibold text-[#111113] tabular-nums">90%+</div>
+                        <span className="text-xs font-semibold text-[#111113]">Historical avg</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'protect-health' && (
+                  <div className="grid lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-6 space-y-3">
+                      <h3 className="font-landing-display text-lg font-semibold text-[#111113]">
+                        Team-Level Insights, Zero Individual Spying
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                        Build trust across every squad. NexusIQ highlights overloaded review queues, flaky test suites, and process wait times—never individual keystrokes or developer scores.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleLaunchApp('/teams')}
+                        className="nx-landing-btn-gradient h-10 px-5 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>View Team Health</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <div className="lg:col-span-6 grid sm:grid-cols-2 gap-3">
+                      {[
+                        { label: 'Individual Tracking', value: 'Disabled', desc: 'Zero keystroke or commit scoring' },
+                        { label: 'Review Load Balance', value: 'Healthy', desc: 'Shared across senior maintainers' },
+                        { label: 'Average Time Saved', value: '12+ hrs', desc: 'Per team, every week' },
+                        { label: 'Setup Effort', value: '5 min', desc: 'No laptop agent required' },
+                      ].map((item) => (
+                        <div key={item.label} className="p-4 rounded-2xl bg-[#FDF6F5] border border-[#EDE3E1] space-y-1">
+                          <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#7C3AED]" />
+                            <span>{item.label}</span>
+                          </div>
+                          <div className="font-landing-display text-lg font-semibold text-[#111113]">{item.value}</div>
+                          <div className="text-xs text-[#52525B]">{item.desc}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Live Signal Bar */}
+                <div className="pt-4 border-t border-[#EFE7E5] flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-[#EA6A3B] shrink-0" />
+                    <span className="font-semibold text-[#EA6A3B] shrink-0">Live Signal:</span>
+                    <span className="font-medium text-[#52525B] truncate">
+                      {currentSignal.source} · {currentSignal.detail}
+                    </span>
+                  </div>
+                  <span className="font-semibold text-[#111113] tabular-nums shrink-0">
+                    {currentSignal.status}
+                  </span>
                 </div>
               </div>
-            )}
-
-            {/* Live Simulated Telemetry Strip */}
-            <div className="pt-4 border-t border-[#EFE7E5] flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex items-center gap-1.5 font-semibold nx-landing-gradient-text shrink-0">
-                  <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  Live Signal
-                </span>
-                <span className="font-medium text-xs text-[#52525B] truncate">
-                  {liveEvent.tool} · {liveEvent.detail}
-                </span>
-              </div>
-              <span className="font-medium text-xs text-[#6B7280] tabular-nums shrink-0">
-                {liveEvent.time} · Correlated automatically
-              </span>
             </div>
           </div>
         </section>
 
-        {/* Expandable Insights Workflow Section ("Insights that find you") */}
+        {/* Problem & Solution Section (3 Cards matching source image layout) */}
         <section
-          id="product"
-          className="rounded-[22px] sm:rounded-[28px] nx-landing-hero-canvas shadow-[0_20px_60px_rgba(17,17,19,0.16)] border border-white/60 overflow-hidden px-4 sm:px-10 lg:px-14 py-10 sm:py-12 lg:py-16 space-y-10"
+          id="problem-solution"
+          className="rounded-[22px] sm:rounded-[28px] nx-landing-hero-canvas shadow-[0_20px_60px_rgba(17,17,19,0.16)] border border-white/60 overflow-hidden px-4 sm:px-10 lg:px-14 py-10 sm:py-12 lg:py-16 space-y-10 scroll-mt-6"
         >
-          <RevealBlock className="max-w-2xl space-y-3">
-            <p className="font-landing-display text-xs font-semibold uppercase tracking-[0.12em] nx-landing-gradient-text">
-              Insights That Find You
-            </p>
-            <h2 className="font-landing-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111113] text-balance">
-              Engineering diagnostics paired directly with team-level evidence.
+          <RevealBlock className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-landing-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111113] text-balance">
+              The 3 biggest reasons software ships late—and how NexusIQ fixes them
             </h2>
-            <p className="text-[15px] text-[#52525B] leading-relaxed">
-              Expand any workflow below to inspect how NexusIQ connects source control, sprint plans, quality gates, and CI stability into concrete action.
-            </p>
           </RevealBlock>
 
-          <div id="solutions" className="grid lg:grid-cols-2 gap-5">
-            {EXPANDABLE_INSIGHTS.map((item, idx) => {
-              const Icon = item.icon;
-              const expanded = expandedInsightId === item.id;
+          <div id="why-teams-love-us" className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 scroll-mt-6">
+            {PROBLEM_SOLUTION_CARDS.map((card, idx) => {
+              const Icon = card.icon;
+              const isThird = idx === 2;
               return (
-                <RevealBlock key={item.id} delayMs={idx * 70}>
-                  <div
-                    className={cn(
-                      'rounded-2xl border transition-all duration-200 bg-white',
-                      expanded
-                        ? 'border-[#7C3AED] shadow-[0_14px_34px_rgba(124,58,237,0.12)]'
-                        : 'border-[#ECE2E0] hover:border-[#D7C4C0]'
-                    )}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() => setExpandedInsightId(expanded ? '' : item.id)}
-                      className="w-full text-left p-6 flex items-start justify-between gap-4 cursor-pointer"
-                    >
-                      <div className="flex items-start gap-4 min-w-0">
-                        <span
-                          className={cn(
-                            'w-12 h-10 rounded-xl border flex items-center justify-center shrink-0',
-                            item.accentClass
-                          )}
-                        >
-                          <Icon className="w-5 h-5 stroke-[2.15]" />
-                        </span>
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B7280] tabular-nums">
-                            <span>{item.number}</span>
-                            <span>·</span>
-                            <span>{item.metric}</span>
-                          </div>
-                          <h3 className="font-landing-display text-lg font-semibold text-[#111113]">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs sm:text-[13px] text-[#52525B]">
-                            {item.summary}
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronDown
+                <RevealBlock
+                  key={card.id}
+                  delayMs={idx * 80}
+                  className={cn(isThird && 'md:col-span-2 md:max-w-[560px] md:mx-auto w-full')}
+                >
+                  <div className="h-full rounded-2xl border border-[#ECE2E0] hover:border-[#7C3AED]/50 bg-white p-6 sm:p-7 shadow-[0_14px_34px_rgba(17,17,19,0.06)] transition-all duration-200 space-y-4">
+                    <div className="flex items-start gap-4">
+                      <span
                         className={cn(
-                          'w-4 h-4 text-[#52525B] shrink-0 mt-1 transition-transform duration-200',
-                          expanded && 'rotate-180 text-[#7C3AED]'
+                          'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0',
+                          card.accentClass
                         )}
-                      />
-                    </button>
-
-                    {expanded && (
-                      <div className="px-6 pb-6 pt-4 border-t border-[#F1E8E6] space-y-4">
-                        <p className="text-[13px] text-[#18181B] leading-relaxed">
-                          {item.mechanism}
-                        </p>
-                        <ul className="space-y-2 text-xs text-[#52525B]">
-                          {item.evidence.map((ev) => (
-                            <li key={ev} className="flex items-start gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#7C3AED] shrink-0 mt-0.5" />
-                              <span>{ev}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleLaunchApp(item.route)}
-                            className="nx-landing-btn-gradient h-9 px-4 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            <span>Open live view</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                          <span className="text-xs font-medium text-[#6B7280]">
-                            Interactive workspace route
-                          </span>
+                      >
+                        <Icon className="w-5 h-5 stroke-[2.15]" />
+                      </span>
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[#EA6A3B]">
+                          {card.number}
                         </div>
+                        <h3 className="font-landing-display text-lg font-semibold text-[#111113]">
+                          {card.title}
+                        </h3>
+                        <p className="text-xs font-medium text-[#6B7280]">{card.subtitle}</p>
                       </div>
-                    )}
+                    </div>
+
+                    <p className="text-[13px] text-[#52525B] leading-relaxed">
+                      {card.problem}
+                    </p>
+
+                    <div className="pt-3 border-t border-[#F1E8E6] space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] nx-landing-gradient-text">
+                        <ArrowRight className="w-3.5 h-3.5 text-[#7C3AED]" />
+                        <span>SOLUTION</span>
+                      </div>
+                      <h4 className="font-landing-display text-[15px] font-semibold text-[#111113]">
+                        {card.solutionTitle}
+                      </h4>
+                      <p className="text-[13px] text-[#52525B] leading-relaxed">
+                        {card.solution}
+                      </p>
+                    </div>
                   </div>
                 </RevealBlock>
               );
@@ -1195,32 +931,27 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* Proof & Executive Outcomes Banner + Quiet Enterprise Footer */}
+        {/* Bottom CTA Banner + Footer */}
         <div className="rounded-[22px] sm:rounded-[28px] bg-white shadow-[0_20px_60px_rgba(17,17,19,0.16)] border border-white/60 overflow-hidden">
-          <section className="nx-landing-hero-canvas px-4 sm:px-10 lg:px-14 py-10 sm:py-12 lg:py-14 border-b border-[#EFE7E5] grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-3">
-              <p className="font-landing-display text-xs font-semibold uppercase tracking-[0.12em] nx-landing-gradient-text">
-                Built for Engineering Leaders &amp; Platform Teams
-              </p>
-              <h2 className="font-landing-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#111113] text-balance">
-                Objective workflow telemetry without individual developer surveillance.
-              </h2>
-              <p className="text-sm text-[#52525B] max-w-xl">
-                Explore live DORA velocity, PR bottlenecks, investment allocation, and AI signal insights right inside the workspace.
-              </p>
-            </div>
-            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+          <section className="nx-landing-hero-canvas px-4 sm:px-10 lg:px-14 py-12 sm:py-14 border-b border-[#EFE7E5] text-center space-y-5">
+            <h2 className="font-landing-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111113] text-balance max-w-3xl mx-auto">
+              Get predictability without micromanaging your engineers.
+            </h2>
+            <p className="text-sm sm:text-[15px] text-[#52525B] max-w-xl mx-auto leading-relaxed">
+              Connect GitHub and Jira in 5 minutes. No software to install on developer laptops. Start seeing where your team is stuck today.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => handleLaunchApp('/dashboard')}
                 className="nx-landing-btn-gradient w-full sm:w-auto h-12 px-6 rounded-2xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Launch App</span>
+                <span>Try the Free Live Demo</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <Link
                 to="/signup"
-                className="w-full sm:w-auto h-12 px-6 rounded-2xl border border-[#DDD0CE] bg-white/75 hover:bg-white text-sm font-medium text-[#111113] inline-flex items-center justify-center transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto h-12 px-6 rounded-2xl border border-[#DDD0CE] bg-white/80 hover:bg-white text-sm font-medium text-[#111113] inline-flex items-center justify-center transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
               >
                 Create Demo Workspace
               </Link>
@@ -1232,44 +963,40 @@ export function LandingPage() {
               <div className="lg:col-span-2 space-y-3">
                 <NexusLogo forceLight />
                 <p className="text-xs text-[#52525B] max-w-xs leading-relaxed">
-                  Engineering Intelligence, Connected. Unify DORA metrics, PR flow, allocation analytics, and operational risk radar.
+                  Software Engineering Intelligence Platform. Making software delivery predictable, painless, and transparent.
                 </p>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-[#111113]">Platform</div>
+                <div className="font-semibold text-[#111113]">Product</div>
                 <ul className="space-y-1.5 text-[#52525B]">
-                  <li><a href="#product" className="hover:text-[#111113]">Product</a></li>
-                  <li><a href="#solutions" className="hover:text-[#111113]">Solutions</a></li>
+                  <li><a href="#product" className="hover:text-[#111113]">Overview</a></li>
+                  <li><a href="#live-demo" className="hover:text-[#111113]">Live Sandbox</a></li>
                   <li><a href="#integrations" className="hover:text-[#111113]">Integrations</a></li>
                 </ul>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-[#111113]">Explore</div>
+                <div className="font-semibold text-[#111113]">Solutions</div>
                 <ul className="space-y-1.5 text-[#52525B]">
-                  <li><a href="#live-demo" className="hover:text-[#111113]">Product Sandbox</a></li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => handleLaunchApp('/dashboard')}
-                      className="hover:text-[#111113] cursor-pointer"
-                    >
-                      Executive Overview
-                    </button>
-                  </li>
+                  <li><a href="#problem-solution" className="hover:text-[#111113]">For Engineering Leaders</a></li>
+                  <li><a href="#how-it-works" className="hover:text-[#111113]">For Team Leads</a></li>
+                  <li><a href="#why-teams-love-us" className="hover:text-[#111113]">For Developers</a></li>
                 </ul>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-[#111113]">Workspace</div>
+                <div className="font-semibold text-[#111113]">Company</div>
                 <ul className="space-y-1.5 text-[#52525B]">
-                  <li><Link to="/login" className="hover:text-[#111113]">Sign in</Link></li>
-                  <li><Link to="/signup" className="hover:text-[#111113]">Provision Workspace</Link></li>
+                  <li><Link to="/login" className="hover:text-[#111113]">Privacy Pledge</Link></li>
+                  <li><Link to="/login" className="hover:text-[#111113]">Security</Link></li>
+                  <li><Link to="/signup" className="hover:text-[#111113]">Contact</Link></li>
                 </ul>
               </div>
             </div>
 
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280]">
-              <span>© {new Date().getFullYear()} NexusIQ. Software Engineering Intelligence Platform.</span>
-              <span className="font-semibold text-[#111113]">Deterministic Interactive Demo</span>
+              <span>© 2026 NexusIQ</span>
+              <span className="font-semibold text-[#111113]">
+                Developer-First Intelligence · Zero Individual Surveillance
+              </span>
             </div>
           </footer>
         </div>

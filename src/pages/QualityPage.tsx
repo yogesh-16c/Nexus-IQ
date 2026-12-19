@@ -78,13 +78,13 @@ export function QualityPage() {
     <div className="space-y-6">
       <PageHeader
         title="Code Quality Intelligence"
-        description="Track SonarQube quality gates, coverage trends, technical debt, and simulated static analysis findings."
+        description="Track SonarQube Quality Gates, Code Coverage trends, Tech Debt, and demo automated code check findings."
       />
 
       <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 flex items-center gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
         <ShieldAlert className="w-4 h-4 text-[#7C3AED] dark:text-[#EE7444] shrink-0" />
         <span>
-          Illustrative Demo Notice: Quality metrics, code smells, and vulnerability counts shown here are simulated demonstration data, not live security scan findings.
+          Demo Data Note: Quality numbers, Code Smells, and security issue counts shown here are sample data, not live scan results.
         </span>
       </div>
 
@@ -107,7 +107,7 @@ export function QualityPage() {
           <div className="font-display text-2xl font-bold text-amber-600 dark:text-[#FBBF24] tabular-nums">{totalBugs}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
-          <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#8E8BA0]">Simulated Vulns</span>
+          <span className="text-xs font-medium text-[var(--text-secondary)] dark:text-[#8E8BA0]">Demo Vulnerabilities</span>
           <div className="font-display text-2xl font-bold text-rose-600 dark:text-[#F87171] tabular-nums">{totalVulns}</div>
         </Card>
         <Card padding="sm" className="space-y-1.5">
@@ -121,7 +121,7 @@ export function QualityPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10 space-y-0.5">
             <h2 className="text-[15px] font-semibold">Coverage &amp; Technical Debt Trend</h2>
-            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Test coverage vs estimated remediation hours</p>
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Test coverage vs estimated hours to fix old code</p>
           </div>
           <NexusLineChart
             data={qualityTrendData}
@@ -137,7 +137,7 @@ export function QualityPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10 space-y-0.5">
             <h2 className="text-[15px] font-semibold">Issue Severity Breakdown</h2>
-            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Aggregated static findings by severity level</p>
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Total code issues grouped by how serious they are</p>
           </div>
           <NexusBarChart
             data={severityTotals}
@@ -150,7 +150,7 @@ export function QualityPage() {
         <Card className="flex flex-col gap-4">
           <div className="pb-3.5 border-b border-[var(--border-subtle)] dark:border-white/10 space-y-0.5">
             <h2 className="text-[15px] font-semibold">Project Quality Comparison</h2>
-            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Coverage percentage vs technical debt per project</p>
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">Test coverage % vs Tech Debt hours for each project</p>
           </div>
           <NexusBarChart
             data={projectComparison}
@@ -250,7 +250,7 @@ export function QualityPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-gradient-to-r from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[#DFD0FA] dark:border-[#A855F7]/30 space-y-1">
-              <div className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444]">Suggested Remediation Area</div>
+              <div className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444]">What to Fix First</div>
               <p className="text-[var(--text-primary)] dark:text-[#E2E8F0] leading-relaxed">{selectedRow.remediationFocus}</p>
             </div>
           </div>

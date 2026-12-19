@@ -91,7 +91,7 @@ export function SignupPage() {
       setSuccessName(data.workspaceName);
       pushToast({
         title: 'Workspace created',
-        description: `${data.workspaceName} initialized in demo session.`,
+        description: `${data.workspaceName} is ready in demo mode.`,
         variant: 'success',
       });
       setSubmitting(false);
@@ -115,25 +115,25 @@ export function SignupPage() {
 
           <div className="relative z-10 space-y-6 max-w-md">
             <p className="text-xs font-semibold uppercase tracking-wider nx-landing-gradient-text">
-              Workspace Provisioning
+              Workspace Setup
             </p>
             <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
               Launch your connected{' '}
               <span className="nx-landing-gradient-text">engineering workspace.</span>
             </h1>
             <p className="text-sm text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
-              Create a local demonstration workspace to explore DORA delivery metrics, PR review
-              intelligence, SonarQube gates, and Jenkins pipeline stability.
+              Create a demo workspace to try out DORA delivery metrics, PR review tracking,
+              SonarQube quality gates, and Jenkins pipeline health.
             </p>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
                 <div className="font-mono text-lg font-bold text-[#7C3AED] dark:text-[#C084FC] tabular-nums">4 Tools</div>
-                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">GitHub, Jira, SonarQube &amp; Jenkins pre-linked</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">GitHub, Jira, SonarQube &amp; Jenkins ready to explore</div>
               </div>
               <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
                 <div className="font-mono text-lg font-bold text-[#EA6A3B] dark:text-[#EE7444] tabular-nums">Instant</div>
-                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Deterministic sample datasets ready on launch</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Sample project data is ready as soon as you open it</div>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export function SignupPage() {
                 Create Demo Workspace
               </h2>
               <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-                Provision an illustrative NexusIQ engineering organization.
+                Set up a sample NexusIQ team workspace to try things out.
               </p>
             </div>
 
@@ -255,7 +255,7 @@ export function SignupPage() {
             )}
 
             <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">
-              Already have a session?{' '}
+              Already have an account?{' '}
               <Link to={loginPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline">
                 Sign in
               </Link>

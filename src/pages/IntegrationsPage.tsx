@@ -101,8 +101,8 @@ export function IntegrationsPage() {
     setIntegrations(updated);
     setConfigModalOpen(false);
     pushToast({
-      title: `${activeIntegration.name} configuration saved`,
-      description: 'Updated local demonstration integration state.',
+      title: `${activeIntegration.name} settings saved`,
+      description: 'Updated your local demo tool settings.',
       variant: 'success',
     });
   };
@@ -113,7 +113,7 @@ export function IntegrationsPage() {
     const nextState = item.status === 'Connected' ? 'Disconnected' : 'Connected';
     pushToast({
       title: `${item.name} ${nextState.toLowerCase()}`,
-      description: 'Demo integration state persisted in LocalStorage.',
+      description: 'Demo status saved in LocalStorage.',
       variant: nextState === 'Connected' ? 'success' : 'warning',
     });
   };
@@ -122,7 +122,7 @@ export function IntegrationsPage() {
     if (activeIntegration.status === 'Disconnected') {
       pushToast({
         title: 'Provider disconnected',
-        description: `Reconnect ${activeIntegration.name} before triggering a simulated sync.`,
+        description: `Reconnect ${activeIntegration.name} before running a demo sync.`,
         variant: 'warning',
       });
       return;
@@ -135,8 +135,8 @@ export function IntegrationsPage() {
       pushToast({
         title: simulateError ? `${activeIntegration.name} sync error simulated` : `${activeIntegration.name} synced`,
         description: simulateError
-          ? 'Simulated rate-limit warning added to sync history.'
-          : 'Demo telemetry refreshed.',
+          ? 'Added a sample rate-limit warning to sync history.'
+          : 'Demo numbers refreshed.',
         variant: simulateError ? 'error' : 'success',
       });
     }, 350);
@@ -176,7 +176,7 @@ export function IntegrationsPage() {
       return [
         { label: 'Server URL', value: activeIntegration.settings.serverUrl || 'sonar.internal.nexusiq.io' },
         { label: 'Quality Gates', value: `${passed} / ${quality.length} Passed` },
-        { label: 'Portfolio Coverage', value: `${avgCov}%` },
+        { label: 'Average Coverage', value: `${avgCov}%` },
         { label: 'Technical Debt', value: `${debt}h` },
       ];
     }
@@ -194,14 +194,14 @@ export function IntegrationsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Connected Engineering Ecosystem"
-        description="Connect your tools and bring your engineering workflows into one intelligence layer."
+        title="Connected Engineering Tools"
+        description="Connect your tools so all your team updates show up in one place."
       />
 
       <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
         <Info className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
         <span>
-          Demo integration — no live provider API is connected. Connection status, configuration edits, and sync events are simulated locally.
+          Demo mode — no real tool API is connected. Status, settings, and sync updates are saved only in your browser.
         </span>
       </div>
 
@@ -344,7 +344,7 @@ export function IntegrationsPage() {
               <EmptyState
                 icon={<Plug className="w-5 h-5" />}
                 title={`${activeIntegration.name} is currently disconnected`}
-                description="Connect this demo provider to resume simulated metric ingestion and sync history tracking."
+                description="Connect this demo tool to start receiving sample updates and sync history."
                 actionLabel={`Connect ${activeIntegration.name} (Demo)`}
                 onAction={() => handleToggleConnection(activeIntegration)}
               />
@@ -352,7 +352,7 @@ export function IntegrationsPage() {
               <>
                 {activeIntegration.status === 'Sync Error' && (
                   <div className="p-3 rounded-xl bg-[#FEF2F2] dark:bg-[#311A1B] border border-[#F8CCCC] dark:border-[#4E2627] text-xs text-[#BE123C] dark:text-[#FB7185]">
-                    Simulated sync error active. Click &ldquo;Simulate Sync&rdquo; to restore healthy demo sync state.
+                    A sample sync error is active. Click &ldquo;Simulate Sync&rdquo; to return to normal.
                   </div>
                 )}
 
@@ -392,7 +392,7 @@ export function IntegrationsPage() {
             {/* Sync History */}
             <div className="space-y-2.5">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Simulated Sync History
+                Recent Sync Activity (Demo)
               </h3>
               <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden">
                 {activeIntegration.syncHistory.map((h) => (
@@ -417,7 +417,7 @@ export function IntegrationsPage() {
         open={configModalOpen}
         onClose={() => setConfigModalOpen(false)}
         title={`Configure ${activeIntegration.name}`}
-        description="Update non-secret workspace metadata for this demonstration integration."
+        description="Update basic settings (no passwords or keys) for this demo tool."
         footer={
           <>
             <Button variant="outline" size="sm" onClick={() => setConfigModalOpen(false)}>
@@ -433,7 +433,7 @@ export function IntegrationsPage() {
           <div className="p-3 rounded-xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[var(--border-subtle)] flex items-start gap-2.5 text-xs text-[var(--accent-primary)]">
             <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
-              Secure credential management will be provided through the NexusIQ backend. Do not enter real API tokens or secrets here.
+              Real login keys will be handled safely by the backend later. Do not type real API tokens or passwords here.
             </span>
           </div>
 
@@ -455,21 +455,21 @@ export function IntegrationsPage() {
             <>
               <Input label="Jira Workspace" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
               <Input label="Project Keys" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
-              <Input label="Server URL Placeholder" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
+              <Input label="Server URL (Sample)" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
             </>
           )}
 
           {activeIntegration.provider === 'sonarqube' && (
             <>
-              <Input label="SonarQube Server URL Placeholder" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
-              <Input label="Project Association Keys" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
+              <Input label="SonarQube Server URL (Sample)" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
+              <Input label="Project Keys" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
               <Input label="Quality Gate Policy" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
             </>
           )}
 
           {activeIntegration.provider === 'jenkins' && (
             <>
-              <Input label="Jenkins Server URL Placeholder" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
+              <Input label="Jenkins Server URL (Sample)" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
               <Input label="Pipeline Filter Pattern" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
             </>
           )}

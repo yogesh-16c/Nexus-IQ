@@ -79,7 +79,7 @@ export function ProjectDetailPage() {
         fte: (featurePct / 100) * 8,
         storyPoints: Math.round(sprint.plannedPoints * (featurePct / 100)),
         color: CHART_COLORS.info,
-        summary: `Active roadmap delivery for ${project.name}.`,
+        summary: `Active planned work for ${project.name}.`,
       },
       {
         id: 'debt',
@@ -89,7 +89,7 @@ export function ProjectDetailPage() {
         fte: (debtPct / 100) * 8,
         storyPoints: Math.round(sprint.plannedPoints * (debtPct / 100)),
         color: CHART_COLORS.orange,
-        summary: quality?.remediationFocus || 'Architecture & reliability maintenance.',
+        summary: quality?.remediationFocus || 'Code cleanup and keeping things running smoothly.',
       },
       {
         id: 'ai',
@@ -99,7 +99,7 @@ export function ProjectDetailPage() {
         fte: (aiPct / 100) * 8,
         storyPoints: Math.round(sprint.plannedPoints * (aiPct / 100)),
         color: '#8B5CF6',
-        summary: 'Copilot-assisted code generation and automated review checks.',
+        summary: 'AI help for writing code and automated review checks.',
       },
       {
         id: 'bugs',
@@ -109,7 +109,7 @@ export function ProjectDetailPage() {
         fte: (bugPct / 100) * 8,
         storyPoints: Math.round(sprint.plannedPoints * (bugPct / 100)),
         color: CHART_COLORS.success,
-        summary: 'Defect resolution and CI regression remediation.',
+        summary: 'Fixing bugs and failed CI checks.',
       },
     ];
   }, [project, quality, sprint.plannedPoints]);
@@ -120,7 +120,7 @@ export function ProjectDetailPage() {
         <BackButton fallbackTo="/projects" label="Back to Projects" />
         <EmptyState
           title="Project not found"
-          description="This project identifier does not exist in your workspace."
+          description="We couldn’t find this project in your workspace."
         />
       </div>
     );
@@ -192,7 +192,7 @@ export function ProjectDetailPage() {
               <div className="lg:col-span-8 space-y-5">
                 <Card spotlight className="space-y-4">
                   <div className="relative z-10 flex items-center justify-between">
-                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery &amp; Execution Progress</h2>
+                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Project Progress</h2>
                     <span className="font-mono text-sm font-bold text-[var(--text-primary)] tabular-nums">{project.progress}%</span>
                   </div>
                   <Progress value={project.progress} tone={project.health === 'Critical' ? 'danger' : 'orange'} />
@@ -216,9 +216,9 @@ export function ProjectDetailPage() {
 
                 <Card spotlight className="space-y-4">
                   <div className="relative z-10 pb-3 border-b border-[var(--border-subtle)]">
-                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Project Investment Mix</h2>
+                    <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Where Team Effort Goes</h2>
                     <p className="text-xs text-[var(--text-secondary)]">
-                      Engineering effort allocation across roadmap work, tech debt, AI tooling, and bugs
+                      How team time is split across new features, Tech Debt, AI tools, and bug fixes
                     </p>
                   </div>
                   <div className="relative z-10">
@@ -231,7 +231,7 @@ export function ProjectDetailPage() {
                 </Card>
 
                 <Card className="space-y-3">
-                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Connected Integration Context</h2>
+                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Connected Tools</h2>
                   <div className="grid sm:grid-cols-2 gap-3 text-xs">
                     <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
                       <span className="w-10 h-8 rounded-lg bg-[#111113] dark:bg-[#232330] border border-[#2A2A35] text-white flex items-center justify-center shrink-0">
@@ -258,7 +258,7 @@ export function ProjectDetailPage() {
                       <div className="min-w-0">
                         <div className="font-semibold text-[var(--text-primary)]">SonarQube Gate</div>
                         <div className="font-display font-medium text-[var(--text-secondary)] truncate tabular-nums">
-                          {quality ? `${quality.qualityGate} (${quality.coverage}% cov)` : 'Pending analysis'}
+                          {quality ? `${quality.qualityGate} (${quality.coverage}% cov)` : 'Waiting for first scan'}
                         </div>
                       </div>
                     </div>
@@ -306,8 +306,8 @@ export function ProjectDetailPage() {
           {activeTab === 'delivery' && (
             <Card className="flex flex-col gap-4">
               <div className="pb-3.5 border-b border-[var(--border-subtle)] space-y-0.5">
-                <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery Velocity &amp; Lead Time Trend</h2>
-                <p className="text-xs text-[var(--text-secondary)]">Weekly deployments, lead time, and completed item throughput</p>
+                <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">Delivery Trends &amp; Lead Time</h2>
+                <p className="text-xs text-[var(--text-secondary)]">Weekly releases, lead time, and finished tasks</p>
               </div>
               <NexusLineChart
                 data={deliverySeries}
@@ -331,7 +331,7 @@ export function ProjectDetailPage() {
                     {sprint.completedPoints} / {sprint.plannedPoints} story points completed
                   </p>
                 </div>
-                <Link to="/sprints" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">Open Sprint Intelligence →</Link>
+                <Link to="/sprints" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">Open Sprints →</Link>
               </div>
               <div className="divide-y divide-[var(--border-subtle)]">
                 {sprint.issues.map((issue) => (
@@ -403,7 +403,7 @@ export function ProjectDetailPage() {
                   </div>
                 </div>
               ) : (
-                <EmptyState title="No quality metrics" description="No static analysis snapshot available yet for this project." />
+                <EmptyState title="No quality metrics" description="No code check results yet for this project." />
               )}
             </Card>
           )}

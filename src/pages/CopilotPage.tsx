@@ -61,7 +61,7 @@ export function CopilotPage() {
   }, [conversations, sidebarSearch]);
 
   const handleNewConversation = () => {
-    const created = copilotService.createConversation('New Engineering Inquiry');
+    const created = copilotService.createConversation('New Question');
     const updated = copilotService.getConversations();
     setConversations(updated);
     setSelectedId(created.id);
@@ -110,7 +110,7 @@ export function CopilotPage() {
 
     const withUser = currentList.map((c) => {
       if (c.id !== targetConv!.id) return c;
-      const shouldRename = c.messages.length === 0 && c.title === 'New Engineering Inquiry';
+      const shouldRename = c.messages.length === 0 && c.title === 'New Question';
       return {
         ...c,
         title: shouldRename ? trimmed.slice(0, 42) : c.title,
@@ -156,7 +156,7 @@ export function CopilotPage() {
     <div className="space-y-5">
       <PageHeader
         title="Nexus Engineering Copilot"
-        description="Ask questions about delivery health, PR bottlenecks, code quality, and CI/CD telemetry using correlated demo data."
+        description="Ask simple questions about delivery health, PR delays, code quality, and CI/CD builds using your sample data."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -313,7 +313,7 @@ export function CopilotPage() {
                     Simulated Engineering Copilot
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
-                    No external LLM backend is connected. Select a prompt or ask a question to query correlated demonstration metrics across GitHub, Jira, SonarQube, and Jenkins.
+                    No real LLM backend is connected. Pick a sample question or type your own to explore your demo data from GitHub, Jira, SonarQube, and Jenkins.
                   </p>
                 </div>
 
@@ -347,7 +347,7 @@ export function CopilotPage() {
                     {msg.role === 'assistant' && (
                       <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border-subtle)] dark:border-white/10 text-xs text-[var(--text-secondary)]">
                         <span className="font-semibold nx-landing-gradient-text">
-                          NexusIQ Copilot · Simulated Demo Response
+                          NexusIQ Copilot · Sample Demo Answer
                         </span>
                         <button
                           type="button"
@@ -377,7 +377,7 @@ export function CopilotPage() {
                     {msg.evidence && msg.evidence.length > 0 && (
                       <div className="mt-3 space-y-1.5">
                         <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                          Evidence References
+                          Where This Came From
                         </div>
                         <div className="grid sm:grid-cols-2 gap-2">
                           {msg.evidence.map((ev, i) => (
@@ -393,7 +393,7 @@ export function CopilotPage() {
                     {msg.recommendations && msg.recommendations.length > 0 && (
                       <div className="mt-3 space-y-1">
                         <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                          Recommended Actions
+                          Suggested Next Steps
                         </div>
                         <ul className="list-disc pl-4 space-y-1 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
                           {msg.recommendations.map((rec, i) => (
@@ -435,7 +435,7 @@ export function CopilotPage() {
             {loading && (
               <div className="p-3.5 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 text-xs text-[var(--text-secondary)] inline-flex items-center gap-2">
                 <span className="w-3.5 h-3.5 border-2 border-[#7C3AED] dark:border-[#EE7444] border-t-transparent rounded-full animate-spin" />
-                <span>Analyzing correlated engineering demo dataset...</span>
+                <span>Checking your sample team data...</span>
               </div>
             )}
           </div>
