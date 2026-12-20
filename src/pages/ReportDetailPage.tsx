@@ -10,11 +10,14 @@ import { NexusLineChart } from '@/src/components/charts/Charts';
 import { useWorkspace } from '@/src/context/WorkspaceContext';
 import { engineeringService } from '@/src/services/engineeringService';
 import { CHART_COLORS } from '@/src/lib/constants';
-import { downloadCsv, formatDate } from '@/src/lib/utils';
+import { formatDate } from '@/src/lib/utils';
+import { exportReportPdf } from '@/src/lib/pdfExport';
+import { useNotifications } from '@/src/context/NotificationContext';
 
 export function ReportDetailPage() {
   const { reportId } = useParams<{ reportId: string }>();
   const { reports } = useWorkspace();
+  const { pushToast } = useNotifications();
   const report = reports.find((r) => r.id === reportId);
 
   if (!report) {
@@ -41,16 +44,17 @@ export function ReportDetailPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() =>
-                downloadCsv(
-                  `${report.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`,
-                  ['Metric', 'Value', 'Delta'],
-                  report.kpis.map((k) => [k.label, k.value, k.delta])
-                )
-              }
+              onClick={() => {
+                exportReportPdf(report, series);
+                pushToast({
+                  title: 'PDF report exported',
+                  description: `${report.name} saved with charts and analysis.`,
+                  variant: 'success',
+                });
+              }}
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
+              <span>Export PDF</span>
             </Button>
             <Button variant="secondary" size="sm" onClick={() => window.print()}>
               <Printer className="w-3.5 h-3.5" />

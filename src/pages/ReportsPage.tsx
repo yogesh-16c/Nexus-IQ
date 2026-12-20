@@ -13,7 +13,9 @@ import { useAuth } from '@/src/context/AuthContext';
 import { useNotifications } from '@/src/context/NotificationContext';
 import { reportService } from '@/src/services/reportService';
 import { Report, ReportCategory } from '@/src/types/report';
-import { downloadCsv, formatDate } from '@/src/lib/utils';
+import { formatDate } from '@/src/lib/utils';
+import { exportReportPdf } from '@/src/lib/pdfExport';
+import { engineeringService } from '@/src/services/engineeringService';
 
 const CATEGORIES: ReportCategory[] = [
   'Engineering Performance',
@@ -78,12 +80,9 @@ export function ReportsPage() {
   };
 
   const handleExportReport = (r: Report) => {
-    downloadCsv(
-      `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`,
-      ['KPI', 'Value', 'Delta'],
-      r.kpis.map((k) => [k.label, k.value, k.delta])
-    );
-    pushToast({ title: 'Report CSV exported', description: r.name, variant: 'info' });
+    const series = engineeringService.getDeliverySeries('30d', r.projectId);
+    exportReportPdf(r, series);
+    pushToast({ title: 'PDF report exported', description: `${r.name} saved with charts and analysis.`, variant: 'success' });
   };
 
   const columns: ColumnDef<Report>[] = [
@@ -141,7 +140,7 @@ export function ReportsPage() {
           </button>
           <button
             type="button"
-            title="Export CSV"
+            title="Export PDF"
             onClick={() => handleExportReport(r)}
             className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
           >
@@ -164,7 +163,7 @@ export function ReportsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Engineering Reports"
-        description="Create, view, copy, and download CSV reports on team progress and delivery."
+        description="Create, view, copy, and download visual PDF reports on team progress and delivery."
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="w-4 h-4" />

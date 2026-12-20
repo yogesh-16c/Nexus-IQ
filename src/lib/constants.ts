@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   NOTIFICATIONS: 'nexusiq_notifications_v1',
   PREFERENCES: 'nexusiq_preferences_v1',
   THEME: 'nexusiq_theme_v1',
+  GIT_NAMESPACES: 'nexusiq_git_namespaces_v1',
 } as const;
 
 export const DATE_RANGE_OPTIONS = [

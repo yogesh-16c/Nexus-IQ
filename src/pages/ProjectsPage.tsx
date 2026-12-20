@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Edit2, Eye, Plus, Trash2 } from 'lucide-react';
+import { Edit2, Eye, Plus, Trash2, Upload } from 'lucide-react';
 import { PageHeader } from '@/src/components/ui/PageHeader';
 import { Button } from '@/src/components/ui/Button';
 import { Card } from '@/src/components/ui/Card';
@@ -18,6 +18,7 @@ import { projectService } from '@/src/services/projectService';
 import { engineeringService } from '@/src/services/engineeringService';
 import { Project, ProjectPriority, ProjectStatus } from '@/src/types/project';
 import { formatDate } from '@/src/lib/utils';
+import { ImportGitRepoModal } from '@/src/components/projects/ImportGitRepoModal';
 
 const projectSchema = z.object({
   name: z.string().min(2, 'Project name is required'),
@@ -44,6 +45,7 @@ export function ProjectsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
 
   const {
     register,
@@ -150,7 +152,10 @@ export function ProjectsPage() {
       render: (r) => (
         <div className="min-w-[180px]">
           <div className="font-semibold text-[var(--text-primary)]">{r.name}</div>
-          <div className="text-xs text-[var(--text-muted)] font-display font-medium">{r.repository}</div>
+          <div className="text-xs text-[var(--text-muted)] font-display font-medium">
+            {r.repository}
+            {r.sourceFileCount ? ` · ${r.sourceFileCount} files` : ''}
+          </div>
         </div>
       ),
     },
@@ -262,10 +267,16 @@ export function ProjectsPage() {
         title="Projects"
         description="See project progress, health, and team activity."
         actions={
-          <Button onClick={openCreateModal}>
-            <Plus className="w-4 h-4" />
-            <span>Create Project</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" onClick={() => setImportOpen(true)}>
+              <Upload className="w-4 h-4" />
+              <span>Import</span>
+            </Button>
+            <Button onClick={openCreateModal}>
+              <Plus className="w-4 h-4" />
+              <span>Create Project</span>
+            </Button>
+          </div>
         }
       />
 
@@ -443,6 +454,12 @@ export function ProjectsPage() {
             pushToast({ title: 'Project removed', description: deleteTarget.name, variant: 'warning' });
           }
         }}
+      />
+
+      <ImportGitRepoModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImported={(proj) => navigate(`/projects/${proj.id}`)}
       />
     </div>
   );

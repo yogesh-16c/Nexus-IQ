@@ -1,7 +1,7 @@
 import { SEED_PROJECTS } from '@/src/data/projects';
 import { STORAGE_KEYS } from '@/src/lib/constants';
 import { safeJsonParse } from '@/src/lib/utils';
-import { Project, ProjectPriority, ProjectStatus } from '@/src/types/project';
+import { ImportedSourceFile, Project, ProjectPriority, ProjectSourceType, ProjectStatus } from '@/src/types/project';
 
 export interface CreateProjectInput {
   name: string;
@@ -12,6 +12,37 @@ export interface CreateProjectInput {
   startDate: string;
   targetDate: string;
   priority: ProjectPriority;
+}
+
+export interface ImportProjectInput {
+  name: string;
+  description: string;
+  repository: string;
+  owner: string;
+  teamId: string;
+  sourceType: ProjectSourceType;
+  importedUrl?: string;
+  defaultBranch?: string;
+  primaryLanguage?: string;
+  sourceFileCount: number;
+  sourceFiles: ImportedSourceFile[];
+}
+
+function buildProjectKey(name: string, existing: Project[]): string {
+  const cleaned = name.replace(/[^a-zA-Z0-9\s-]/g, '').trim();
+  const words = cleaned.split(/[\s-_]+/).filter(Boolean);
+  let base =
+    words.length >= 2
+      ? words.slice(0, 3).map((w) => w[0]).join('').toUpperCase()
+      : cleaned.replace(/[^a-zA-Z0-9]/g, '').slice(0, 3).toUpperCase();
+  if (base.length < 2) base = 'IMP';
+  const taken = new Set(existing.map((p) => p.key.toUpperCase()));
+  if (!taken.has(base)) return base;
+  for (let i = 2; i < 99; i++) {
+    const candidate = `${base.slice(0, 3)}${i}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+  return `P${Date.now().toString().slice(-4)}`;
 }
 
 export const projectService = {
@@ -51,8 +82,39 @@ export const projectService = {
       startDate: input.startDate,
       targetDate: input.targetDate,
       updatedAt: new Date().toISOString(),
+      sourceType: 'manual',
     };
     return projectService.saveAll([newProject, ...projects]);
+  },
+
+  importProject(input: ImportProjectInput): { projects: Project[]; created: Project } {
+    const projects = projectService.getAll();
+    const today = new Date();
+    const target = new Date(today.getTime() + 60 * 24 * 60 * 60 * 1000);
+    const created: Project = {
+      id: `proj-${Date.now()}`,
+      name: input.name.trim(),
+      key: buildProjectKey(input.name, projects),
+      description: input.description.trim() || `Imported source files from ${input.repository}.`,
+      owner: input.owner.trim() || 'Elena Vance',
+      teamId: input.teamId || 'team-platform',
+      repository: input.repository,
+      status: 'Active',
+      priority: 'High',
+      progress: 18,
+      health: 'Healthy',
+      startDate: today.toISOString().slice(0, 10),
+      targetDate: target.toISOString().slice(0, 10),
+      updatedAt: today.toISOString(),
+      sourceType: input.sourceType,
+      importedUrl: input.importedUrl,
+      defaultBranch: input.defaultBranch || 'main',
+      primaryLanguage: input.primaryLanguage || 'TypeScript',
+      sourceFileCount: input.sourceFileCount,
+      sourceFiles: input.sourceFiles.slice(0, 200),
+    };
+    const updated = projectService.saveAll([created, ...projects]);
+    return { projects: updated, created };
   },
 
   update(id: string, patch: Partial<Project>): Project[] {

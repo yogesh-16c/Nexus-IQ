@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { GitBranch, Kanban, ShieldCheck, Workflow } from 'lucide-react';
+import { FileCode2, GitBranch, Kanban, Loader2, ShieldCheck, Workflow } from 'lucide-react';
 import { PageHeader } from '@/src/components/ui/PageHeader';
 import { BackButton } from '@/src/components/ui/BackButton';
 import { Card } from '@/src/components/ui/Card';
@@ -17,6 +17,8 @@ import { useWorkspace } from '@/src/context/WorkspaceContext';
 import { engineeringService } from '@/src/services/engineeringService';
 import { CHART_COLORS } from '@/src/lib/constants';
 import { formatDate, formatRelativeTime } from '@/src/lib/utils';
+import { githubImportService } from '@/src/services/githubImportService';
+import { ImportedSourceFile } from '@/src/types/project';
 
 export function ProjectDetailPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -25,11 +27,16 @@ export function ProjectDetailPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedInv, setSelectedInv] = useState<string | null>(null);
   const [switchingProject, setSwitchingProject] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<ImportedSourceFile | null>(null);
+  const [fileContent, setFileContent] = useState<string>('');
+  const [loadingFile, setLoadingFile] = useState(false);
   const prevProjectId = useRef(projectId);
 
   useEffect(() => {
     if (prevProjectId.current !== projectId) {
       prevProjectId.current = projectId;
+      setSelectedFile(null);
+      setFileContent('');
       setSwitchingProject(true);
       const t = window.setTimeout(() => setSwitchingProject(false), 220);
       return () => window.clearTimeout(t);
@@ -158,6 +165,9 @@ export function ProjectDetailPage() {
           { id: 'quality', label: 'Code Quality' },
           { id: 'cicd', label: 'CI/CD', count: builds.length },
           { id: 'risks', label: 'Risks', count: projectRisks.length },
+          ...(project.sourceFiles && project.sourceFiles.length > 0
+            ? [{ id: 'files', label: 'Source Files', count: project.sourceFileCount ?? project.sourceFiles.length }]
+            : []),
         ]}
       />
 
@@ -458,6 +468,104 @@ export function ProjectDetailPage() {
                 </div>
               )}
             </Card>
+          )}
+
+          {activeTab === 'files' && project.sourceFiles && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <Card padding="sm" className="lg:col-span-5 space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">Imported Source Files</h2>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {project.sourceType === 'github' ? 'GitHub' : 'Local'} · {project.defaultBranch || 'main'} ·{' '}
+                      {project.sourceFileCount ?? project.sourceFiles.length} files
+                    </p>
+                  </div>
+                  {project.primaryLanguage && (
+                    <StatusBadge label={project.primaryLanguage} tone="info" />
+                  )}
+                </div>
+                <div className="max-h-[460px] overflow-y-auto divide-y divide-[var(--border-subtle)]">
+                  {project.sourceFiles.map((file) => {
+                    const active = selectedFile?.path === file.path;
+                    return (
+                      <button
+                        key={file.path}
+                        type="button"
+                        onClick={async () => {
+                          setSelectedFile(file);
+                          if (file.preview) {
+                            setFileContent(file.preview);
+                            return;
+                          }
+                          if (project.sourceType === 'github') {
+                            setLoadingFile(true);
+                            try {
+                              const content = await githubImportService.fetchGitHubFileContent(
+                                project.repository,
+                                project.defaultBranch || 'main',
+                                file.path
+                              );
+                              setFileContent(content);
+                            } catch (err) {
+                              setFileContent(err instanceof Error ? err.message : 'Unable to load file preview.');
+                            } finally {
+                              setLoadingFile(false);
+                            }
+                          } else {
+                            setFileContent('Preview was not saved for this large or non-text local file.');
+                          }
+                        }}
+                        className={`w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs rounded-lg transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[var(--bg-surface-subtle)] text-[var(--accent-primary)] font-semibold'
+                            : 'hover:bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0 font-mono">
+                          <FileCode2 className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
+                          <span className="truncate">{file.path}</span>
+                        </span>
+                        {file.size !== undefined && (
+                          <span className="text-[11px] text-[var(--text-muted)] shrink-0 tabular-nums">
+                            {file.size < 1024 ? `${file.size} B` : `${(file.size / 1024).toFixed(1)} KB`}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Card>
+
+              <Card className="lg:col-span-7 space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
+                  <h2 className="text-[14px] font-semibold font-mono text-[var(--text-primary)] truncate">
+                    {selectedFile ? selectedFile.path : 'Select a file to inspect'}
+                  </h2>
+                  {selectedFile?.size !== undefined && (
+                    <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
+                      {selectedFile.size < 1024 ? `${selectedFile.size} B` : `${(selectedFile.size / 1024).toFixed(1)} KB`}
+                    </span>
+                  )}
+                </div>
+
+                {!selectedFile ? (
+                  <EmptyState
+                    title="Choose a source file"
+                    description="Click any file on the left to view its contents."
+                  />
+                ) : loadingFile ? (
+                  <div className="py-12 flex items-center justify-center gap-2 text-xs text-[var(--text-secondary)]">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Loading file from GitHub...</span>
+                  </div>
+                ) : (
+                  <pre className="p-3.5 rounded-xl bg-[#111113] text-[#F1EFF7] border border-white/10 text-xs overflow-auto max-h-[430px] leading-relaxed font-mono">
+                    {fileContent}
+                  </pre>
+                )}
+              </Card>
+            </div>
           )}
         </>
       )}
