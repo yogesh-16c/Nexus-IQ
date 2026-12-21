@@ -10,6 +10,23 @@ export interface SyncHistoryItem {
   summary: string;
 }
 
+export interface IntegrationSettings {
+  organization?: string;
+  repositories?: string;
+  baseApiUrl?: string;
+  serverUrl?: string;
+  accountEmail?: string;
+  projectKeys?: string;
+  username?: string;
+  jobNames?: string;
+  tokenConfigured?: boolean;
+  // Optional legacy keys kept for backward compatibility with existing stored configs
+  workspace?: string;
+  defaultBranch?: string;
+  qualityGatePolicy?: string;
+  pipelineFilter?: string;
+}
+
 export interface Integration {
   id: string;
   provider: IntegrationProvider;
@@ -19,15 +36,14 @@ export interface Integration {
   displayName: string;
   connectedAt: string | null;
   lastSyncAt: string | null;
-  settings: {
-    organization?: string;
-    workspace?: string;
-    repositories?: string;
-    projectKeys?: string;
-    serverUrl?: string;
-    defaultBranch?: string;
-    qualityGatePolicy?: string;
-    pipelineFilter?: string;
-  };
+  settings: IntegrationSettings;
   syncHistory: SyncHistoryItem[];
+}
+
+export interface ConnectionTestResult {
+  ok: boolean;
+  status: 'success' | 'warning' | 'error';
+  title: string;
+  detail: string;
+  checkedAt: string;
 }

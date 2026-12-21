@@ -6,16 +6,14 @@ import {
   Plug,
   RefreshCw,
   Settings2,
-  ShieldAlert,
 } from 'lucide-react';
 import { PageHeader } from '@/src/components/ui/PageHeader';
 import { Card } from '@/src/components/ui/Card';
 import { Button } from '@/src/components/ui/Button';
-import { Input } from '@/src/components/ui/Input';
 import { ProviderIcon } from '@/src/components/ui/ProviderIcon';
 import { StatusBadge, getToneForValue } from '@/src/components/ui/StatusBadge';
-import { Dialog } from '@/src/components/ui/Dialog';
 import { EmptyState } from '@/src/components/ui/EmptyState';
+import { ConfigureIntegrationModal } from '@/src/components/integrations/ConfigureIntegrationModal';
 import { useWorkspace } from '@/src/context/WorkspaceContext';
 import { useNotifications } from '@/src/context/NotificationContext';
 import { integrationService } from '@/src/services/integrationService';
@@ -34,14 +32,8 @@ export function IntegrationsPage() {
   const [selectedProvider, setSelectedProvider] = useState<IntegrationProvider>(
     initialParam && PROVIDERS.includes(initialParam) ? initialParam : 'github'
   );
-  const [configModalOpen, setConfigModalOpen] = useState(false);
+  const [configTarget, setConfigTarget] = useState<Integration | null>(null);
   const [syncing, setSyncing] = useState(false);
-
-  // Config modal form state
-  const [cfgDisplayName, setCfgDisplayName] = useState('');
-  const [cfgField1, setCfgField1] = useState('');
-  const [cfgField2, setCfgField2] = useState('');
-  const [cfgField3, setCfgField3] = useState('');
 
   useEffect(() => {
     const p = searchParams.get('provider') as IntegrationProvider | null;
@@ -61,50 +53,7 @@ export function IntegrationsPage() {
   };
 
   const openConfigure = (item: Integration) => {
-    setCfgDisplayName(item.displayName);
-    if (item.provider === 'github') {
-      setCfgField1(item.settings.organization || '');
-      setCfgField2(item.settings.repositories || '');
-      setCfgField3(item.settings.defaultBranch || 'main');
-    } else if (item.provider === 'jira') {
-      setCfgField1(item.settings.workspace || '');
-      setCfgField2(item.settings.projectKeys || '');
-      setCfgField3(item.settings.serverUrl || '');
-    } else if (item.provider === 'sonarqube') {
-      setCfgField1(item.settings.serverUrl || '');
-      setCfgField2(item.settings.projectKeys || '');
-      setCfgField3(item.settings.qualityGatePolicy || '');
-    } else {
-      setCfgField1(item.settings.serverUrl || '');
-      setCfgField2(item.settings.pipelineFilter || '');
-      setCfgField3('');
-    }
-    setConfigModalOpen(true);
-  };
-
-  const handleSaveConfig = () => {
-    let settings: Integration['settings'] = {};
-    if (activeIntegration.provider === 'github') {
-      settings = { organization: cfgField1, repositories: cfgField2, defaultBranch: cfgField3 };
-    } else if (activeIntegration.provider === 'jira') {
-      settings = { workspace: cfgField1, projectKeys: cfgField2, serverUrl: cfgField3 };
-    } else if (activeIntegration.provider === 'sonarqube') {
-      settings = { serverUrl: cfgField1, projectKeys: cfgField2, qualityGatePolicy: cfgField3 };
-    } else {
-      settings = { serverUrl: cfgField1, pipelineFilter: cfgField2 };
-    }
-    const updated = integrationService.updateConfig(
-      activeIntegration.provider,
-      cfgDisplayName,
-      settings
-    );
-    setIntegrations(updated);
-    setConfigModalOpen(false);
-    pushToast({
-      title: `${activeIntegration.name} settings saved`,
-      description: 'Updated your local demo tool settings.',
-      variant: 'success',
-    });
+    setConfigTarget(item);
   };
 
   const handleToggleConnection = (item: Integration) => {
@@ -151,7 +100,7 @@ export function IntegrationsPage() {
   const providerSpecificMetrics = useMemo(() => {
     if (activeIntegration.provider === 'github') {
       return [
-        { label: 'Organization', value: activeIntegration.settings.organization || 'nexusiq-org' },
+        { label: 'Organization / Owner', value: activeIntegration.settings.organization || 'nexusiq-org' },
         { label: 'Repository Count', value: `${projects.length} repos` },
         { label: 'Active Open PRs', value: `${prs.filter((p) => p.status !== 'Merged').length}` },
         { label: 'Weekly Commits / Reviews', value: '96 commits · 38 reviews' },
@@ -160,7 +109,7 @@ export function IntegrationsPage() {
     if (activeIntegration.provider === 'jira') {
       const activeSprint = sprints[0];
       return [
-        { label: 'Jira Workspace', value: activeIntegration.settings.workspace || 'nexusiq-prod' },
+        { label: 'Server URL', value: activeIntegration.settings.serverUrl || 'https://your-org.atlassian.net' },
         { label: 'Project Keys', value: activeIntegration.settings.projectKeys || 'CPA, CHK, TIP' },
         { label: 'Active Sprint', value: activeSprint.name.split('—')[0].trim() },
         {
@@ -174,7 +123,7 @@ export function IntegrationsPage() {
       const avgCov = (quality.reduce((a, q) => a + q.coverage, 0) / quality.length).toFixed(1);
       const debt = quality.reduce((a, q) => a + q.technicalDebtHours, 0);
       return [
-        { label: 'Server URL', value: activeIntegration.settings.serverUrl || 'sonar.internal.nexusiq.io' },
+        { label: 'Server URL', value: activeIntegration.settings.serverUrl || 'https://sonarcloud.io' },
         { label: 'Quality Gates', value: `${passed} / ${quality.length} Passed` },
         { label: 'Average Coverage', value: `${avgCov}%` },
         { label: 'Technical Debt', value: `${debt}h` },
@@ -184,12 +133,56 @@ export function IntegrationsPage() {
     const failed = builds.filter((b) => b.status === 'Failed').length;
     const avgSec = Math.round(builds.reduce((a, b) => a + b.durationSec, 0) / builds.length);
     return [
-      { label: 'Jenkins Server', value: activeIntegration.settings.serverUrl || 'ci.internal.nexusiq.io' },
+      { label: 'Jenkins Server', value: activeIntegration.settings.serverUrl || 'https://jenkins.example.com' },
       { label: 'Monitored Pipelines', value: '5 pipelines' },
       { label: 'Build Success Rate', value: `${((success / builds.length) * 100).toFixed(1)}% (${failed} failed)` },
       { label: 'Average Duration', value: `${Math.floor(avgSec / 60)}m ${avgSec % 60}s` },
     ];
   }, [activeIntegration, projects.length, prs, sprints, quality, builds]);
+
+  const configSummaryRows = useMemo(() => {
+    const s = activeIntegration.settings;
+    const tokenStatus = integrationService.getSessionToken(activeIntegration.provider)
+      ? 'Configured (masked · active session)'
+      : s.tokenConfigured
+      ? 'Previously configured (re-enter to test)'
+      : 'Not set';
+
+    if (activeIntegration.provider === 'github') {
+      return [
+        { label: 'Display Name', value: activeIntegration.displayName },
+        { label: 'Organization / Owner', value: s.organization || '—' },
+        { label: 'Repositories', value: s.repositories || '—' },
+        { label: 'Personal Access Token', value: tokenStatus },
+        { label: 'Base API URL', value: s.baseApiUrl || 'https://api.github.com' },
+      ];
+    }
+    if (activeIntegration.provider === 'jira') {
+      return [
+        { label: 'Display Name', value: activeIntegration.displayName },
+        { label: 'Server URL', value: s.serverUrl || '—' },
+        { label: 'Account Email', value: s.accountEmail || '—' },
+        { label: 'API Token', value: tokenStatus },
+        { label: 'Project Keys', value: s.projectKeys || '—' },
+      ];
+    }
+    if (activeIntegration.provider === 'jenkins') {
+      return [
+        { label: 'Display Name', value: activeIntegration.displayName },
+        { label: 'Server URL', value: s.serverUrl || '—' },
+        { label: 'Username', value: s.username || '—' },
+        { label: 'API Token', value: tokenStatus },
+        { label: 'Job / Pipeline Names', value: s.jobNames || s.pipelineFilter || '—' },
+      ];
+    }
+    return [
+      { label: 'Display Name', value: activeIntegration.displayName },
+      { label: 'Server URL', value: s.serverUrl || '—' },
+      { label: 'User Token', value: tokenStatus },
+      { label: 'Project Key(s)', value: s.projectKeys || '—' },
+      { label: 'Organization (SonarCloud)', value: s.organization || '—' },
+    ];
+  }, [activeIntegration]);
 
   return (
     <div className="space-y-6">
@@ -376,11 +369,11 @@ export function IntegrationsPage() {
                     Active Configuration ({activeIntegration.displayName})
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-3 p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
-                    {Object.entries(activeIntegration.settings).map(([key, val]) => (
-                      <div key={key}>
-                        <span className="text-[var(--text-muted)] capitalize block">{key.replace(/([A-Z])/g, ' $1')}</span>
+                    {configSummaryRows.map((row) => (
+                      <div key={row.label}>
+                        <span className="text-[var(--text-muted)] block">{row.label}</span>
                         <span className="font-mono text-[var(--text-primary)] break-all">
-                          {val || '—'}
+                          {row.value}
                         </span>
                       </div>
                     ))}
@@ -412,69 +405,11 @@ export function IntegrationsPage() {
         </div>
       </div>
 
-      {/* Provider Configuration Dialog */}
-      <Dialog
-        open={configModalOpen}
-        onClose={() => setConfigModalOpen(false)}
-        title={`Configure ${activeIntegration.name}`}
-        description="Update basic settings (no passwords or keys) for this demo tool."
-        footer={
-          <>
-            <Button variant="outline" size="sm" onClick={() => setConfigModalOpen(false)}>
-              Cancel
-            </Button>
-            <Button size="sm" onClick={handleSaveConfig}>
-              Save Configuration
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-gradient-to-br from-[#F5EFFE] to-[#FFF1EB] dark:from-[#261B3D] dark:to-[#2D1A18] border border-[var(--border-subtle)] flex items-start gap-2.5 text-xs text-[var(--accent-primary)]">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>
-              Real login keys will be handled safely by the backend later. Do not type real API tokens or passwords here.
-            </span>
-          </div>
-
-          <Input
-            label="Display Name"
-            value={cfgDisplayName}
-            onChange={(e) => setCfgDisplayName(e.target.value)}
-          />
-
-          {activeIntegration.provider === 'github' && (
-            <>
-              <Input label="GitHub Organization" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
-              <Input label="Monitored Repositories" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
-              <Input label="Default Branch" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
-            </>
-          )}
-
-          {activeIntegration.provider === 'jira' && (
-            <>
-              <Input label="Jira Workspace" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
-              <Input label="Project Keys" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
-              <Input label="Server URL (Sample)" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
-            </>
-          )}
-
-          {activeIntegration.provider === 'sonarqube' && (
-            <>
-              <Input label="SonarQube Server URL (Sample)" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
-              <Input label="Project Keys" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
-              <Input label="Quality Gate Policy" value={cfgField3} onChange={(e) => setCfgField3(e.target.value)} />
-            </>
-          )}
-
-          {activeIntegration.provider === 'jenkins' && (
-            <>
-              <Input label="Jenkins Server URL (Sample)" value={cfgField1} onChange={(e) => setCfgField1(e.target.value)} />
-              <Input label="Pipeline Filter Pattern" value={cfgField2} onChange={(e) => setCfgField2(e.target.value)} />
-            </>
-          )}
-        </div>
-      </Dialog>
+      <ConfigureIntegrationModal
+        integration={configTarget}
+        open={Boolean(configTarget)}
+        onClose={() => setConfigTarget(null)}
+      />
     </div>
   );
 }

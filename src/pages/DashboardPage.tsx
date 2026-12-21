@@ -10,9 +10,9 @@ import {
   GitPullRequest,
   RefreshCw,
   Rocket,
+  Settings2,
   ShieldAlert,
   ShieldCheck,
-  Upload,
   Workflow,
 } from 'lucide-react';
 import { PageHeader, SectionHeader } from '@/src/components/ui/PageHeader';
@@ -38,7 +38,8 @@ import { engineeringService } from '@/src/services/engineeringService';
 import { CHART_COLORS, DATE_RANGE_OPTIONS, DateRangeValue } from '@/src/lib/constants';
 import { cn, formatDateTime, formatRelativeTime } from '@/src/lib/utils';
 import { exportDashboardPdf } from '@/src/lib/pdfExport';
-import { ImportGitRepoModal } from '@/src/components/projects/ImportGitRepoModal';
+import { ConfigureIntegrationModal } from '@/src/components/integrations/ConfigureIntegrationModal';
+import { Integration } from '@/src/types/integration';
 
 export function DashboardPage() {
   const { projects, integrations, risks } = useWorkspace();
@@ -52,7 +53,7 @@ export function DashboardPage() {
   const [switchingScope, setSwitchingScope] = useState(false);
   const [selectedStage, setSelectedStage] = useState<SdlcStage['id'] | null>(null);
   const [selectedInvestment, setSelectedInvestment] = useState<string | null>(null);
-  const [importOpen, setImportOpen] = useState(false);
+  const [configTarget, setConfigTarget] = useState<Integration | null>(null);
   const didMountRef = useRef(false);
 
   useEffect(() => {
@@ -364,10 +365,6 @@ export function DashboardPage() {
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
             </Button>
-            <Button variant="outline" size="md" onClick={() => setImportOpen(true)}>
-              <Upload className="w-3.5 h-3.5" />
-              <span>Import</span>
-            </Button>
             <Button variant="secondary" size="md" onClick={handleExport}>
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
@@ -597,9 +594,22 @@ export function DashboardPage() {
                 ))}
               </div>
 
-              <div className="relative z-10 text-xs font-semibold text-[var(--accent-primary)] inline-flex items-center gap-1">
-                <span>View details</span>
-                <ArrowRight className="w-3 h-3" />
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setConfigTarget(item);
+                  }}
+                  className="text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] hover:border-[var(--accent-primary)]/50 transition-colors cursor-pointer"
+                >
+                  <Settings2 className="w-3 h-3" />
+                  <span>Configure</span>
+                </button>
+                <div className="text-xs font-semibold text-[var(--accent-primary)] inline-flex items-center gap-1">
+                  <span>View details</span>
+                  <ArrowRight className="w-3 h-3" />
+                </div>
               </div>
             </Card>
             );
@@ -926,10 +936,10 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <ImportGitRepoModal
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImported={(proj) => setProjectId(proj.id)}
+      <ConfigureIntegrationModal
+        integration={configTarget}
+        open={Boolean(configTarget)}
+        onClose={() => setConfigTarget(null)}
       />
     </div>
   );

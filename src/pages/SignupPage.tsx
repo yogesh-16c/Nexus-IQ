@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import { NexusLogo } from '@/src/components/ui/NexusLogo';
 import { Button } from '@/src/components/ui/Button';
 import { Input } from '@/src/components/ui/Input';
@@ -15,9 +15,14 @@ import { cn } from '@/src/lib/utils';
 
 const signupSchema = z
   .object({
-    fullName: z.string().min(2, 'Full name is required'),
-    email: z.string().min(1, 'Work email is required').email('Enter a valid work email'),
-    workspaceName: z.string().min(2, 'Workspace name is required'),
+    fullName: z.string().trim().min(2, 'Full name is required'),
+    username: z
+      .string()
+      .trim()
+      .min(3, 'Username must be at least 3 characters')
+      .regex(/^[a-zA-Z0-9._-]+$/, 'Use only letters, numbers, dots, underscores, or hyphens'),
+    email: z.string().trim().min(1, 'Work email is required').email('Enter a valid email address'),
+    workspaceName: z.string().trim().min(2, 'Organization / Workspace name is required'),
     password: z.string().min(8, 'Password must be at least 8 characters'),
     confirmPassword: z.string().min(1, 'Please confirm your password'),
   })
@@ -42,7 +47,7 @@ function getPasswordStrength(pw: string): { label: string; score: number; color:
 }
 
 export function SignupPage() {
-  const { signupDemo } = useAuth();
+  const { registerAccount } = useAuth();
   const { pushToast } = useNotifications();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -59,6 +64,7 @@ export function SignupPage() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [registerError, setRegisterError] = useState('');
   const [successName, setSuccessName] = useState<string | null>(null);
 
   const {
@@ -70,6 +76,7 @@ export function SignupPage() {
     resolver: zodResolver(signupSchema),
     defaultValues: {
       fullName: '',
+      username: '',
       email: '',
       workspaceName: '',
       password: '',
@@ -80,23 +87,30 @@ export function SignupPage() {
   const passwordVal = watch('password');
   const strength = getPasswordStrength(passwordVal || '');
 
-  const onSubmit = (data: SignupFormValues) => {
+  const onSubmit = async (data: SignupFormValues) => {
+    setRegisterError('');
     setSubmitting(true);
-    window.setTimeout(() => {
-      signupDemo({
-        name: data.fullName,
-        email: data.email,
-        workspaceName: data.workspaceName,
-      });
-      setSuccessName(data.workspaceName);
-      pushToast({
-        title: 'Workspace created',
-        description: `${data.workspaceName} is ready in demo mode.`,
-        variant: 'success',
-      });
+    const result = await registerAccount({
+      name: data.fullName,
+      username: data.username,
+      email: data.email,
+      workspaceName: data.workspaceName,
+      password: data.password,
+    });
+    if (!result.ok) {
+      setRegisterError(result.error);
       setSubmitting(false);
-      window.setTimeout(() => navigate(redirectTarget, { replace: true }), 600);
-    }, 350);
+      return;
+    }
+
+    setSuccessName(data.workspaceName);
+    pushToast({
+      title: 'Registration complete',
+      description: `Welcome to NexusIQ, ${data.fullName}.`,
+      variant: 'success',
+    });
+    setSubmitting(false);
+    window.setTimeout(() => navigate(redirectTarget, { replace: true }), 600);
   };
 
   return (
@@ -118,28 +132,28 @@ export function SignupPage() {
               Workspace Setup
             </p>
             <h1 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white text-balance">
-              Launch your connected{' '}
-              <span className="nx-landing-gradient-text">engineering workspace.</span>
+              Register your connected{' '}
+              <span className="nx-landing-gradient-text">NexusIQ account.</span>
             </h1>
             <p className="text-sm text-[var(--text-secondary)] dark:text-[#A4A1B5] leading-relaxed">
-              Create a demo workspace to try out DORA delivery metrics, PR review tracking,
-              SonarQube quality gates, and Jenkins pipeline health.
+              Create your NexusIQ account to connect GitHub, Jira, SonarQube, and Jenkins, track
+              delivery speed, and keep every team unblocked.
             </p>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
                 <div className="font-mono text-lg font-bold text-[#7C3AED] dark:text-[#C084FC] tabular-nums">4 Tools</div>
-                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">GitHub, Jira, SonarQube &amp; Jenkins ready to explore</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">GitHub, Jira, SonarQube &amp; Jenkins ready to connect</div>
               </div>
               <div className="p-4 rounded-2xl bg-[var(--bg-surface)] dark:bg-[#13131A] border border-[var(--border-subtle)] dark:border-white/10 shadow-[var(--shadow-card)] space-y-1">
                 <div className="font-mono text-lg font-bold text-[#EA6A3B] dark:text-[#EE7444] tabular-nums">Instant</div>
-                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Sample project data is ready as soon as you open it</div>
+                <div className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">Your workspace is ready immediately after sign up</div>
               </div>
             </div>
           </div>
 
           <p className="relative z-10 text-xs font-mono text-[var(--text-muted)] dark:text-[#8E8BA0]">
-            Demo workspace setup · Data stored locally in your browser.
+            NexusIQ Registration · Secure password hashing in browser storage.
           </p>
         </div>
 
@@ -158,18 +172,25 @@ export function SignupPage() {
 
             <div className="space-y-1">
               <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8]">
-                Create Demo Workspace
+                Register for NexusIQ
               </h2>
               <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-                Set up a sample NexusIQ team workspace to try things out.
+                Create your account and organization workspace to get started.
               </p>
             </div>
+
+            {registerError && (
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-[#311A1B] border border-rose-200 dark:border-[#4E2627] flex items-start gap-2.5 text-xs text-rose-700 dark:text-[#FB7185]">
+                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{registerError}</span>
+              </div>
+            )}
 
             {successName ? (
               <div className="p-5 rounded-2xl bg-emerald-50 dark:bg-[#132C22] border border-emerald-200 dark:border-[#1E4736] text-center space-y-2">
                 <CheckCircle2 className="w-7 h-7 text-emerald-700 dark:text-[#34D399] mx-auto" />
                 <p className="text-sm font-semibold text-emerald-800 dark:text-[#34D399]">
-                  Workspace &ldquo;{successName}&rdquo; ready
+                  Account created · &ldquo;{successName}&rdquo; ready
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
                   Redirecting to Engineering Overview...
@@ -184,14 +205,22 @@ export function SignupPage() {
                   {...register('fullName')}
                 />
                 <Input
+                  label="Username"
+                  autoComplete="username"
+                  placeholder="jordan.taylor"
+                  error={errors.username?.message}
+                  {...register('username')}
+                />
+                <Input
                   label="Work Email"
                   type="email"
+                  autoComplete="email"
                   placeholder="jordan@company.com"
                   error={errors.email?.message}
                   {...register('email')}
                 />
                 <Input
-                  label="Workspace Name"
+                  label="Organization / Workspace Name"
                   placeholder="Acme Platform Engineering"
                   error={errors.workspaceName?.message}
                   {...register('workspaceName')}
@@ -248,7 +277,7 @@ export function SignupPage() {
                 />
 
                 <Button type="submit" className="w-full" loading={submitting}>
-                  <span>Create Workspace</span>
+                  <span>Sign Up</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               </form>
@@ -257,7 +286,7 @@ export function SignupPage() {
             <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">
               Already have an account?{' '}
               <Link to={loginPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline">
-                Sign in
+                Login
               </Link>
             </p>
           </div>

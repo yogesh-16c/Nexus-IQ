@@ -7,7 +7,18 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   preferences: UserPreferences;
   loginDemo: (email?: string) => AuthSession;
+  loginWithCredentials: (
+    identifier: string,
+    password: string
+  ) => Promise<{ ok: true; session: AuthSession } | { ok: false; error: string }>;
   loginWithGoogle: (payload: { email: string; name?: string }) => AuthSession;
+  registerAccount: (payload: {
+    name: string;
+    username: string;
+    email: string;
+    workspaceName: string;
+    password: string;
+  }) => Promise<{ ok: true; session: AuthSession } | { ok: false; error: string }>;
   signupDemo: (payload: { name: string; email: string; workspaceName: string }) => AuthSession;
   updateUser: (partial: Partial<User>) => void;
   updatePreferences: (partial: Partial<UserPreferences>) => void;
@@ -26,10 +37,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return next;
   };
 
+  const loginWithCredentials = async (identifier: string, password: string) => {
+    const result = await authService.loginWithCredentials(identifier, password);
+    if (result.ok) {
+      setSession(result.session);
+    }
+    return result;
+  };
+
   const loginWithGoogle = (payload: { email: string; name?: string }) => {
     const next = authService.loginWithGoogle(payload);
     setSession(next);
     return next;
+  };
+
+  const registerAccount = async (payload: {
+    name: string;
+    username: string;
+    email: string;
+    workspaceName: string;
+    password: string;
+  }) => {
+    const result = await authService.registerAccount(payload);
+    if (result.ok) {
+      setSession(result.session);
+    }
+    return result;
   };
 
   const signupDemo = (payload: { name: string; email: string; workspaceName: string }) => {
@@ -60,7 +93,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: Boolean(session),
         preferences,
         loginDemo,
+        loginWithCredentials,
         loginWithGoogle,
+        registerAccount,
         signupDemo,
         updateUser,
         updatePreferences,

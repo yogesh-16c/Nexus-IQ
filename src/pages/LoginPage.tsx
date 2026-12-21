@@ -3,18 +3,19 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldAlert } from 'lucide-react';
 import { NexusLogo } from '@/src/components/ui/NexusLogo';
 import { Button } from '@/src/components/ui/Button';
 import { Dialog } from '@/src/components/ui/Dialog';
 import { Input } from '@/src/components/ui/Input';
 import { BackButton } from '@/src/components/ui/BackButton';
 import { ThemeToggle } from '@/src/components/ui/ThemeToggle';
+import { CaptchaField, generateCaptchaCode } from '@/src/components/auth/CaptchaField';
 import { useAuth } from '@/src/context/AuthContext';
 import { useNotifications } from '@/src/context/NotificationContext';
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'Work email is required').email('Enter a valid email address'),
+  username: z.string().trim().min(3, 'Username or email is required (min 3 characters)'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
   rememberMe: z.boolean().optional(),
 });
@@ -60,7 +61,7 @@ function GoogleGIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 export function LoginPage() {
-  const { loginDemo, loginWithGoogle } = useAuth();
+  const { loginWithCredentials, loginWithGoogle } = useAuth();
   const { pushToast } = useNotifications();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -78,6 +79,11 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [forgotNotice, setForgotNotice] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState('');
+
+  const [captchaCode, setCaptchaCode] = useState<string>(() => generateCaptchaCode());
+  const [captchaInput, setCaptchaInput] = useState('');
+  const [captchaError, setCaptchaError] = useState('');
 
   const [googleDialogOpen, setGoogleDialogOpen] = useState(false);
   const [gmailInput, setGmailInput] = useState('');
@@ -91,38 +97,49 @@ export function LoginPage() {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'elena.vance@nexusiq.io',
+      username: '',
       password: '',
       rememberMe: true,
     },
   });
 
-  const onSubmit = (data: LoginFormValues) => {
-    setSubmitting(true);
-    window.setTimeout(() => {
-      loginDemo(data.email);
-      pushToast({
-        title: 'Signed in to NexusIQ Demo',
-        description: `Workspace session active for ${data.email}`,
-        variant: 'success',
-      });
-      setSubmitting(false);
-      navigate(redirectTarget, { replace: true });
-    }, 350);
+  const refreshCaptcha = () => {
+    setCaptchaCode(generateCaptchaCode());
+    setCaptchaInput('');
+    setCaptchaError('');
   };
 
-  const handleDemoLogin = () => {
+  const onSubmit = async (data: LoginFormValues) => {
+    setAuthError('');
+    if (!captchaInput.trim()) {
+      setCaptchaError('Please enter the captcha code shown above.');
+      return;
+    }
+    if (captchaInput.trim().toUpperCase() !== captchaCode.toUpperCase()) {
+      setCaptchaError('Captcha code did not match. Please try the new code.');
+      setCaptchaCode(generateCaptchaCode());
+      setCaptchaInput('');
+      return;
+    }
+    setCaptchaError('');
+
     setSubmitting(true);
-    window.setTimeout(() => {
-      loginDemo('elena.vance@nexusiq.io');
-      pushToast({
-        title: 'Signed in to demo workspace',
-        description: 'Loaded the NexusIQ sample team workspace.',
-        variant: 'success',
-      });
+    const result = await loginWithCredentials(data.username, data.password);
+    if (!result.ok) {
+      setAuthError(result.error);
+      setCaptchaCode(generateCaptchaCode());
+      setCaptchaInput('');
       setSubmitting(false);
-      navigate(redirectTarget, { replace: true });
-    }, 250);
+      return;
+    }
+
+    pushToast({
+      title: 'Signed in to NexusIQ',
+      description: `Welcome back, ${result.session.user.name}.`,
+      variant: 'success',
+    });
+    setSubmitting(false);
+    navigate(redirectTarget, { replace: true });
   };
 
   const completeGoogleSignIn = (email: string, name?: string) => {
@@ -216,28 +233,28 @@ export function LoginPage() {
 
             <div className="space-y-1">
               <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] dark:text-[#F4F3F8]">
-                Sign in to NexusIQ
+                Login to NexusIQ
               </h2>
               <p className="text-[13px] text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-                Open your team workspace to see what is on track and what is stuck.
+                Enter your username or email, password, and captcha — or sign in with Google.
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-[var(--bg-surface-subtle)] dark:bg-[#1B1B25] border border-[var(--border-subtle)] dark:border-white/10 flex items-start gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[#A4A1B5]">
-              <ShieldAlert className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#EE7444] shrink-0 mt-0.5" />
-              <span>
-                Demo sign-in only (saved in your browser via LocalStorage). Real SSO and backend
-                login are planned for a future Spring Boot API.
-              </span>
-            </div>
+            {authError && (
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-[#311A1B] border border-rose-200 dark:border-[#4E2627] flex items-start gap-2.5 text-xs text-rose-700 dark:text-[#FB7185]">
+                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+            )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <Input
-              label="Work Email"
-              type="email"
-              placeholder="name@company.com"
-              error={errors.email?.message}
-              {...register('email')}
+              label="Username or Email"
+              type="text"
+              autoComplete="username"
+              placeholder="username or name@company.com"
+              error={errors.username?.message}
+              {...register('username')}
             />
 
             <div className="space-y-1.5">
@@ -287,15 +304,25 @@ export function LoginPage() {
 
             {forgotNotice && (
               <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] dark:bg-[#231938] border border-[#DFD0FA] dark:border-[#A855F7]/30 text-xs text-[var(--accent-primary)] dark:text-[#C084FC]">
-                Password reset emails are disabled in frontend demo mode. Use &ldquo;Continue with
-                Demo Account&rdquo; below or enter any valid email and 6+ character password.
+                Password reset emails are not available in local mode. Please sign in with Google or register a new account.
               </div>
             )}
+
+            <CaptchaField
+              code={captchaCode}
+              value={captchaInput}
+              error={captchaError}
+              onChange={(val) => {
+                setCaptchaInput(val);
+                if (captchaError) setCaptchaError('');
+              }}
+              onRefresh={refreshCaptcha}
+            />
 
             <div className="space-y-2.5 pt-1">
               <Button type="submit" className="w-full" loading={submitting}>
                 <Lock className="w-3.5 h-3.5" />
-                <span>Sign in</span>
+                <span>Login</span>
               </Button>
 
               <div className="relative py-1 flex items-center">
@@ -319,24 +346,13 @@ export function LoginPage() {
                 <GoogleGIcon className="w-4 h-4 shrink-0" />
                 <span>Continue with Google (Gmail)</span>
               </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={handleDemoLogin}
-                disabled={submitting}
-              >
-                <span>Continue with Demo Account</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
             </div>
           </form>
 
           <p className="text-center text-xs text-[var(--text-secondary)] dark:text-[#8E8BA0]">
             New to NexusIQ?{' '}
             <Link to={signupPath} className="font-semibold text-[var(--accent-primary)] dark:text-[#EE7444] hover:underline">
-              Create a demo workspace
+              Sign Up
             </Link>
           </p>
         </div>
